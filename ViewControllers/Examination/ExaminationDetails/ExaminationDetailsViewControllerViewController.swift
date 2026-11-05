@@ -11,9 +11,7 @@ import KRProgressHUD
 
 @available(iOS 16.0, *)
 class ExaminationDetailsViewControllerViewController: UIViewController,UITableViewDelegate,UITableViewDataSource{
-    
-    @IBOutlet weak var reusee: ReuseView!
-    
+        
     @IBOutlet weak var topNameview: UIView!
     
     @IBOutlet weak var tapBarView: UIViewX!
@@ -76,8 +74,6 @@ class ExaminationDetailsViewControllerViewController: UIViewController,UITableVi
     @IBOutlet weak var noDataTextView: UIView!
     
     @IBOutlet weak var adView: UIView!
-    
-    @IBOutlet weak var swipeMenuHeight: NSLayoutConstraint!
     
     
     
@@ -184,7 +180,7 @@ class ExaminationDetailsViewControllerViewController: UIViewController,UITableVi
             print("PrincipalVieewwColor")
             view.backgroundColor = UIColor(named: "Principal" )
             
-                reusee.menuImg.image = UIImage(named: "principalBigMenu")
+          
             
         }else if priority == "p4" {
             
@@ -192,14 +188,14 @@ class ExaminationDetailsViewControllerViewController: UIViewController,UITableVi
             view.backgroundColor = UIColor(named: "studentViewColors")
             
             
-            reusee.menuImg.image = UIImage(named: "studentSwipeImage")
+         
             
         } else if priority == "p3" ||  priority == "p2" {
             
             print("HooodddVieewwColor")
             view.backgroundColor = UIColor(named: "Teaching Staff")
             
-            reusee.menuImg.image = UIImage(named: "HodImage")
+         
             
         }
         else if priority == "p5"{
@@ -208,23 +204,10 @@ class ExaminationDetailsViewControllerViewController: UIViewController,UITableVi
             
             view.backgroundColor = UIColor(named: "FatherColor")
             
-            reusee.menuImg.image = UIImage(named: "StaffBigMenu")
+           
             
             
         }
-        swipeMenuHeight.constant = 150
-                reusee.call_back = { [self]
-                    (val) in
-                  
-                    
-                        self.swipeMenuHeight.constant =  reusee.callid
-                   
-                    print("CommunicationHomePageViewController",reusee.callid)
-                    
-               
-                }
-        
-    
         
         let loginRediectGesture = UITapGestureRecognizer(target: self, action: #selector(priorityVc))
         redirectLoginView.addGestureRecognizer(loginRediectGesture)
@@ -293,23 +276,6 @@ class ExaminationDetailsViewControllerViewController: UIViewController,UITableVi
         
         sideMenuView.isHidden = true
         view.endEditing(true)
-        
-    }
-    
-    
-    @IBAction func adLoad(gesture : ExamDetailsaddViewGesturess) {
-        
-        
-        
-        
-        let vc = ShowExaminationAddViewController(nibName: nil, bundle: nil)
-        
-        
-        vc.addString = gesture.url
-        print("adssdedd",gesture.url)
-        vc.modalPresentationStyle = .fullScreen
-        
-        present(vc, animated: true,completion: nil)
         
     }
     
@@ -422,24 +388,40 @@ class ExaminationDetailsViewControllerViewController: UIViewController,UITableVi
             
             switch result {
             case .success(let success):
-                if success.Status == 1 {
+         
                     addapiRef = success.data ?? []
                     
-                    for i in addapiRef{
-                      
-                        bigImg.sd_setImage(with: URL(string: i.background_image ?? ""), placeholderImage: UIImage(named: "ic_white"))
-                        
-                        smallImg.sd_setImage(with: URL(string: i.add_image ?? ""), placeholderImage: UIImage(named: "ic_white"))
-                        
-                        let singleTap = adds(target: self, action: #selector(adLoad))
-                        singleTap.url = i.add_url
-                        bigImg.isUserInteractionEnabled = true
-                        bigImg.addGestureRecognizer(singleTap)
-                    }
-                }
+                    let ad = addapiRef.first
+                  
+                    bigImg.setAdImage(
+                        imageURL: ad?.background_image,
+                        adURL: ad?.add_url,
+                        from: self
+                    )
+
+                    smallImg.setAdImage(
+                        imageURL: ad?.add_image,
+                        adURL: ad?.add_url,
+                        placeholder: UIImage(named: "Default_Ad_small"),
+                        from: self
+                    )
+                
                 
             case .failure(let failure):
                 print(failure.localizedDescription)
+                
+                bigImg.setAdImage(
+                    imageURL: "",
+                    adURL: "",
+                    from: self
+                )
+
+                smallImg.setAdImage(
+                    imageURL:"",
+                    adURL: "",
+                    placeholder: UIImage(named: "Default_Ad_small"),
+                    from: self
+                )
             }
         }
     }
@@ -471,30 +453,7 @@ class ExaminationDetailsViewControllerViewController: UIViewController,UITableVi
     
     @IBAction func logoutPressed() {
         
-        
-        
-        
-        let refreshAlert = UIAlertController(title: "", message: "Are you sure do you want to logout", preferredStyle: UIAlertController.Style.alert)
-        
-        refreshAlert.addAction(UIAlertAction(title: "YES", style: .default, handler: { (action: UIAlertAction!) in
-            
-            
-            UserDefaults.standard.removeObject(forKey: DefaultsKeys.mobileNumber)
-            
-            let vc = LoginNewViewController(nibName: nil, bundle: nil)
-            vc.modalPresentationStyle = .fullScreen
-            
-            self.present(vc, animated: true, completion: nil)
-            
-            
-        }))
-        
-        
-        refreshAlert.addAction(UIAlertAction(title: "NO", style: .cancel, handler: { (action: UIAlertAction!) in
-            print("Handle Cancel Logic here")
-        }))
-        
-        present(refreshAlert, animated: true, completion: nil)
+        LogoutManager.shared.showLogoutAlert(from: self)
         
     }
     
@@ -555,14 +514,14 @@ class ExaminationDetailsViewControllerViewController: UIViewController,UITableVi
     
     @IBAction func changePassowrdVC(){
         
-        let vc = ChangePasswordViewController(nibName: nil, bundle: nil)
+        let vc = ChangePasswordVC(nibName: nil, bundle: nil)
         vc.modalPresentationStyle = .fullScreen
         present(vc, animated: true, completion: nil)
     }
     
     @IBAction func priorityVc() {
         
-        let vc = PriorityViewController(nibName: nil, bundle: nil)
+        let vc = PriorityScreenVC(nibName: nil, bundle: nil)
         vc.modalPresentationStyle = .fullScreen
         present(vc, animated: true,completion: nil)
     }
@@ -606,11 +565,5 @@ class ExaminationDetailsViewControllerViewController: UIViewController,UITableVi
         
         dismiss(animated: true)
     }
-}
-
-class ExamDetailsaddViewGesturess : UITapGestureRecognizer {
-    
-    
-    var url : String!
 }
 

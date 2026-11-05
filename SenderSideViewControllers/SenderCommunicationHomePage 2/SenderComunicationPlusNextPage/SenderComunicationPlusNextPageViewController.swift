@@ -12,141 +12,77 @@ import ObjectMapper
 @available(iOS 16.0, *)
 class SenderComunicationPlusNextPageViewController: UIViewController,UITextViewDelegate,UITextFieldDelegate,UITableViewDataSource,UITableViewDelegate{
     
-    
-    
-    
+    @IBOutlet weak var newTextMessageBtn: UIButton!
+    @IBOutlet weak var selectFromHistoryBtn: UIButton!
+    @IBOutlet weak var scrollView: UIScrollView!
     @IBOutlet weak var bottomOverAllView: UIView!
-    @IBOutlet weak var historyTextMsgCheckBox: checkBoxFour!
-    
     @IBOutlet weak var contentView: UIView!
-    @IBOutlet weak var newTextMsgCheckBox: checkBoxFour!
-    
     @IBOutlet weak var tv: UITableView!
     @IBOutlet weak var lblCount: UILabel!
-    @IBOutlet weak var tapBarView: UIViewX!
+    @IBOutlet weak var customTabBar: CustomTabBar!
     @IBOutlet weak var discripitionView: UIViewX!
-    
     @IBOutlet weak var nodataLbl: UILabel!
-    @IBOutlet weak var topNameview: UIView!
-    @IBOutlet weak var enterDiscripitonsLabel: UILabel!
     @IBOutlet weak var titleTextField: UITextField!
-    
     @IBOutlet weak var smallImg: UIImageView!
-    
     @IBOutlet weak var bigImg: UIImageView!
-    
-    
-    @IBOutlet weak var redirectLoginView: UIViewX!
-    
-    @IBOutlet weak var notificationView: UIView!
-    @IBOutlet weak var topLabels: UILabel!
-    
-    
     @IBOutlet weak var logoutView: UIView!
-    
     @IBOutlet weak var changeRolesView: UIView!
-    @IBOutlet weak var profileView: UIView!
-    
-    @IBOutlet weak var clgLogoImg: UIImageView!
-    
-    @IBOutlet weak var topMessageLabel: UILabel!
-    
-    
-    
     @IBOutlet weak var privacyPolicyView: UIView!
-    
-    
-    
     @IBOutlet weak var faqView: UIView!
-    
-    
-    @IBOutlet weak var viewTap: UIView!
-    
     @IBOutlet weak var helpView: UIView!
-    
-    
     @IBOutlet weak var changePasswordView: UIView!
-    
-    
     @IBOutlet weak var termsAndConditionView: UIView!
-    
-    
     @IBOutlet weak var sideMenuView: UIView!
-    
-    
-    
-    @IBOutlet weak var refreshView: UIView!
-    
-    
-    
-    
-    
-    
     @IBOutlet weak var selectRecipientsView: UIViewX!
-    
     @IBOutlet weak var descripitionTextField: UITextView!
-    
-    
     @IBOutlet weak var cancelView: UIViewX!
-    
-    var entierRefName : [EntiercollegeDataDetails] = []
     
     var backGroundImage : String!
     var smallImageUrl : String!
     var addWebUrl : String!
     var comuncationMenuId : String!
-    
     var memberId : String!
     var priority : String!
     var collegeId : String!
-    var departmentId : String!
-    var sectionId : String!
-    var loginType : String!
-    var memberName : String!
-    var colgImg    : String!
-    var empty : String!
     var MobileNumber : String!
-    
     var previousAddId : Int = 0
-    
     var addapiRef : [AddDataDeatils] = []
-    
-    var loginDatas : [datalogin]!
-    var logindataprinci :[datalogin]!
     let maxLenghth = 500
     var password : String!
     var str : [String] = []
-    
     var strName : [String] = []
     var is_read_enabled = ""
     var is_write_enabled = ""
-    
     var TvCellidentifer = "NextPageTVTableViewCell"
     var historyDataDetails : [HistorySmsVoiceDataDetail] = []
+    
     override func viewDidLoad() {
         super.viewDidLoad()
         overrideUserInterfaceStyle = .light
         
-       
         descripitionTextField.text = "Enter the Description"
         descripitionTextField.textColor = UIColor.lightGray
-        
-        descripitionTextField.returnKeyType = .done
+        descripitionTextField.returnKeyType = .default
+        descripitionTextField.addDoneBtn()
         descripitionTextField.delegate = self
         
+        bigImg.setAdImage(
+            imageURL: backGroundImage,
+            adURL: addWebUrl,
+            from: self
+        )
         
-        bigImg.sd_setImage(with: URL(string: backGroundImage), placeholderImage: UIImage(named: "ic_white"))
-        
-        
-        smallImg.sd_setImage(with: URL(string: smallImageUrl), placeholderImage: UIImage(named: "ic_white"))
+        smallImg.setAdImage(
+            imageURL:smallImageUrl,
+            adURL: addWebUrl,
+            placeholder: UIImage(named: "Default_Ad_small"),
+            from: self
+        )
         
         tv.delegate = self
         tv.dataSource = self
         tv.isHidden = true
         nodataLbl.isHidden = true
-        
-        newTextMsgCheckBox.setImage(UIImage.init(named: "radios"), for: .normal)
-        
         sideMenuView.isHidden = true
         
         let defaults = UserDefaults.standard
@@ -154,125 +90,39 @@ class SenderComunicationPlusNextPageViewController: UIViewController,UITextViewD
         memberId = defaults.string(forKey: DefaultsKeys.memberid)
         priority = defaults.string(forKey: DefaultsKeys.priority)
         collegeId = defaults.string(forKey: DefaultsKeys.collegeid)
-        departmentId = defaults.string(forKey: DefaultsKeys.deptid)
-        sectionId = defaults.string(forKey: DefaultsKeys.sectionid)
-        loginType = defaults.string(forKey: DefaultsKeys.loginAsType)
-        memberName = defaults.string(forKey: DefaultsKeys.memberName)
         MobileNumber = defaults.string(forKey: DefaultsKeys.mobileNumber)
-        colgImg = defaults.string(forKey: DefaultsKeys.colglogo)
-        clgLogoImg.sd_setImage(with: URL(string:  colgImg), placeholderImage: UIImage(named: "EmptyCollegeIcon"))
-        
-        topMessageLabel.text = memberName
         password  = defaults.string(forKey: DefaultsKeys.Password)
-        
         
         descripitionTextField.delegate = self
         titleTextField.returnKeyType = .done
         titleTextField.delegate = self
         
-        
-        
         let TextRownib = UINib(nibName: TvCellidentifer, bundle: nil)
         tv.register(TextRownib, forCellReuseIdentifier: TvCellidentifer)
         
+        view.backgroundColor = .priorityColor
+        customTabBar.delegate = self
         
-        
-        if priority == "p1"{
-            tapBarView.backgroundColor = UIColor(named: "Principal" )
-            topLabels.text = "Principal"
-            
-        }
-        
-        else if priority == "p4"{
-            
-            topLabels.text = "Student"
-            
-        }
-        
-        else if priority == "p2" {
-            
-            tapBarView.backgroundColor = UIColor(named: "Teaching Staff" )
-            topLabels.text = "Hod"
-            
-        }
-        
-        else if priority == "p5"{
-            
-            
-            topLabels.text = "Father"
-            
-            
-        }
-        
-        else if priority == "p3"{
-            tapBarView.backgroundColor = UIColor(named: "Teaching Staff" )
-            topLabels.text = "Teacher"
-            
-        }
-        
-        else if priority == "p7"{
-            tapBarView.backgroundColor = UIColor(named: "univercityColorCod" )
-            topLabels.text = "University Head"
-            
-        }
         previousAddId = previousAddId + 1
         addApi()
         
-        
-        let disp = UITapGestureRecognizer(target: self, action: #selector(dispVc))
-        discripitionView.addGestureRecognizer(disp)
-        
-        
         let selectRecpient = UITapGestureRecognizer(target: self, action: #selector(SelectRepVc))
-        
         selectRecipientsView.addGestureRecognizer(selectRecpient)
         
         let cancel = UITapGestureRecognizer(target: self, action: #selector(cancelVC))
         cancelView.addGestureRecognizer(cancel)
         
-        
-        
-        
         let changeRolesGesture = UITapGestureRecognizer(target: self, action: #selector(priorityVc))
         changeRolesView.addGestureRecognizer(changeRolesGesture)
-        
-        let topname = UITapGestureRecognizer(target: self, action: #selector(priorityVc))
-        topNameview.addGestureRecognizer(topname)
-        
         
         let logoutGesture = UITapGestureRecognizer(target: self, action: #selector(logoutPressed))
         logoutView.addGestureRecognizer(logoutGesture)
         
-        
-        
-        let menuGestureHide = UITapGestureRecognizer(target: self, action: #selector(menu))
-        viewTap.addGestureRecognizer(menuGestureHide)
-        
-        let notificationGesture = UITapGestureRecognizer(target: self, action: #selector(notificationVc))
-        notificationView.addGestureRecognizer(notificationGesture)
-        
-        let refreshGesture = UITapGestureRecognizer(target: self, action: #selector(refreshVc))
-        refreshView.addGestureRecognizer(refreshGesture)
-        let loginRediectGesture = UITapGestureRecognizer(target: self, action: #selector(priorityVc))
-        redirectLoginView.addGestureRecognizer(loginRediectGesture)
-        
-        
         let faqGesture = UITapGestureRecognizer(target: self, action: #selector(faqRedirect))
         faqView.addGestureRecognizer(faqGesture)
         
-        
-        
-        let NewTextCheckBox = UITapGestureRecognizer(target: self, action: #selector(NewTextMsgVC))
-        newTextMsgCheckBox.addGestureRecognizer(NewTextCheckBox)
-        
-        
-        let historyCheckBoxs = UITapGestureRecognizer(target: self, action: #selector(HistoryMsgVC))
-        historyTextMsgCheckBox.addGestureRecognizer(historyCheckBoxs)
-        
-        
         let helpGesture = UITapGestureRecognizer(target: self, action: #selector(helpRedirect))
         helpView.addGestureRecognizer(helpGesture)
-        //
         
         let privacyPolicyGesture = UITapGestureRecognizer(target: self, action: #selector(privacyPolicyRedirect))
         privacyPolicyView.addGestureRecognizer(privacyPolicyGesture)
@@ -280,131 +130,39 @@ class SenderComunicationPlusNextPageViewController: UIViewController,UITextViewD
         let termsAndConditionGesture = UITapGestureRecognizer(target: self, action: #selector(termsAndCondition))
         termsAndConditionView.addGestureRecognizer(termsAndConditionGesture)
         
-        
-        
         let chagePassword = UITapGestureRecognizer(target: self, action: #selector(changePassowrdVC))
         changePasswordView.addGestureRecognizer(chagePassword)
         
+        NotificationCenter.default.addObserver(self, selector: #selector(keyboardWillShow(_:)), name: UIResponder.keyboardWillShowNotification, object: nil)
         
-        let singleTap = UITapGestureRecognizer(target: self, action: #selector(adLoad))
-        
-        bigImg.isUserInteractionEnabled = true
-        bigImg.addGestureRecognizer(singleTap)
-        
-        
-        
-        
-        
+        NotificationCenter.default.addObserver(self, selector: #selector(keyboardWillHide(_:)), name: UIResponder.keyboardWillHideNotification, object: nil)
     }
     
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    @IBAction func HistoryMsgVC(){
-        
-        
-        if historyTextMsgCheckBox.isChecked == true{
-            
-            historyTextMsgCheckBox.isChecked = false
-            
-          
-            newTextMsgCheckBox.isChecked = true
-            print("offff")
-            tv.isHidden = true
-            bottomOverAllView.isHidden = false
-            contentView.isHidden = false
-        }
-        
-        
-        
-        else{
-            
-            
-            newTextMsgCheckBox.isChecked = false
-            print("onnnnnn")
-            tv.isHidden = false
-            contentView.isHidden = true
-            bottomOverAllView.isHidden = true
-            HistoryApi()
-            
-            historyTextMsgCheckBox.isChecked = true
-        }
-        
-        
-        
+    deinit {
+        NotificationCenter.default.removeObserver(self)
     }
     
-    
-    
-    
-    @IBAction func NewTextMsgVC(){
+    @IBAction func SelectFromHistoryAct(_sender: UIButton){
         
-        nodataLbl.isHidden = true
-        if newTextMsgCheckBox.isChecked == true{
-            
-            newTextMsgCheckBox.isChecked = false
-            
-            
-            historyTextMsgCheckBox.isChecked = true
-            
-            tv.isHidden = false
-            contentView.isHidden = true
-            bottomOverAllView.isHidden = true
-            print("offff")
-        }
-        
-        
-        else{
-            
-            tv.isHidden = true
-            print("onnnnnn")
-            contentView.isHidden = false
-            bottomOverAllView.isHidden = false
-            historyTextMsgCheckBox.isChecked = false
-            newTextMsgCheckBox.isChecked = true
-        }
-        
-        
-        
-        
-        
-        
+        tv.isHidden = false
+        contentView.isHidden = true
+        selectRecipientsView.isHidden = true
+        HistoryApi()
+        newTextMessageBtn.setImage(UIImage(systemName: "circle"), for: .normal)
+        selectFromHistoryBtn.setImage(UIImage(systemName: "inset.filled.circle"), for: .normal)
     }
-    
-    
-    
-    
-    @IBAction func dispVc(){
+  
+    @IBAction func NewTextMessageAct(_sender: UIButton){
         
-        
-        discripitionView.isHidden = true
-        
+        tv.isHidden = true
+        contentView.isHidden = false
+        selectRecipientsView.isHidden = false
+        newTextMessageBtn.setImage(UIImage(systemName: "inset.filled.circle"), for: .normal)
+        selectFromHistoryBtn.setImage(UIImage(systemName: "circle"), for: .normal)
     }
-    
-    
-    @IBAction func adLoad(){
-        
-        
-        let vc = SendercomuniAddViewController(nibName: nil, bundle: nil)
-        
-        vc.AddWebUrl = addWebUrl
-        
-        vc.modalPresentationStyle = .fullScreen
-        present(vc, animated: true,completion: nil)
-        
-    }
-    
-    
     
     func textViewDidBeginEditing(_ textView: UITextView) {
         
-        print("true")
         if descripitionTextField.text == "Enter the Description" {
             descripitionTextField.text = ""
             descripitionTextField.textColor = UIColor.black
@@ -412,10 +170,7 @@ class SenderComunicationPlusNextPageViewController: UIViewController,UITextViewD
         }
     }
     
-    
-    
     func textViewDidEndEditing(_ textView: UITextView) {
-        print("false")
         if descripitionTextField.text == "" {
             descripitionTextField.text = "Enter the Description"
             descripitionTextField.textColor = UIColor.lightGray
@@ -426,39 +181,21 @@ class SenderComunicationPlusNextPageViewController: UIViewController,UITextViewD
         }
     }
     
-    
-    
     func textViewDidChange(_ textView: UITextView) {
-        lblCount.text = "\(maxLenghth - descripitionTextField.text.count)/"+"\(500)"
-        
-        
+        lblCount.text = "\(descripitionTextField.text.count)/"+"\(maxLenghth)"
     }
-    
-    
     
     func textView(_ textView: UITextView, shouldChangeTextIn range: NSRange, replacementText text: String) -> Bool {
         let newText = (descripitionTextField.text as NSString).replacingCharacters(in: range, with: text)
         let numberOfChars = newText.count
         
-        
-        if text == "\n" {
-            descripitionTextField.resignFirstResponder()
-            
-        }
-        
-        return numberOfChars < 500
+        return numberOfChars <= 500
     }
-    
-    
-    
     
     func textFieldShouldReturn(_ textField: UITextField) -> Bool {
         titleTextField.resignFirstResponder()
         return true
     }
-    
-    
-    
     
     func HistoryApi(){
         
@@ -487,9 +224,7 @@ class SenderComunicationPlusNextPageViewController: UIViewController,UITextViewD
         }
     }
     
-    
     func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
-        
         
         return historyDataDetails.count
     }
@@ -502,29 +237,28 @@ class SenderComunicationPlusNextPageViewController: UIViewController,UITextViewD
         
         let historys : HistorySmsVoiceDataDetail = historyDataDetails[indexPath.row]
         
-        
         cell.DiscreptionLbl.text = historys.description
         cell.msgContent.text = historys.msgcontent
-        cell.timeAndDateLbl.text = historys.timing
+        
+        if let timing = historys.timing {
+            let dateAndTime = timing.components(separatedBy: " - ")
+
+            cell.DateLbl.text = dateAndTime.first ?? ""
+            cell.TimeLbl.text = dateAndTime.dropFirst().joined(separator: " - ")
+        }
         
         let send  = sendGesture(target: self, action: #selector(sendVc))
         send.Discreption = historys.description
         send.MsgContent = historys.msgcontent
         cell.sendView.addGestureRecognizer(send)
         
-        
         return cell
-        
-        
     }
-    
-    
     
     func tableView(_ tableView: UITableView, heightForRowAt indexPath: IndexPath) -> CGFloat {
         
         return UITableView.automaticDimension
     }
-    
     
     
     @IBAction func backbtn(_ sender: Any) {
@@ -535,11 +269,7 @@ class SenderComunicationPlusNextPageViewController: UIViewController,UITextViewD
     
     @IBAction func sendVc(gesture : sendGesture){
         
-        
-        
         if priority == "p1"{
-            
-            
             
             let vc = SelectResipientsViewController(nibName: nil, bundle: nil)
             
@@ -584,9 +314,7 @@ class SenderComunicationPlusNextPageViewController: UIViewController,UITextViewD
             vc.modalPresentationStyle = .fullScreen
             present(vc, animated: true,completion: nil)
              
-        }
-        
-        else if priority == "p2"{
+        }else if priority == "p2"{
             
             let vc = HodSelectResipenceViewController(nibName: nil, bundle: nil)
             
@@ -607,78 +335,15 @@ class SenderComunicationPlusNextPageViewController: UIViewController,UITextViewD
     
     @IBAction func SelectRepVc(){
         
-        
-        
-        if priority == "p1"{
+        if titleTextField.text?.isEmpty == true {
+            AlertHelper.showOKAlert(on: self, title: "", message: "Please Enter the Title")
+        }else if descripitionTextField.text?.isEmpty == true || descripitionTextField.text == "Enter the Description"{
+            AlertHelper.showOKAlert(on: self, title: "", message: "Please Enter the Description")
+        }else {
             
-            
-            
-            if (titleTextField.text == "") {
+            switch priority {
                 
-                
-                
-                
-                
-                
-                let refreshAlert = UIAlertController(title: "", message: "Kindly Enter Title ", preferredStyle: UIAlertController.Style.alert)
-                
-                refreshAlert.addAction(UIAlertAction(title: "OK", style: .default, handler: { (action: UIAlertAction!) in
-                    
-                }))
-                
-                
-                
-                present(refreshAlert, animated: true, completion: nil)
-                
-                
-            }
-            
-            
-            
-            else if (descripitionTextField.text == "Enter the Description"){
-                
-                
-                
-                
-                let refreshAlert = UIAlertController(title: "", message: "Kindly Enter Description", preferredStyle: UIAlertController.Style.alert)
-                
-                refreshAlert.addAction(UIAlertAction(title: "OK", style: .default, handler: { (action: UIAlertAction!) in
-                    
-                }))
-                
-                
-                
-                present(refreshAlert, animated: true, completion: nil)
-                
-                
-            }
-            
-            
-            
-            
-            else if (descripitionTextField.text == ""){
-                
-                
-                
-                
-                
-                
-                
-                let refreshAlert = UIAlertController(title: "", message: "Kindly Enter Description", preferredStyle: UIAlertController.Style.alert)
-                
-                refreshAlert.addAction(UIAlertAction(title: "OK", style: .default, handler: { (action: UIAlertAction!) in
-                    
-                }))
-                
-                
-                
-                present(refreshAlert, animated: true, completion: nil)
-                
-                
-            }
-            
-            
-            else{
+            case "p1":
                 
                 let vc = SelectResipientsViewController(nibName: nil, bundle: nil)
                 
@@ -687,287 +352,12 @@ class SenderComunicationPlusNextPageViewController: UIViewController,UITextViewD
                 vc.str = str
                 vc.is_read_enabled = is_read_enabled
                 vc.is_write_enabled = is_write_enabled
-                
                 vc.titlesTextField = titleTextField.text
                 vc.discreptionss = descripitionTextField.text
                 vc.modalPresentationStyle = .fullScreen
                 present(vc, animated: true,completion: nil)
                 
-            }
-            
-        }
-        
-        
-        else if priority == "p3"{
-            
-            if (titleTextField.text == "") {
-                
-                
-                
-                
-                let refreshAlert = UIAlertController(title: "", message: "Kindly Enter Title", preferredStyle: UIAlertController.Style.alert)
-                
-                refreshAlert.addAction(UIAlertAction(title: "OK", style: .default, handler: { (action: UIAlertAction!) in
-                    
-                }))
-                
-                
-                
-                present(refreshAlert, animated: true, completion: nil)
-                
-                
-            }
-            
-            
-            
-            else if (descripitionTextField.text == "Enter the Description"){
-                
-                
-                
-                
-                
-                
-                
-                
-                let refreshAlert = UIAlertController(title: "", message: "Kindly Enter Description", preferredStyle: UIAlertController.Style.alert)
-                
-                refreshAlert.addAction(UIAlertAction(title: "OK", style: .default, handler: { (action: UIAlertAction!) in
-                    
-                }))
-                
-                
-                
-                present(refreshAlert, animated: true, completion: nil)
-                
-                
-            }
-            
-            
-            
-            
-            else if (descripitionTextField.text == ""){
-                
-                
-                
-                
-                
-                
-                
-                let refreshAlert = UIAlertController(title: "", message: "Kindly Enter Description", preferredStyle: UIAlertController.Style.alert)
-                
-                refreshAlert.addAction(UIAlertAction(title: "OK", style: .default, handler: { (action: UIAlertAction!) in
-                    
-                }))
-                
-                
-                
-                present(refreshAlert, animated: true, completion: nil)
-                
-                
-                
-                
-            }
-            
-            
-            
-            
-            
-            else{
-                
-                let vc = HodRespienViewController(nibName: nil, bundle: nil)
-                
-                vc.resivre = comuncationMenuId
-                vc.titlesTextField = titleTextField.text
-                vc.discreptionss = descripitionTextField.text
-                vc.strName = strName
-                vc.str = str
-                vc.is_read_enabled = is_read_enabled
-                vc.is_write_enabled = is_write_enabled
-                
-                vc.modalPresentationStyle = .fullScreen
-                present(vc, animated: true,completion: nil)
-                
-            }
-            
-            
-            
-            
-            
-        }
-        
-        
-        
-        else if priority == "p7"{
-            
-            if (titleTextField.text == "") {
-                
-                
-                
-                
-                let refreshAlert = UIAlertController(title: "", message: "Kindly Enter Title", preferredStyle: UIAlertController.Style.alert)
-                
-                refreshAlert.addAction(UIAlertAction(title: "OK", style: .default, handler: { (action: UIAlertAction!) in
-                    
-                }))
-                
-                
-                
-                present(refreshAlert, animated: true, completion: nil)
-                
-                
-            }
-            
-            
-            
-            else if (descripitionTextField.text == "Enter the Description"){
-                
-                
-                
-                
-                
-                
-                
-                
-                let refreshAlert = UIAlertController(title: "", message: "Kindly Enter Description", preferredStyle: UIAlertController.Style.alert)
-                
-                refreshAlert.addAction(UIAlertAction(title: "OK", style: .default, handler: { (action: UIAlertAction!) in
-                    
-                }))
-                
-                
-                
-                present(refreshAlert, animated: true, completion: nil)
-                
-                
-            }
-            
-            
-            
-            
-            else if (descripitionTextField.text == ""){
-                
-                
-                
-                
-                
-                
-                
-                let refreshAlert = UIAlertController(title: "", message: "Kindly Enter Description", preferredStyle: UIAlertController.Style.alert)
-                
-                refreshAlert.addAction(UIAlertAction(title: "OK", style: .default, handler: { (action: UIAlertAction!) in
-                    
-                }))
-                
-                
-                
-                present(refreshAlert, animated: true, completion: nil)
-                
-                
-                
-                
-            }
-            
-            
-            
-            
-            
-            else{
-                
-                let vc = GroupHeadViewController(nibName: nil, bundle: nil)
-                
-                vc.resivre = comuncationMenuId
-                vc.titlesTextField = titleTextField.text
-                vc.discreptionss = descripitionTextField.text
-                vc.strName = strName
-                vc.str = str
-                vc.is_read_enabled = is_read_enabled
-                vc.is_write_enabled = is_write_enabled
-                
-                vc.modalPresentationStyle = .fullScreen
-                present(vc, animated: true,completion: nil)
-                
-            }
-            
-            
-            
-            
-            
-        }
-        
-        else if priority == "p2"{
-            
-            
-            if (titleTextField.text == "") {
-                
-                
-                
-                
-                
-                
-                
-                let refreshAlert = UIAlertController(title: "", message: "Kindly Enter Title", preferredStyle: UIAlertController.Style.alert)
-                
-                refreshAlert.addAction(UIAlertAction(title: "OK", style: .default, handler: { (action: UIAlertAction!) in
-                    
-                }))
-                
-                
-                
-                present(refreshAlert, animated: true, completion: nil)
-                
-                
-            }
-            
-            
-            
-            else if (descripitionTextField.text == "Enter the Description"){
-                
-                
-                
-                
-                
-                
-                
-                let refreshAlert = UIAlertController(title: "", message: "Kindly Enter Description", preferredStyle: UIAlertController.Style.alert)
-                
-                refreshAlert.addAction(UIAlertAction(title: "OK", style: .default, handler: { (action: UIAlertAction!) in
-                    
-                }))
-                
-                
-                
-                present(refreshAlert, animated: true, completion: nil)
-                
-            }
-            
-            
-            
-            
-            else if (descripitionTextField.text == ""){
-                
-                
-                
-                
-                
-                
-                
-                let refreshAlert = UIAlertController(title: "", message: "Kindly Enter Description", preferredStyle: UIAlertController.Style.alert)
-                
-                refreshAlert.addAction(UIAlertAction(title: "OK", style: .default, handler: { (action: UIAlertAction!) in
-                    
-                }))
-                
-                
-                
-                present(refreshAlert, animated: true, completion: nil)
-                
-                
-                
-            }
-            
-            
-            
-            else{
+            case "p2":
                 
                 let vc = HodSelectResipenceViewController(nibName: nil, bundle: nil)
                 
@@ -978,20 +368,44 @@ class SenderComunicationPlusNextPageViewController: UIViewController,UITextViewD
                 vc.str = str
                 vc.is_read_enabled = is_read_enabled
                 vc.is_write_enabled = is_write_enabled
-                
                 vc.modalPresentationStyle = .fullScreen
                 present(vc, animated: true,completion: nil)
                 
+            case "p3":
+                
+                let vc = HodRespienViewController(nibName: nil, bundle: nil)
+                
+                vc.resivre = comuncationMenuId
+                vc.titlesTextField = titleTextField.text
+                vc.discreptionss = descripitionTextField.text
+                vc.strName = strName
+                vc.str = str
+                vc.is_read_enabled = is_read_enabled
+                vc.is_write_enabled = is_write_enabled
+                vc.modalPresentationStyle = .fullScreen
+                present(vc, animated: true,completion: nil)
+                
+            case "p7" :
+                
+                let vc = GroupHeadViewController(nibName: nil, bundle: nil)
+                
+                vc.resivre = comuncationMenuId
+                vc.titlesTextField = titleTextField.text
+                vc.discreptionss = descripitionTextField.text
+                vc.strName = strName
+                vc.str = str
+                vc.is_read_enabled = is_read_enabled
+                vc.is_write_enabled = is_write_enabled
+                vc.modalPresentationStyle = .fullScreen
+                present(vc, animated: true,completion: nil)
+                
+            default :
+                break
             }
-            
-            
         }
     }
     
-    
-    
     func addApi(){
-        
         
         var add = AddApiModal()
         
@@ -1013,24 +427,40 @@ class SenderComunicationPlusNextPageViewController: UIViewController,UITextViewD
             
             switch result {
             case .success(let success):
-                if success.Status == 1 {
+         
                     addapiRef = success.data ?? []
                     
-                    for i in addapiRef{
-                      
-                        bigImg.sd_setImage(with: URL(string: i.background_image ?? ""), placeholderImage: UIImage(named: "ic_white"))
-                        
-                        smallImg.sd_setImage(with: URL(string: i.add_image ?? ""), placeholderImage: UIImage(named: "ic_white"))
-                        
-                        let singleTap = adds(target: self, action: #selector(adLoad))
-                        singleTap.url = i.add_url
-                        bigImg.isUserInteractionEnabled = true
-                        bigImg.addGestureRecognizer(singleTap)
-                    }
-                }
+                    let ad = addapiRef.first
+                  
+                    bigImg.setAdImage(
+                        imageURL: ad?.background_image,
+                        adURL: ad?.add_url,
+                        from: self
+                    )
+
+                    smallImg.setAdImage(
+                        imageURL: ad?.add_image,
+                        adURL: ad?.add_url,
+                        placeholder: UIImage(named: "Default_Ad_small"),
+                        from: self
+                    )
+                
                 
             case .failure(let failure):
                 print(failure.localizedDescription)
+                
+                bigImg.setAdImage(
+                    imageURL: "",
+                    adURL: "",
+                    from: self
+                )
+
+                smallImg.setAdImage(
+                    imageURL:"",
+                    adURL: "",
+                    placeholder: UIImage(named: "Default_Ad_small"),
+                    from: self
+                )
             }
         }
     }
@@ -1048,7 +478,6 @@ class SenderComunicationPlusNextPageViewController: UIViewController,UITextViewD
         present(vc, animated: true, completion: nil)
     }
     
-    
     @IBAction func termsAndCondition() {
         
         let vc = MenuTermsViewController(nibName: nil, bundle: nil)
@@ -1059,39 +488,15 @@ class SenderComunicationPlusNextPageViewController: UIViewController,UITextViewD
     
     @IBAction func logoutPressed() {
         
-        
-        
-        let refreshAlert = UIAlertController(title: "", message: "Are you sure do you want to logout", preferredStyle: UIAlertController.Style.alert)
-        
-        refreshAlert.addAction(UIAlertAction(title: "YES", style: .default, handler: { (action: UIAlertAction!) in
-            
-            
-            UserDefaults.standard.removeObject(forKey: DefaultsKeys.mobileNumber)
-            
-            let vc = LoginNewViewController(nibName: nil, bundle: nil)
-            vc.modalPresentationStyle = .fullScreen
-            
-            self.present(vc, animated: true, completion: nil)
-            
-            
-        }))
-        
-        
-        refreshAlert.addAction(UIAlertAction(title: "NO", style: .cancel, handler: { (action: UIAlertAction!) in
-            print("Handle Cancel Logic here")
-        }))
-        
-        present(refreshAlert, animated: true, completion: nil)
+        LogoutManager.shared.showLogoutAlert(from: self)
         
     }
     
     
     @IBAction func faqRedirect() {
-        print("faqRedirect")
         let vc = FaqViewController(nibName: nil, bundle: nil)
         vc.modalPresentationStyle = .fullScreen
         present(vc, animated: true, completion: nil)
-        
     }
     
     @IBAction func privacyPolicyRedirect() {
@@ -1102,97 +507,64 @@ class SenderComunicationPlusNextPageViewController: UIViewController,UITextViewD
         
     }
     
-    
-    
-    
-    
-    @IBAction func refreshVc() {
-        
-        print("refreshVcWork")
-        KRProgressHUD.show()
-        
-        DispatchQueue.main.asyncAfter(deadline: .now() + 1) {
-            
-            
-            KRProgressHUD.dismiss()
-            
-        }
-        
-        
-    }
-    
-    
-    @IBAction func notificationVc() {
-        print("NotificationViewController")
-        let vc = NotificationViewController(nibName: nil, bundle: nil)
-        vc.modalPresentationStyle = .fullScreen
-        present(vc, animated: true, completion: nil)
-        
-    }
-    
-    
-    
-    
-    @IBAction func menu() {
-        
-        if sideMenuView.isHidden == true{
-            
-            sideMenuView.isHidden = false
-            //
-            
-            print("menuVisble")
-        }
-        
-        else{
-            
-            sideMenuView.isHidden = true
-            
-            print("mddffenuVisble")
-        }
-        
-        
-    }
-    
-    
     @IBAction func changePassowrdVC(){
         
-        let vc = ChangePasswordViewController(nibName: nil, bundle: nil)
+        let vc = ChangePasswordVC(nibName: nil, bundle: nil)
         vc.modalPresentationStyle = .fullScreen
         present(vc, animated: true, completion: nil)
-        
-        
-        
+         
     }
-    
-    
-    
-    
-    
-    
-    
+   
     @IBAction func priorityVc() {
         
-        let vc = PriorityViewController(nibName: nil, bundle: nil)
+        let vc = PriorityScreenVC(nibName: nil, bundle: nil)
         vc.modalPresentationStyle = .fullScreen
         present(vc, animated: true,completion: nil)
     }
-    
-    
-    
     
     func textField(_ textField: UITextField, shouldChangeCharactersIn range: NSRange, replacementString string: String) -> Bool {
         
         return range.location <= 99
     }
     
+    @objc private func keyboardWillShow(_ notification: Notification) {
+        
+        guard let keyboardFrame = notification.userInfo?[
+            UIResponder.keyboardFrameEndUserInfoKey
+        ] as? CGRect else { return }
+        
+        let keyboardHeight = keyboardFrame.height + 20
+        
+        scrollView.contentInset.bottom = keyboardHeight
+        scrollView.verticalScrollIndicatorInsets.bottom = keyboardHeight
+        
+//        DispatchQueue.main.async {
+//               self.scrollView.scrollRectToVisible(
+//                   self.descripitionTextField.frame,
+//                   animated: true
+//               )
+//           }
+    }
+    
+    @objc private func keyboardWillHide(_ notification: Notification) {
+        scrollView.contentInset.bottom = 0
+           scrollView.verticalScrollIndicatorInsets.bottom = 0
+    }
+}
+
+@available(iOS 16.0, *)
+extension SenderComunicationPlusNextPageViewController : CustomTabBarDelegate {
+    func didTapSearch() {
+    }
+    
+    func didTapSideMenu() {
+        sideMenuView.isHidden.toggle()
+    }
 }
 
 
 class sendGesture : UITapGestureRecognizer{
     
-    
     var MsgContent : String!
     var Discreption : String!
-    
-    
 }

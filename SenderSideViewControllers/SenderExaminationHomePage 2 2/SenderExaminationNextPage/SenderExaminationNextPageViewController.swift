@@ -39,8 +39,6 @@ final class SenderExaminationNextPageViewController: UIViewController, UITableVi
     @IBOutlet private weak var refreshView: UIView!
     @IBOutlet private weak var notificationView: UIView!
     @IBOutlet private weak var privacyPolicyView: UIView!
-    @IBOutlet private weak var swipeMenuHeight: NSLayoutConstraint!
-    @IBOutlet private weak var reusee: ReuseView!
 
     // MARK: - Properties
     private let identifer = "ExamViewPageTvTableViewCell"
@@ -111,13 +109,6 @@ final class SenderExaminationNextPageViewController: UIViewController, UITableVi
         applyPriorityAppearance()
         applyBackgroundAppearance()
 
-        // Swipe menu handling
-        swipeMenuHeight.constant = 150
-        reusee.call_back = { [weak self] _ in
-            guard let self = self else { return }
-            self.swipeMenuHeight.constant = self.reusee.callid
-        }
-
         // API Calls
         addApi()
         examViewPage()
@@ -160,19 +151,19 @@ final class SenderExaminationNextPageViewController: UIViewController, UITableVi
         switch priority {
         case "p1":
             view.backgroundColor = UIColor(named: "Principal")
-            reusee.menuImg.image = UIImage(named: "principalBigMenu")
+           
         case "p4":
             view.backgroundColor = UIColor(named: "studentViewColors")
-            reusee.menuImg.image = UIImage(named: "studentSwipeImage")
+           
         case "p3", "p2":
             view.backgroundColor = UIColor(named: "Teaching Staff")
-            reusee.menuImg.image = UIImage(named: "HodImage")
+            
         case "p5":
             view.backgroundColor = UIColor(named: "FatherColor")
-            reusee.menuImg.image = UIImage(named: "StaffBigMenu")
+           
         case "p6":
             view.backgroundColor = UIColor(named: "Teaching Staff")
-            reusee.menuImg.image = UIImage(named: "HodImage")
+           
         default:
             break
         }
@@ -217,12 +208,6 @@ final class SenderExaminationNextPageViewController: UIViewController, UITableVi
     }
 
     // MARK: - Actions
-    @IBAction private func adLoad(gesture: SenderExamAddsss) {
-        let vc = SenderExamAddVcViewController(nibName: nil, bundle: nil)
-        vc.AddWebUrl = gesture.addUrls
-        vc.modalPresentationStyle = .fullScreen
-        present(vc, animated: true, completion: nil)
-    }
 
     @IBAction private func EditVc(ges: DeleteExam) {
         let vc = GetSectionAndViewController(nibName: nil, bundle: nil)
@@ -324,18 +309,7 @@ final class SenderExaminationNextPageViewController: UIViewController, UITableVi
     }
 
     @IBAction private func logoutPressed() {
-        let refreshAlert = UIAlertController(title: "", message: "Are you sure do you want to logout", preferredStyle: .alert)
-
-        refreshAlert.addAction(UIAlertAction(title: "YES", style: .default, handler: { [weak self] _ in
-            guard let self = self else { return }
-            UserDefaults.standard.removeObject(forKey: DefaultsKeys.mobileNumber)
-            let vc = LoginNewViewController(nibName: nil, bundle: nil)
-            vc.modalPresentationStyle = .fullScreen
-            self.present(vc, animated: true, completion: nil)
-        }))
-
-        refreshAlert.addAction(UIAlertAction(title: "NO", style: .cancel, handler: nil))
-        present(refreshAlert, animated: true, completion: nil)
+        LogoutManager.shared.showLogoutAlert(from: self)
     }
 
     @IBAction private func faqRedirect() {
@@ -370,13 +344,13 @@ final class SenderExaminationNextPageViewController: UIViewController, UITableVi
     }
 
     @IBAction private func changePassowrdVC() {
-        let vc = ChangePasswordViewController(nibName: nil, bundle: nil)
+        let vc = ChangePasswordVC(nibName: nil, bundle: nil)
         vc.modalPresentationStyle = .fullScreen
         present(vc, animated: true, completion: nil)
     }
 
     @IBAction private func priorityVc() {
-        let vc = PriorityViewController(nibName: nil, bundle: nil)
+        let vc = PriorityScreenVC(nibName: nil, bundle: nil)
         vc.modalPresentationStyle = .fullScreen
         present(vc, animated: true, completion: nil)
     }
@@ -448,24 +422,40 @@ final class SenderExaminationNextPageViewController: UIViewController, UITableVi
 
             switch result {
             case .success(let success):
-                if success.Status == 1 {
-                    self.addapiRef = success.data ?? []
+         
+                    addapiRef = success.data ?? []
+                    
+                    let ad = addapiRef.first
+                  
+                    bigImg.setAdImage(
+                        imageURL: ad?.background_image,
+                        adURL: ad?.add_url,
+                        from: self
+                    )
 
-                    for i in self.addapiRef {
-                        self.addImageBackGroundurl = i.background_image ?? ""
-                        self.smallimagUrl = i.add_image ?? ""
-
-                        self.bigImg.sd_setImage(with: URL(string: i.background_image ?? ""), placeholderImage: UIImage(named: "ic_white"))
-                        self.smallImg.sd_setImage(with: URL(string: i.add_image ?? ""), placeholderImage: UIImage(named: "ic_white"))
-
-                        let singleTap = adds(target: self, action: #selector(self.adLoad))
-                        singleTap.url = i.add_url
-                        self.bigImg.isUserInteractionEnabled = true
-                        self.bigImg.addGestureRecognizer(singleTap)
-                    }
-                }
+                    smallImg.setAdImage(
+                        imageURL: ad?.add_image,
+                        adURL: ad?.add_url,
+                        placeholder: UIImage(named: "Default_Ad_small"),
+                        from: self
+                    )
+                
+                
             case .failure(let failure):
                 print(failure.localizedDescription)
+                
+                bigImg.setAdImage(
+                    imageURL: "",
+                    adURL: "",
+                    from: self
+                )
+
+                smallImg.setAdImage(
+                    imageURL:"",
+                    adURL: "",
+                    placeholder: UIImage(named: "Default_Ad_small"),
+                    from: self
+                )
             }
         }
     }
@@ -523,9 +513,6 @@ final class SenderExaminationNextPageViewController: UIViewController, UITableVi
 }
 
 // MARK: - Gesture Subclasses
-final class SenderExamAddsss: UITapGestureRecognizer {
-    var addUrls: String!
-}
 
 final class examdetails: UITapGestureRecognizer {
     var SubjectsList: [examViewSubjectDataDetails] = []

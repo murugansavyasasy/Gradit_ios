@@ -14,6 +14,16 @@ struct loginNewModal : Codable{
 struct LoginModal: Codable{
     var mobilenumber : String?
     var Password : String?
+    var secure_id: String?
+    var device_type: String?
+}
+
+//MARK: Logout
+struct LogoutModel: Codable {
+
+    var mobilenumber : String
+    var secure_id : String
+    var device_type : String
 }
 
 //MARK: Device Token

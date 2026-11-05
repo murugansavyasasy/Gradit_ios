@@ -15,18 +15,12 @@ import KRProgressHUD
 @available(iOS 16.0, *)
 class ChatSenderInteractViewController: UIViewController,UITableViewDataSource,UITableViewDelegate, UIGestureRecognizerDelegate,UITextFieldDelegate {
     
-    @IBOutlet weak var reusee: ReuseView!
-    @IBOutlet weak var swipeMenuHeight: NSLayoutConstraint!
+
     
     
     @IBOutlet weak var replyViewHeight: NSLayoutConstraint!
     @IBOutlet weak var chatMsgHight: NSLayoutConstraint!
-    
-    
-    
-    @IBOutlet weak var tapBarView: UIView!
-    @IBOutlet weak var redirectLoginView: UIViewX!
-    
+    @IBOutlet weak var CustomTabBar: CustomTabBar!
     @IBOutlet weak var subLabel: UILabel!
     
     @IBOutlet weak var subjectNameLabel: UILabel!
@@ -35,19 +29,10 @@ class ChatSenderInteractViewController: UIViewController,UITableViewDataSource,U
     
     @IBOutlet weak var semLabel: UILabel!
     @IBOutlet weak var secLabel: UILabel!
-    
-    @IBOutlet weak var viewTap: UIView!
-    
-    
     @IBOutlet weak var noDataTextLabel: UILabel!
     
     @IBOutlet weak var noDataTextView: UIView!
-    
-    
-    
-    @IBOutlet weak var topLabels: UILabel!
-    @IBOutlet weak var notificationView: UIView!
-    
+   
     @IBOutlet weak var privacyPolicyView: UIView!
     
     @IBOutlet weak var faqView: UIView!
@@ -62,17 +47,8 @@ class ChatSenderInteractViewController: UIViewController,UITableViewDataSource,U
     
     @IBOutlet weak var termsAndConditionView: UIView!
     
-    
-    @IBOutlet weak var refreshView: UIView!
-    
     @IBOutlet weak var changeRolesView: UIView!
-    
-    @IBOutlet weak var topMessageLabel: UILabel!
-    
-    
-    
-    @IBOutlet weak var clgLogoImg: UIImageView!
-    
+   
     @IBOutlet weak var sideMenuView: UIView!
     
     @IBOutlet weak var chatReplyShowView: UIView!
@@ -143,12 +119,18 @@ class ChatSenderInteractViewController: UIViewController,UITableViewDataSource,U
     var is_write_enabled = ""
     var isRefresh: Bool = false
     var selecedReplyChat: ChatSenderInteractData?
+    private var originalViewY: CGFloat = 0
     
     override func viewDidLoad() {
         
         super.viewDidLoad()
         
+        CustomTabBar.delegate = self
+        
         overrideUserInterfaceStyle = .light
+        
+        originalViewY = view.frame.origin.y
+        
         NotificationCenter.default.addObserver(self, selector: #selector(keyboardWillShow), name: UIResponder.keyboardWillShowNotification, object: nil)
         NotificationCenter.default.addObserver(self, selector: #selector(keyboardWillHide), name: UIResponder.keyboardWillHideNotification, object: nil)
         
@@ -172,63 +154,8 @@ class ChatSenderInteractViewController: UIViewController,UITableViewDataSource,U
         
         userID = defaults.string(forKey: DefaultsKeys.memberid)
         priority = defaults.string(forKey: DefaultsKeys.priority)
-        
-        topMessageLabel.text = defaults.string(forKey: DefaultsKeys.memberName)
-        
-        
-        colgImg = defaults.string(forKey: DefaultsKeys.colglogo)
-        clgLogoImg.sd_setImage(with: URL(string:  colgImg), placeholderImage: UIImage(named: "EmptyCollegeIcon"))
-        
-        print("   chatMsgHight.constant = 150",   chatMsgHight.constant)
-        if priority == "p1"{
-            view.backgroundColor = UIColor(named: "Principal" )
-            tapBarView.backgroundColor = UIColor(named: "Principal" )
-            topLabels.text = "Principal"
-            
-        }
-        
-        else if priority == "p4"{
-            
-            topLabels.text = "Student"
-            
-        }
-        
-        else if priority == "p2"{
-            view.backgroundColor = UIColor(named: "Teaching Staff" )
-            tapBarView.backgroundColor = UIColor(named: "Teaching Staff" )
-            topLabels.text = "Hod"
-            
-        }
-        
-        else if  priority == "p3" {
-            view.backgroundColor = UIColor(named: "Teaching Staff" )
-            tapBarView.backgroundColor = UIColor(named: "Teaching Staff" )
-            topLabels.text = "Teacher"
-        }
-        
-        
-        
-        
-        else if priority == "p5"{
-            
-            
-            topLabels.text = "Father"
-            
-            
-            
-        }
-        
-        else if priority == "p7"{
-            
-            
-            topLabels.text = "univercityColorCod"
-            
-            
-            
-        }
-        
-        
-        
+      
+        view.backgroundColor = .priorityColor
         
         if is_read_enabled == "1"{
             
@@ -267,7 +194,7 @@ class ChatSenderInteractViewController: UIViewController,UITableViewDataSource,U
             print("PrincipalVieewwColor")
             view.backgroundColor = UIColor(named: "Principal" )
             
-            reusee.menuImg.image = UIImage(named: "principalBigMenu")
+          
             
         }else if priority == "p4" {
             
@@ -275,14 +202,14 @@ class ChatSenderInteractViewController: UIViewController,UITableViewDataSource,U
             view.backgroundColor = UIColor(named: "studentViewColors")
             
             
-            reusee.menuImg.image = UIImage(named: "studentSwipeImage")
+           
             
         } else if priority == "p3" ||  priority == "p2" {
             
             print("HooodddVieewwColor")
             view.backgroundColor = UIColor(named: "Teaching Staff")
             
-            reusee.menuImg.image = UIImage(named: "HodImage")
+           
             
         }
         else if priority == "p5"{
@@ -291,7 +218,7 @@ class ChatSenderInteractViewController: UIViewController,UITableViewDataSource,U
             
             view.backgroundColor = UIColor(named: "FatherColor")
             
-            reusee.menuImg.image = UIImage(named: "StaffBigMenu")
+         
             
             
         }
@@ -302,41 +229,15 @@ class ChatSenderInteractViewController: UIViewController,UITableViewDataSource,U
             
             view.backgroundColor = UIColor(named: "Teaching Staff")
             
-            reusee.menuImg.image = UIImage(named: "HodImage")
+          
             
             
         }
         
-        swipeMenuHeight.constant = 150
-        reusee.call_back = { [self]
-            (val) in
-            
-            
-            self.swipeMenuHeight.constant =  reusee.callid
-            
-            print("ChatSenderInteractViewController",reusee.callid)
-            
-            
-        }
-        
-        
-        
+     
         let backGesture = UITapGestureRecognizer(target: self, action: #selector( backVc))
         
         backView.addGestureRecognizer(backGesture)
-        
-        
-        
-        
-        let menuGestureHide = UITapGestureRecognizer(target: self, action: #selector(menu))
-        viewTap.addGestureRecognizer(menuGestureHide)
-        
-        let notificationGesture = UITapGestureRecognizer(target: self, action: #selector(notificationVc))
-        notificationView.addGestureRecognizer(notificationGesture)
-        
-        let refreshGesture = UITapGestureRecognizer(target: self, action: #selector(refreshVc))
-        refreshView.addGestureRecognizer(refreshGesture)
-        
         
         let faqGesture = UITapGestureRecognizer(target: self, action: #selector(faqRedirect))
         faqView.addGestureRecognizer(faqGesture)
@@ -366,9 +267,6 @@ class ChatSenderInteractViewController: UIViewController,UITableViewDataSource,U
         
         let changeRol = UITapGestureRecognizer(target: self, action: #selector(priorityVc))
         changeRolesView.addGestureRecognizer(changeRol)
-        
-        let loginRediectGesture = UITapGestureRecognizer(target: self, action: #selector(priorityVc))
-        redirectLoginView.addGestureRecognizer(loginRediectGesture)
         
         chatIntView.addGestureRecognizer(UITapGestureRecognizer(target: self, action: #selector(hideReplyView)))
         
@@ -407,20 +305,36 @@ class ChatSenderInteractViewController: UIViewController,UITableViewDataSource,U
         }
         
     }
-    @objc func keyboardWillShow(notification: NSNotification) {
+    
+    @objc func keyboardWillShow(notification: Notification) {
         
-        if let keyboardSize = (notification.userInfo?[UIResponder.keyboardFrameEndUserInfoKey] as? NSValue)?.cgRectValue {
-            if self.view.frame.origin.y == 0 {
-                self.view.frame.origin.y -= keyboardSize.height-91
-                print("keyboardSize.height",keyboardSize.height)
-            }
+        guard let keyboardFrame = notification.userInfo?[
+            UIResponder.keyboardFrameEndUserInfoKey
+        ] as? CGRect else {
+            return
         }
+        
+        let keyboardHeight = keyboardFrame.height
+        
+        // Move the entire screen upward
+        let moveUp = keyboardHeight + 5
+        
+        UIView.animate(
+            withDuration: 0.3,
+            animations: {
+                self.view.frame.origin.y = self.originalViewY - moveUp
+            }
+        )
     }
     
-    @objc func keyboardWillHide(notification: NSNotification) {
-        if self.view.frame.origin.y != 0 {
-            self.view.frame.origin.y = 0
-        }
+    @objc func keyboardWillHide(notification: Notification) {
+        
+        UIView.animate(
+            withDuration: 0.3,
+            animations: {
+                self.view.frame.origin.y = self.originalViewY
+            }
+        )
     }
     
     
@@ -729,30 +643,7 @@ class ChatSenderInteractViewController: UIViewController,UITableViewDataSource,U
     
     @IBAction func logoutPressed() {
         
-        
-        
-        
-        let refreshAlert = UIAlertController(title: "", message: "Are you sure do you want to logout", preferredStyle: UIAlertController.Style.alert)
-        
-        refreshAlert.addAction(UIAlertAction(title: "YES", style: .default, handler: { (action: UIAlertAction!) in
-            
-            
-            UserDefaults.standard.removeObject(forKey: DefaultsKeys.mobileNumber)
-            
-            let vc = LoginNewViewController(nibName: nil, bundle: nil)
-            vc.modalPresentationStyle = .fullScreen
-            
-            self.present(vc, animated: true, completion: nil)
-            
-            
-        }))
-        
-        
-        refreshAlert.addAction(UIAlertAction(title: "NO", style: .cancel, handler: { (action: UIAlertAction!) in
-            print("Handle Cancel Logic here")
-        }))
-        
-        present(refreshAlert, animated: true, completion: nil)
+        LogoutManager.shared.showLogoutAlert(from: self)
         
     }
     
@@ -775,21 +666,6 @@ class ChatSenderInteractViewController: UIViewController,UITableViewDataSource,U
         
     }
     
-    
-    @IBAction func refreshVc() {
-        
-        print("refreshVcWork")
-        KRProgressHUD.show()
-        
-        DispatchQueue.main.asyncAfter(deadline: .now() + 1) {
-            
-            KRProgressHUD.dismiss()
-            
-        }
-        
-        scrollToBottom()
-    }
-    
     func scrollToBottom(){
         
         DispatchQueue.main.async { [self] in
@@ -805,36 +681,16 @@ class ChatSenderInteractViewController: UIViewController,UITableViewDataSource,U
     }
 
     
-    @IBAction func notificationVc() {
-        print("NotificationViewController")
-        let vc = NotificationViewController(nibName: nil, bundle: nil)
-        vc.modalPresentationStyle = .fullScreen
-        present(vc, animated: false, completion: nil)
-       
-    }
-    
     @IBAction func changePassowrdVC(){
         
-        let vc = ChangePasswordViewController(nibName: nil, bundle: nil)
+        let vc = ChangePasswordVC(nibName: nil, bundle: nil)
         vc.modalPresentationStyle = .fullScreen
         present(vc, animated: true, completion: nil)
         
     }
-    
-    @IBAction func menu() {
-        
-        if sideMenuView.isHidden == true{
-            
-            sideMenuView.isHidden = false
-        } else{
-            
-            sideMenuView.isHidden = true
-        }
-    }
-    
-    
+   
     @IBAction func priorityVc() {
-        let vc = PriorityViewController(nibName: nil, bundle: nil)
+        let vc = PriorityScreenVC(nibName: nil, bundle: nil)
         vc.modalPresentationStyle = .fullScreen
         present(vc, animated: true,completion: nil)
     }
@@ -848,7 +704,18 @@ class ChatSenderInteractViewController: UIViewController,UITableViewDataSource,U
     
 }
 
-
+@available(iOS 16.0, *)
+extension ChatSenderInteractViewController : CustomTabBarDelegate {
+    func didTapSearch() {
+        
+    }
+    
+    func didTapSideMenu() {
+        sideMenuView.isHidden.toggle()
+    }
+    
+    
+}
 
 
 class ReplyGesture: UITapGestureRecognizer {

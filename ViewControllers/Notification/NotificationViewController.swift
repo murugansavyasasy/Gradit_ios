@@ -14,30 +14,19 @@ import KRProgressHUD
 @available(iOS 16.0, *)
 class NotificationViewController: UIViewController,UITableViewDataSource,UITableViewDelegate {
 
-@IBOutlet weak var reusee: ReuseView!
-@IBOutlet weak var topNameview: UIView!
-@IBOutlet weak var topLabels: UILabel!
-@IBOutlet weak var tapBarView: UIViewX!
-@IBOutlet weak var topMessageLabel: UILabel!
-@IBOutlet weak var viewTap: UIView!
+@IBOutlet weak var CustomTabBar: CustomTabBar!
 @IBOutlet weak var changePasswordView: UIView!
 @IBOutlet weak var termsAndConditionView: UIView!
 @IBOutlet weak var helpView: UIView!
-@IBOutlet weak var clgLogoImg: UIImageView!
-@IBOutlet weak var priorityView: UIViewX!
 @IBOutlet weak var loginView: UIView!
 @IBOutlet weak var sideMenuView: UIView!
 @IBOutlet weak var faqView: UIView!
-@IBOutlet weak var swipeMenuHeight: NSLayoutConstraint!
 @IBOutlet weak var noRecordLbl: UILabel!
 @IBOutlet weak var privacyPolicyView: UIView!
-@IBOutlet weak var refreshView: UIView!
 @IBOutlet weak var tv: UITableView!
 @IBOutlet weak var profileView: UIView!
 @IBOutlet weak var changeRolesView: UIView!
 
-let menuIdentifier = "MenuCollectionViewCell"
-var MenuRefName :[menuApiDataDetails] = []
 var notificationDataList : [NotificationData] = []
 let rowIdentifier = "NotificationTableViewCell"
 var colgId : String!
@@ -46,8 +35,6 @@ var priority : String!
 var colgLog : String!
 var MobileNumber : String!
 var passwords : String!
-var loginDatas : [datalogin]!
-var logindataprinci :[datalogin]!
 var str : [String] = []
 var strName : [String] = []
 var is_read_enabled = ""
@@ -56,8 +43,9 @@ var is_write_enabled = ""
 override func viewDidLoad() {
     super.viewDidLoad()
     
+    CustomTabBar.delegate = self
+    
     sideMenuView.isHidden = true
-    refreshView.isHidden = true
     noRecordLbl.isHidden = true
     let defaults = UserDefaults.standard
     
@@ -65,136 +53,27 @@ override func viewDidLoad() {
     colgId = defaults.string(forKey: DefaultsKeys.collegeid)
     memberId = defaults.string(forKey: DefaultsKeys.memberid)
     priority = defaults.string(forKey: DefaultsKeys.priority)
-    topMessageLabel.text = defaults.string(forKey: DefaultsKeys.memberName)
     passwords = defaults.string(forKey: DefaultsKeys.Password)
     MobileNumber = defaults.string(forKey: DefaultsKeys.mobileNumber)
     
-    colgLog = defaults.string(forKey: DefaultsKeys.colglogo)
-    clgLogoImg.sd_setImage(with: URL(string:  colgLog), placeholderImage: UIImage(named: "EmptyCollegeIcon"))
     tv.dataSource = self
     tv.delegate = self
     
-    
-    if priority == "p1"{
-        tapBarView.backgroundColor = UIColor(named: "Principal" )
-        topLabels.text = "Principal"
-        
-        profileView.isHidden = true
-    }
-    
-    else if priority == "p4"{
-        
-        topLabels.text = "Student"
-        tapBarView.backgroundColor = UIColor(named: "StudentParent" )
+    if priority == "p4" || priority == "p5" {
         profileView.isHidden = false
-    }
-    
-    else if priority == "p2" || priority == "p3"{
-        
-        tapBarView.backgroundColor = UIColor(named: "Teaching Staff" )
-        topLabels.text = "Teacher"
-        
+    }else{
         profileView.isHidden = true
     }
     
-    else if priority == "p5"{
-        
-        tapBarView.backgroundColor = UIColor(named: "FatherColor" )
-        topLabels.text = "Father"
-        
-        profileView.isHidden = false
-        
-    }
-    
-    else if priority == "p6"{
-        
-        tapBarView.backgroundColor = UIColor(named: "Teaching Staff" )
-        topLabels.text = "Non Teaching"
-        
-        profileView.isHidden = true
-        
-    }
-    
-    
-    else if priority == "p7"{
-        
-        tapBarView.backgroundColor = UIColor(named: "univercityColorCod" )
-        topLabels.text = "GroupHead"
-        
-        profileView.isHidden = true
-        
-    }
     
     dashBoardList()
     
-    if priority == "p1" {
-        
-        print("PrincipalVieewwColor")
-        view.backgroundColor = UIColor(named: "Principal" )
-        
-        reusee.menuImg.image = UIImage(named: "principalBigMenu")
-        
-    }else if priority == "p4" {
-        
-        print("StudentVieewwColor")
-        view.backgroundColor = UIColor(named: "studentViewColors")
-        
-        reusee.menuImg.image = UIImage(named: "studentSwipeImage")
-        
-    } else if priority == "p3" ||  priority == "p2" || priority == "p6" {
-        
-        print("HooodddVieewwColor")
-        view.backgroundColor = UIColor(named: "Teaching Staff")
-        
-        reusee.menuImg.image = UIImage(named: "HodImage")
-        
-    }
-    else if priority == "p5"{
-        
-        view.backgroundColor = UIColor(named: "FatherColor")
-        
-        reusee.menuImg.image = UIImage(named: "StaffBigMenu")
-        
-    }
-    
-    else if priority == "p7"{
-        
-        
-        view.backgroundColor = UIColor(named: "univercityColorCod")
-        
-        reusee.menuImg.image = UIImage(named: "UnivercityHead")
-        
-    }
-    swipeMenuHeight.constant = 150
-    reusee.call_back = { [self]
-        (val) in
-        
-        
-        self.swipeMenuHeight.constant =  reusee.callid
-        
-        print("NotificationViewController",reusee.callid)
-        
-        
-    }
-    let testVC = HomeScreenViewController()
+    view.backgroundColor = .priorityColor
+   
+    let testVC = NewHomescreenVC()
     
     let rowNib = UINib(nibName: rowIdentifier, bundle: nil)
     tv.register(rowNib, forCellReuseIdentifier: rowIdentifier)
-    
-    
-    
-    
-    let tapGes = UITapGestureRecognizer(target: self, action: #selector(testVC.refreshVc))
-    refreshView.addGestureRecognizer(tapGes)
-    
-    
-    let menuGestureHide = UITapGestureRecognizer(target: self, action: #selector(menu))
-    viewTap.addGestureRecognizer(menuGestureHide)
-    
-    
-    let refreshGesture = UITapGestureRecognizer(target: self, action: #selector(refreshVc))
-    refreshView.addGestureRecognizer(refreshGesture)
-    
     
     let faqGesture = UITapGestureRecognizer(target: self, action: #selector(faqRedirect))
     faqView.addGestureRecognizer(faqGesture)
@@ -216,21 +95,12 @@ override func viewDidLoad() {
     let changeRolesGesture = UITapGestureRecognizer(target: self, action: #selector(priorityVc))
     changeRolesView.addGestureRecognizer(changeRolesGesture)
     
-    let tops = UITapGestureRecognizer(target: self, action: #selector(priorityVc))
-    topNameview.addGestureRecognizer(tops)
-    
-    
-    
-    
     let profileGesture = UITapGestureRecognizer(target: self, action: #selector(profileRedirect))
     profileView.addGestureRecognizer(profileGesture)
     
     
     let chagePassword = UITapGestureRecognizer(target: self, action: #selector(changePassowrdVC))
     changePasswordView.addGestureRecognizer(chagePassword)
-    
-    
-    
     
 }
 
@@ -554,7 +424,6 @@ func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
             vc.str = str
             vc.strName = strName
             vc.is_read_enabled = is_read_enabled
-            vc.is_write_enabled = is_write_enabled
             
             vc.modalPresentationStyle = .fullScreen
             present(vc, animated: false, completion: nil)
@@ -629,7 +498,6 @@ func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
             vc.str = str
             vc.strName = strName
             vc.is_read_enabled = is_read_enabled
-            vc.is_write_enabled = is_write_enabled
             
             vc.modalPresentationStyle = .fullScreen
             present(vc, animated: false, completion: nil)
@@ -656,8 +524,6 @@ func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
             vc.str = str
             vc.strName = strName
             vc.is_read_enabled = is_read_enabled
-            vc.is_write_enabled = is_write_enabled
-            
             vc.modalPresentationStyle = .fullScreen
             present(vc, animated: false, completion: nil)
         }
@@ -719,14 +585,11 @@ func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
             
             let vc = NoticeBoardHomePageViewController(nibName: nil, bundle: nil)
             vc.view.backgroundColor = UIColor(named: "FatherColor")
-            
             vc.noticeSegments.backgroundColor = UIColor(named: "FatherUnselector")
             vc.noticeSegments.selectedSegmentTintColor = UIColor(named: "FatherSelector")
             vc.str = str
             vc.strName = strName
             vc.is_read_enabled = is_read_enabled
-            vc.is_write_enabled = is_write_enabled
-            
             vc.modalPresentationStyle = .fullScreen
             present(vc, animated: false, completion: nil)
             
@@ -738,103 +601,24 @@ func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
     else if notify.module_type == "Videos"{
         
         
-        
-        if priority == "p4"{
-            
-            
+        if priority == "p4" || priority == "p5"{
             
             let vc = VideoViewController(nibName: nil, bundle: nil)
-            
-            vc.view.backgroundColor = UIColor(named: "StudentParent")
-            vc.str = str
-            vc.strName = strName
-            vc.is_read_enabled = is_read_enabled
-            vc.is_write_enabled = is_write_enabled
-            
-            
-            vc.modalPresentationStyle = .fullScreen
-            present(vc, animated: false, completion: nil)
-         
-        }
-        
-        
-        
-        
-        else if priority == "p1"{
-            
-            
-            let vc = SenderVideoHomePageViewController(nibName: nil, bundle: nil)
-            
-            vc.view.backgroundColor = UIColor(named: "Principal" )
-            vc.str = str
-            vc.strName = strName
-            vc.is_read_enabled = is_read_enabled
-            vc.is_write_enabled = is_write_enabled
-            
-            
-            vc.modalPresentationStyle = .fullScreen
-            present(vc, animated: false, completion: nil)
-          
-        }
-        
-        
-        
-        
-        else if priority == "p2" || priority == "p3" {
-            
-            
-            let vc = SenderVideoHomePageViewController(nibName: nil, bundle: nil)
-            vc.view.backgroundColor = UIColor(named: "Teaching Staff" )
-            
-            vc.is_read_enabled = is_read_enabled
-            vc.is_write_enabled = is_write_enabled
-            
-            
             vc.str = str
             vc.strName = strName
             vc.modalPresentationStyle = .fullScreen
             present(vc, animated: false, completion: nil)
          
-        }
-        
-        
-        
-        else if priority == "p7" {
-            
-            
+        }else {
             let vc = SenderVideoHomePageViewController(nibName: nil, bundle: nil)
-            vc.view.backgroundColor = UIColor(named: "univercityColorCod" )
             
-            vc.is_read_enabled = is_read_enabled
-            vc.is_write_enabled = is_write_enabled
-            
-            
-            vc.str = str
-            vc.strName = strName
-            vc.modalPresentationStyle = .fullScreen
-            present(vc, animated: false, completion: nil)
-        
-        }
-        
-        
-        else if priority == "p5"{
-            
-            
-            let vc = VideoViewController(nibName: nil, bundle: nil)
-            
-            vc.view.backgroundColor = UIColor(named: "FatherColor")
             vc.str = str
             vc.strName = strName
             vc.is_read_enabled = is_read_enabled
             vc.is_write_enabled = is_write_enabled
-            
-            
             vc.modalPresentationStyle = .fullScreen
             present(vc, animated: false, completion: nil)
-        
         }
-        
-        
         
     }
     
@@ -980,27 +764,7 @@ func tableView(_ tableView: UITableView, heightForRowAt indexPath: IndexPath) ->
 @IBAction func logoutPressed() {
     
     
-    let refreshAlert = UIAlertController(title: "", message: "Are you sure do you want to logout", preferredStyle: UIAlertController.Style.alert)
-    
-    refreshAlert.addAction(UIAlertAction(title: "YES", style: .default, handler: { (action: UIAlertAction!) in
-        
-        
-        UserDefaults.standard.removeObject(forKey: DefaultsKeys.mobileNumber)
-        
-        let vc = LoginNewViewController(nibName: nil, bundle: nil)
-        vc.modalPresentationStyle = .fullScreen
-        
-        self.present(vc, animated: true, completion: nil)
-        
-        
-    }))
-    
-    
-    refreshAlert.addAction(UIAlertAction(title: "NO", style: .cancel, handler: { (action: UIAlertAction!) in
-        print("Handle Cancel Logic here")
-    }))
-    
-    present(refreshAlert, animated: true, completion: nil)
+    LogoutManager.shared.showLogoutAlert(from: self)
     
 }
 
@@ -1021,80 +785,26 @@ func tableView(_ tableView: UITableView, heightForRowAt indexPath: IndexPath) ->
     
 }
 
-
-
-
-
-@IBAction func refreshVc() {
-    
-    print("refreshVcWork")
-    KRProgressHUD.show()
-    
-    DispatchQueue.main.asyncAfter(deadline: .now() + 1) {
-     
-        KRProgressHUD.dismiss()
-        
-    }
-    
-    
-}
-
-
-@IBAction func notificationVc() {
-    print("NotificationViewController")
-    let vc = NotificationViewController(nibName: nil, bundle: nil)
-    vc.modalPresentationStyle = .fullScreen
-    present(vc, animated: false, completion: nil)
-  
-}
-
-
-
-
-@IBAction func menu() {
-    
-    if sideMenuView.isHidden == true{
-        
-        sideMenuView.isHidden = false
-     
-        print("menuVisble")
-    }
-    
-    else{
-        
-        sideMenuView.isHidden = true
-     
-    }
-    
-    
-}
-
-
 @IBAction func changePassowrdVC(){
     
-    let vc = ChangePasswordViewController(nibName: nil, bundle: nil)
+    let vc = ChangePasswordVC(nibName: nil, bundle: nil)
     vc.modalPresentationStyle = .fullScreen
     present(vc, animated: true, completion: nil)
  
 }
 
-
 @IBAction func priorityVc() {
-        let vc = PriorityViewController(nibName: nil, bundle: nil)
+        let vc = PriorityScreenVC(nibName: nil, bundle: nil)
         vc.modalPresentationStyle = .fullScreen
         present(vc, animated: true,completion: nil)
 }
 
-
 @IBAction func priortyScreenVc(){
     
    
-    let vc = PriorityViewController(nibName: nil, bundle: nil)
+    let vc = PriorityScreenVC(nibName: nil, bundle: nil)
     vc.modalPresentationStyle = .fullScreen
-    //
     let defaults = UserDefaults.standard
-    
-    
     present(vc, animated: true,completion: nil)
     
 }
@@ -1108,6 +818,17 @@ func tableView(_ tableView: UITableView, heightForRowAt indexPath: IndexPath) ->
     present(vc, animated: true, completion: nil)
     
 }
+}
 
-
+@available(iOS 16.0, *)
+extension NotificationViewController : CustomTabBarDelegate {
+    func didTapSearch() {
+        
+    }
+    
+    func didTapSideMenu() {
+        sideMenuView.isHidden.toggle()
+    }
+    
+    
 }

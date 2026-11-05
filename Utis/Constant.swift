@@ -13,7 +13,7 @@ import Foundation
 
 class Constant {
     
-    //   static var baseUrl : String = "http://192.168.10.50:3013/api/AppDetailsBal/"
+//  static var baseUrl : String = "http://192.168.10.54:3013/api/AppDetailsBal/"
     
     static var baseUrl: String {
         guard let url = UserDefaults.standard.string(forKey: DefaultsKeys.baseUrl),
@@ -40,12 +40,13 @@ class Constant {
 struct DefaultsKeys {
     
     //MARK: Version id should be updated with +1 before Moving to Upate
-    static let versionID = 43
+    static let versionID = 44
+    ///Whats added in this version :Timetable module addd for student login, New login flow with otp validation, New auth screen designs, new dashbioard design and ui changes accross the app, Push notification enabled
+    
+  //  static let versionID = 43
     ///Whats added in this version :  Resume builder and placement modules base urls changed from http to https and also got the placement base url from version check api
-    
-    //static let versionID = 42
-    ///Whats added in this version :  Web view url for Terms&condition,privacy policy, Faq and help was changed,Profile menu bug fixed
-    
+     
+    static let AppVersion = "3.9" // app version in app store. make sure increase before move new build
     static let Password = "Password"
     static let loginDataList = "loginDataList"
     static let country = "country"
@@ -81,6 +82,7 @@ struct DefaultsKeys {
     static let   videosizealert = "videosizealert"
     static let   TermsAndCondition = "TermsAndCondition"
     static let   CountryId = "CountryId"
+    static let   SelectedCountry = "SelectedCountry"
     static var  resiverId : [String] = []
     static var saveButtonId : String! // important
     static var MenuRefName :[menuApiDataDetails] = []

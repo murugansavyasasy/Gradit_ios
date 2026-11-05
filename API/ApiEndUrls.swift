@@ -11,7 +11,8 @@ struct APIEndpoints {
     static let countryList = "Getcountrylist?AppId=1"
     static let ValidateMobileNumber = "ValidateMobileNumber"
     static let forgetpasswordReset = "forgetpasswordReset"
-    static let LoginFromApp = "LoginFromApp"
+    static let LoginFromAppNew = "LoginFromAppNew"
+    static let LogoutAppNew = "LogoutAppNew"
     static let DashboardApi_Live = "DashboardApi_Live"
     static let GetParentUserMenuWithReadWriteAccess = "GetParentUserMenuWithReadWriteAccess"
     static let DeviceToken = "DeviceToken"
@@ -105,7 +106,7 @@ struct APIEndpoints {
     static let GetNotificationForCollege = "GetNotificationForCollege"
     static let changepassword = "changepassword"
     static let forgetpassword = "forgetpassword"
-    static let VerifyOTP = "VerifyOTP"
+    static let NewVerifyOTP = "NewVerifyOTP"
     static let GetAttendanceClassListForStaff = "GetAttendanceClassListForStaff"
     static let profile_get_profile = "profile/get-profile/"
     static let academicrecord_get_academic = "academicrecord/get-academic/"
@@ -122,8 +123,6 @@ struct APIEndpoints {
     static let UpdateBiometricLocation = "UpdateBiometricLocation"
     static let GetBiometricPunchHistory = "GetBiometricPunchHistory"
     
-    
-    
     static let placementEvent = "students/student-placement-events"
     static let placementEventHistorical = "students/student-placement-events-historical"
     static let trainingEvent = "students/student-career"
@@ -135,5 +134,6 @@ struct APIEndpoints {
     static let RemoveBiometricLocation = "RemoveBiometricLocation"
     static let GetBiometricLocationHistory = "GetBiometricLocationHistory"
     static let GetStaffListforBiometric = "GetStaffListforBiometric"
+    static let get_timetable_assigned_slots = "get-timetable-assigned-slots"
 
 }

@@ -1,13 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="23504" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="BYZ-38-t0r">
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="25098" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="BYZ-38-t0r">
     <device id="retina6_1" orientation="portrait" appearance="light"/>
     <dependencies>
         <deployment identifier="iOS"/>
-        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="23506"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="25073"/>
         <capability name="Safe area layout guides" minToolsVersion="9.0"/>
         <capability name="System colors in document resources" minToolsVersion="11.0"/>
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
     </dependencies>
+    <customFonts key="customFonts">
+        <array key="Nunito-Regular.ttf">
+            <string>Nunito-Regular</string>
+        </array>
+    </customFonts>
     <scenes>
         <!--View Controller-->
         <scene sceneID="tne-QT-ifu">
@@ -18,63 +23,84 @@
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
                             <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="vB4-m7-xw5">
-                                <rect key="frame" x="0.0" y="0.0" width="414" height="862"/>
+                                <rect key="frame" x="0.0" y="0.0" width="414" height="896"/>
                                 <subviews>
-                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Version 2.7" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Elh-FF-XQR">
-                                        <rect key="frame" x="123.5" y="764" width="167" height="52"/>
+                                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="EO8-CE-crD" customClass="CurveView" customModule="Gradit" customModuleProvider="target">
+                                        <rect key="frame" x="-5" y="100" width="424" height="646"/>
+                                        <subviews>
+                                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="GraditNewLogo" translatesAutoresizingMaskIntoConstraints="NO" id="7fq-Nd-OAm">
+                                                <rect key="frame" x="5" y="200" width="414" height="120"/>
+                                                <constraints>
+                                                    <constraint firstAttribute="height" constant="120" id="fMr-HZ-vG4"/>
+                                                </constraints>
+                                            </imageView>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="ACE IT. GRAD IT." textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Elh-FF-XQR">
+                                                <rect key="frame" x="20" y="355" width="384" height="31.5"/>
+                                                <fontDescription key="fontDescription" name="Nunito-Regular" family="Nunito" pointSize="23"/>
+                                                <color key="textColor" white="0.66666666666666663" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                                <nil key="highlightedColor"/>
+                                            </label>
+                                        </subviews>
+                                        <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                         <constraints>
-                                            <constraint firstAttribute="height" constant="52" id="ROL-sJ-y2u"/>
-                                            <constraint firstAttribute="width" relation="greaterThanOrEqual" constant="167" id="Rox-do-T4L"/>
+                                            <constraint firstItem="7fq-Nd-OAm" firstAttribute="top" secondItem="EO8-CE-crD" secondAttribute="top" constant="200" id="Bw1-sb-07Q"/>
+                                            <constraint firstAttribute="trailing" secondItem="Elh-FF-XQR" secondAttribute="trailing" constant="20" id="LXr-L2-2Ac"/>
+                                            <constraint firstItem="Elh-FF-XQR" firstAttribute="top" secondItem="7fq-Nd-OAm" secondAttribute="bottom" constant="35" id="QZg-Cb-sD4"/>
+                                            <constraint firstAttribute="trailing" secondItem="7fq-Nd-OAm" secondAttribute="trailing" constant="5" id="doQ-Th-tKv"/>
+                                            <constraint firstItem="Elh-FF-XQR" firstAttribute="leading" secondItem="EO8-CE-crD" secondAttribute="leading" constant="20" id="v3C-33-eEt"/>
+                                            <constraint firstItem="7fq-Nd-OAm" firstAttribute="leading" secondItem="EO8-CE-crD" secondAttribute="leading" constant="5" id="wgu-6a-eiH"/>
                                         </constraints>
-                                        <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="25"/>
+                                        <userDefinedRuntimeAttributes>
+                                            <userDefinedRuntimeAttribute type="number" keyPath="curveHeight">
+                                                <real key="value" value="100"/>
+                                            </userDefinedRuntimeAttribute>
+                                            <userDefinedRuntimeAttribute type="color" keyPath="lineColor">
+                                                <color key="value" red="0.98919921875000005" green="0.8977951125708119" blue="0.85879273824917735" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
+                                            </userDefinedRuntimeAttribute>
+                                            <userDefinedRuntimeAttribute type="number" keyPath="lineWidth">
+                                                <real key="value" value="7"/>
+                                            </userDefinedRuntimeAttribute>
+                                        </userDefinedRuntimeAttributes>
+                                    </view>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Version 3.9" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="cy5-c5-P2T">
+                                        <rect key="frame" x="25" y="768.5" width="364" height="27.5"/>
+                                        <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="23"/>
                                         <nil key="textColor"/>
                                         <nil key="highlightedColor"/>
                                     </label>
-                                    <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="graditicons" translatesAutoresizingMaskIntoConstraints="NO" id="7fq-Nd-OAm">
-                                        <rect key="frame" x="0.0" y="90" width="414" height="128"/>
-                                    </imageView>
-                                    <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="Splach" translatesAutoresizingMaskIntoConstraints="NO" id="lLQ-js-85u">
-                                        <rect key="frame" x="0.0" y="263" width="414" height="407"/>
-                                    </imageView>
                                 </subviews>
                                 <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                                 <constraints>
-                                    <constraint firstItem="lLQ-js-85u" firstAttribute="top" secondItem="vB4-m7-xw5" secondAttribute="top" constant="263" id="1kR-3b-II3"/>
-                                    <constraint firstItem="7fq-Nd-OAm" firstAttribute="leading" secondItem="vB4-m7-xw5" secondAttribute="leading" id="4XC-AX-vvH"/>
-                                    <constraint firstItem="lLQ-js-85u" firstAttribute="top" secondItem="7fq-Nd-OAm" secondAttribute="bottom" constant="45" id="Jkw-H4-cXy"/>
-                                    <constraint firstAttribute="bottom" secondItem="Elh-FF-XQR" secondAttribute="bottom" constant="46" id="Jti-GM-cKN"/>
-                                    <constraint firstItem="lLQ-js-85u" firstAttribute="centerX" secondItem="vB4-m7-xw5" secondAttribute="centerX" id="Kcz-Fe-Etf"/>
-                                    <constraint firstItem="Elh-FF-XQR" firstAttribute="top" secondItem="lLQ-js-85u" secondAttribute="bottom" constant="94" id="Rgd-Vs-eQ7"/>
-                                    <constraint firstItem="lLQ-js-85u" firstAttribute="leading" secondItem="vB4-m7-xw5" secondAttribute="leading" id="TDp-JL-ej6"/>
-                                    <constraint firstItem="lLQ-js-85u" firstAttribute="centerY" secondItem="vB4-m7-xw5" secondAttribute="centerY" constant="35.5" id="cDR-3o-6SH"/>
-                                    <constraint firstAttribute="trailing" secondItem="7fq-Nd-OAm" secondAttribute="trailing" id="lOf-bZ-IfZ"/>
-                                    <constraint firstItem="7fq-Nd-OAm" firstAttribute="top" secondItem="vB4-m7-xw5" secondAttribute="top" constant="90" id="lq1-Gk-qMg"/>
-                                    <constraint firstItem="Elh-FF-XQR" firstAttribute="centerX" secondItem="lLQ-js-85u" secondAttribute="centerX" id="rx1-gj-Gs3"/>
-                                    <constraint firstAttribute="trailing" secondItem="lLQ-js-85u" secondAttribute="trailing" id="yK5-Rv-S2P"/>
+                                    <constraint firstAttribute="trailing" secondItem="EO8-CE-crD" secondAttribute="trailing" constant="-5" id="Ajj-p1-qvt"/>
+                                    <constraint firstItem="cy5-c5-P2T" firstAttribute="leading" secondItem="vB4-m7-xw5" secondAttribute="leading" constant="25" id="KF2-Fv-k19"/>
+                                    <constraint firstAttribute="bottom" secondItem="EO8-CE-crD" secondAttribute="bottom" constant="150" id="V62-kD-enA"/>
+                                    <constraint firstAttribute="trailing" secondItem="cy5-c5-P2T" secondAttribute="trailing" constant="25" id="aH1-Z4-MH9"/>
+                                    <constraint firstItem="EO8-CE-crD" firstAttribute="top" secondItem="vB4-m7-xw5" secondAttribute="top" constant="100" id="b0D-1D-wIM"/>
+                                    <constraint firstItem="EO8-CE-crD" firstAttribute="leading" secondItem="vB4-m7-xw5" secondAttribute="leading" constant="-5" id="t1U-Ru-2jw"/>
+                                    <constraint firstAttribute="bottom" secondItem="cy5-c5-P2T" secondAttribute="bottom" constant="100" id="w58-oq-U10"/>
                                 </constraints>
                             </view>
                         </subviews>
                         <viewLayoutGuide key="safeArea" id="6Tk-OE-BBY"/>
                         <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                         <constraints>
-                            <constraint firstItem="6Tk-OE-BBY" firstAttribute="bottom" secondItem="vB4-m7-xw5" secondAttribute="bottom" id="BRK-zk-uFe"/>
                             <constraint firstAttribute="trailing" secondItem="vB4-m7-xw5" secondAttribute="trailing" id="e54-AX-yKd"/>
                             <constraint firstItem="vB4-m7-xw5" firstAttribute="leading" secondItem="6Tk-OE-BBY" secondAttribute="leading" id="flg-e2-Wdf"/>
+                            <constraint firstAttribute="bottom" secondItem="vB4-m7-xw5" secondAttribute="bottom" id="pph-Ya-Da0"/>
                             <constraint firstItem="vB4-m7-xw5" firstAttribute="top" secondItem="8bC-Xf-vdC" secondAttribute="top" id="t5D-Mj-ND5"/>
                         </constraints>
                     </view>
                     <connections>
-                        <outlet property="gifimageView" destination="lLQ-js-85u" id="wsK-Ti-C4g"/>
+                        <outlet property="versionLbl" destination="cy5-c5-P2T" id="M2k-ng-7fQ"/>
                     </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="dkx-z0-nzr" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="-561" y="125"/>
+            <point key="canvasLocation" x="-562.31884057971024" y="124.55357142857142"/>
         </scene>
     </scenes>
     <resources>
-        <image name="Splach" width="512" height="385"/>
-        <image name="graditicons" width="925" height="800"/>
+        <image name="GraditNewLogo" width="89" height="56"/>
         <systemColor name="systemBackgroundColor">
             <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
         </systemColor>

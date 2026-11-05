@@ -13,11 +13,13 @@ import AWSS3
 import DropDown
 
 @available(iOS 16.0, *)
-class SpecificStudentViewController: UIViewController,UITableViewDelegate,UITableViewDataSource ,UISearchBarDelegate,UITextViewDelegate{
+class SpecificStudentViewController: UIViewController,UITableViewDelegate,UITableViewDataSource ,UISearchBarDelegate, UITextFieldDelegate{
     
     
+    @IBOutlet weak var sideMenuView: UIView!
+    @IBOutlet weak var customTabBar: CustomTabBar!
+    @IBOutlet weak var attendanceDetailsBaseview: UIView!
     @IBOutlet weak var attendanceLineView: UIView!
-    @IBOutlet weak var textViewHeight: NSLayoutConstraint!
     @IBOutlet weak var AttendanceTheryHeight: NSLayoutConstraint!
     @IBOutlet weak var partialBtnName: UIButton!
     @IBOutlet weak var theroyBtnName: UIButton!
@@ -37,7 +39,7 @@ class SpecificStudentViewController: UIViewController,UITableViewDelegate,UITabl
     @IBOutlet weak var selectBtn: UIButton!
     @IBOutlet weak var allCheckBox: CheckBoxTwo!
     @IBOutlet weak var parentChck: CheckBoxTwo!
-    @IBOutlet weak var AttendanceTextView: UITextView!
+    @IBOutlet weak var AttendanceTextField: UITextField!
     @IBOutlet weak var tagetViewHeight: NSLayoutConstraint!
     @IBOutlet weak var attendanceSectionLbl: UILabel!
     @IBOutlet weak var studentChck: CheckBoxTwo!
@@ -208,30 +210,43 @@ class SpecificStudentViewController: UIViewController,UITableViewDelegate,UITabl
         //        AttendanceTextView.isHidden = true
         // command end
         
+        attendanceDetailsBaseview.layer.cornerRadius = 10
+        attendanceDetailsBaseview.layer.borderWidth = 0.3
+        attendanceDetailsBaseview.layer.borderColor = UIColor.systemGray6.cgColor
+        attendanceDetailsBaseview.layer.shadowColor = UIColor.black.cgColor
+        attendanceDetailsBaseview.layer.shadowOpacity = 0.2
+        attendanceDetailsBaseview.layer.shadowRadius = 4
+        attendanceDetailsBaseview.layer.shadowOffset = .init(width: 0, height: 2)
+        
+        attendanceLineView.layer.cornerRadius = 10
+        attendanceLineView.layer.borderWidth = 1
+        attendanceLineView.layer.borderColor = UIColor.lightGray.cgColor
+        
         attenanceAlertString = attendance_type == "nth" ? "period" : "hour"
         
         searchbar.delegate = self
+        searchbar.searchTextField.addDoneBtn()
+        searchbar.backgroundImage = UIImage()
         overrideUserInterfaceStyle = .light
-        AttendanceTextView.delegate = self
+        AttendanceTextField.delegate = self
         
         let defaults = UserDefaults.standard
         
         
         piroty = defaults.string(forKey: DefaultsKeys.priority)
         stafId = defaults.string(forKey: DefaultsKeys.memberid)
-        
         collegeId = defaults.string(forKey: DefaultsKeys.collegeid)
         is_parent_target_enabled = defaults.string(forKey: DefaultsKeys.is_parent_target_enabled)!
         
+        view.backgroundColor = .priorityColor
+        customTabBar.delegate = self
+        sideMenuView.isHidden = true
+        
         selectBtn.setImage(UIImage.init(named: "checkboxs"), for: .normal)
         
-        AttendanceTextView.text = "Enter the topic"
-        AttendanceTextView.textColor = UIColor.lightGray
         pleaseChooseLbl.isHidden = true
         
         addDoneButtonOnKeyboard()
-        
-        AttendanceTextView.delegate = self
         
         if  is_parent_target_enabled == "0"{
             
@@ -280,7 +295,7 @@ class SpecificStudentViewController: UIViewController,UITableViewDelegate,UITabl
             attendanceStack.isHidden = false
             allCheckTotalView.isHidden = true
             SortBtn.isHidden = false
-            AttendanceViewHigth.constant = 250
+            AttendanceViewHigth.constant = 260
             //            AttendanceViewHigth.constant = 180
             TargetView.isHidden  = true
             tagetViewHeight.constant = 0
@@ -390,11 +405,11 @@ class SpecificStudentViewController: UIViewController,UITableViewDelegate,UITabl
         doneToolbar.items = items
         doneToolbar.sizeToFit()
         
-        AttendanceTextView.inputAccessoryView = doneToolbar
+        AttendanceTextField.inputAccessoryView = doneToolbar
     }
     
     @objc func doneButtonAction(){
-        AttendanceTextView.resignFirstResponder()
+        AttendanceTextField.resignFirstResponder()
     }
     
     
@@ -643,51 +658,9 @@ class SpecificStudentViewController: UIViewController,UITableViewDelegate,UITabl
 
     }
     
-    func textView(_ textView: UITextView, shouldChangeTextIn range: NSRange, replacementText text: String) -> Bool {
-        
-        
-        
-        print("textviewwwwcount",textView.text)
-        
-        
-        
-        
-        let height  = AttendanceTextView.contentSize.height
-        
-        print("fffrr",AttendanceTextView.contentSize.height)
-        
-        AttendanceViewHigth.constant = 250 + height-20
-        
-        
-        if textView.text == "" {
-            
-            
-            AttendanceViewHigth.constant = 250
-            
-        }
-        
-        
-        return true
-    }
-    
-    
-    
-    func textViewDidBeginEditing(_ textView: UITextView) {
-        if textView.textColor == UIColor.lightGray {
-            textView.text = nil
-            textView.textColor = UIColor.black
-        }
-    }
-    
-    func textViewDidEndEditing(_ textView: UITextView) {
-        if textView.text.isEmpty {
-            textView.text = "Enter the topic"
-            textView.textColor = UIColor.lightGray
-        }
-    }
     
     func textFieldShouldReturn(_ textField: UITextField) -> Bool {
-        AttendanceTextView.resignFirstResponder()
+        AttendanceTextField.resignFirstResponder()
         return true
     }
     
@@ -741,8 +714,8 @@ class SpecificStudentViewController: UIViewController,UITableViewDelegate,UITabl
             
             if MenuType == "10"{
                 
-                AttendanceTextView.textColor = .black
-                AttendanceTextView.text = selected_edit_hourAndPeriod?.title
+              
+                AttendanceTextField.text = selected_edit_hourAndPeriod?.title
                 
                 if selected_edit_hourAndPeriod?.type == "Practical"{
                     partialBtnName.setImage(UIImage(named: "radios"), for: .normal)
@@ -1256,6 +1229,8 @@ class SpecificStudentViewController: UIViewController,UITableViewDelegate,UITabl
         if  MenuType == "9"    {
             Tv.separatorStyle = .none
             cell.selectedViewAttendance.layer.cornerRadius = 10
+            cell.selectedViewAttendance.layer.borderWidth = 0.3
+            cell.selectedViewAttendance.layer.borderColor = UIColor.systemGray5.cgColor
             cell.selectedViewAttendance.layer.shadowColor = UIColor.black.cgColor
             cell.selectedViewAttendance.layer.shadowOpacity = 0.2
             cell.selectedViewAttendance.layer.shadowOffset = CGSize(width: 0, height: 2)
@@ -1374,7 +1349,6 @@ class SpecificStudentViewController: UIViewController,UITableViewDelegate,UITabl
             cell.onDutyView.isHidden = true
             cell.onLeaveView.isHidden = true
             cell.separatorView.isHidden = true
-            cell.separatorView2.isHidden = true
             
             let student : GetstudentListData = studentRef[indexPath.row]
             
@@ -1580,7 +1554,6 @@ class SpecificStudentViewController: UIViewController,UITableViewDelegate,UITabl
                 cell.onDutyView.isHidden = true
                 cell.onLeaveView.isHidden = true
                 cell.separatorView.isHidden = true
-                cell.separatorView2.isHidden = true
                 
                 let check = CheckBoxSpecify(target: self, action:#selector(SubjectVc))
                 
@@ -1624,7 +1597,6 @@ class SpecificStudentViewController: UIViewController,UITableViewDelegate,UITabl
                 cell.onDutyView.isHidden = true
                 cell.onLeaveView.isHidden = true
                 cell.separatorView.isHidden = true
-                cell.separatorView2.isHidden = true
                 cell.admissionNoLbl.isHidden = true
                 
                 
@@ -2197,32 +2169,9 @@ class SpecificStudentViewController: UIViewController,UITableViewDelegate,UITabl
                             
                             refreshAlert.addAction(UIAlertAction(title: "OK", style: .default) { _ in
                                 
-                                if self.piroty == "p2" || self.piroty == "p3" {
-                                    
-                                    let vc = SenderGraditNoticeBoardMenuViewController()
-                                    vc.is_read_enabled = self.is_read_enabled
-                                    vc.is_write_enabled = self.is_write_enabled
-                                    vc.view.backgroundColor = UIColor(named: "Teaching Staff")
-                                    vc.noticeSegments.backgroundColor = UIColor(named: "HodUnSelector")
-                                    vc.noticeSegments.selectedSegmentTintColor = UIColor(named: "HodSelector")
-                                    vc.str = self.strs
-                                    vc.strName = self.strName
+                                    let vc = NewHomescreenVC()
                                     vc.modalPresentationStyle = .fullScreen
                                     self.present(vc, animated: true)
-                                    
-                                } else {
-                                    
-                                    let vc = SenderGraditNoticeBoardMenuViewController()
-                                    vc.is_read_enabled = self.is_read_enabled
-                                    vc.is_write_enabled = self.is_write_enabled
-                                    vc.view.backgroundColor = UIColor(named: "Principal")
-                                    vc.noticeSegments.backgroundColor = UIColor(named: "UnSelector")
-                                    vc.noticeSegments.selectedSegmentTintColor = UIColor(named: "Selector")
-                                    vc.str = self.strs
-                                    vc.strName = self.strName
-                                    vc.modalPresentationStyle = .fullScreen
-                                    self.present(vc, animated: true)
-                                }
                             })
                             
                             self.present(refreshAlert, animated: true)
@@ -2233,32 +2182,9 @@ class SpecificStudentViewController: UIViewController,UITableViewDelegate,UITabl
                             
                             refreshAlert.addAction(UIAlertAction(title: "OK", style: .default) { _ in
                                 
-                                if self.piroty == "p2" || self.piroty == "p3" {
-                                    
-                                    let vc = SenderGraditNoticeBoardMenuViewController()
-                                    vc.is_read_enabled = self.is_read_enabled
-                                    vc.is_write_enabled = self.is_write_enabled
-                                    vc.view.backgroundColor = UIColor(named: "Teaching Staff")
-                                    vc.noticeSegments.backgroundColor = UIColor(named: "HodUnSelector")
-                                    vc.noticeSegments.selectedSegmentTintColor = UIColor(named: "HodSelector")
-                                    vc.str = self.strs
-                                    vc.strName = self.strName
-                                    vc.modalPresentationStyle = .fullScreen
-                                    self.present(vc, animated: true)
-                                    
-                                } else {
-                                    
-                                    let vc = SenderGraditNoticeBoardMenuViewController()
-                                    vc.is_read_enabled = self.is_read_enabled
-                                    vc.is_write_enabled = self.is_write_enabled
-                                    vc.view.backgroundColor = UIColor(named: "Principal")
-                                    vc.noticeSegments.backgroundColor = UIColor(named: "UnSelector")
-                                    vc.noticeSegments.selectedSegmentTintColor = UIColor(named: "Selector")
-                                    vc.str = self.strs
-                                    vc.strName = self.strName
-                                    vc.modalPresentationStyle = .fullScreen
-                                    self.present(vc, animated: true)
-                                }
+                                let vc = NewHomescreenVC()
+                                vc.modalPresentationStyle = .fullScreen
+                                self.present(vc, animated: true)
                             })
                             
                             self.present(refreshAlert, animated: true)
@@ -2293,32 +2219,9 @@ class SpecificStudentViewController: UIViewController,UITableViewDelegate,UITabl
                             
                             refreshAlert.addAction(UIAlertAction(title: "OK", style: .default) { _ in
                                 
-                                if self.piroty == "p2" || self.piroty == "p3" {
-                                    
-                                    let vc = SenderGraditNoticeBoardMenuViewController()
-                                    vc.is_read_enabled = self.is_read_enabled
-                                    vc.is_write_enabled = self.is_write_enabled
-                                    vc.view.backgroundColor = UIColor(named: "Teaching Staff")
-                                    vc.noticeSegments.backgroundColor = UIColor(named: "HodUnSelector")
-                                    vc.noticeSegments.selectedSegmentTintColor = UIColor(named: "HodSelector")
-                                    vc.str = self.strs
-                                    vc.strName = self.strName
-                                    vc.modalPresentationStyle = .fullScreen
-                                    self.present(vc, animated: true)
-                                    
-                                } else {
-                                    
-                                    let vc = SenderGraditNoticeBoardMenuViewController()
-                                    vc.is_read_enabled = self.is_read_enabled
-                                    vc.is_write_enabled = self.is_write_enabled
-                                    vc.view.backgroundColor = UIColor(named: "Principal")
-                                    vc.noticeSegments.backgroundColor = UIColor(named: "UnSelector")
-                                    vc.noticeSegments.selectedSegmentTintColor = UIColor(named: "Selector")
-                                    vc.str = self.strs
-                                    vc.strName = self.strName
-                                    vc.modalPresentationStyle = .fullScreen
-                                    self.present(vc, animated: true)
-                                }
+                                let vc = NewHomescreenVC()
+                                vc.modalPresentationStyle = .fullScreen
+                                self.present(vc, animated: true)
                             })
                             
                             self.present(refreshAlert, animated: true)
@@ -2329,32 +2232,9 @@ class SpecificStudentViewController: UIViewController,UITableViewDelegate,UITabl
                             
                             refreshAlert.addAction(UIAlertAction(title: "OK", style: .default) { _ in
                                 
-                                if self.piroty == "p2" || self.piroty == "p3" {
-                                    
-                                    let vc = SenderGraditNoticeBoardMenuViewController()
-                                    vc.is_read_enabled = self.is_read_enabled
-                                    vc.is_write_enabled = self.is_write_enabled
-                                    vc.view.backgroundColor = UIColor(named: "Teaching Staff")
-                                    vc.noticeSegments.backgroundColor = UIColor(named: "HodUnSelector")
-                                    vc.noticeSegments.selectedSegmentTintColor = UIColor(named: "HodSelector")
-                                    vc.str = self.strs
-                                    vc.strName = self.strName
-                                    vc.modalPresentationStyle = .fullScreen
-                                    self.present(vc, animated: true)
-                                    
-                                } else {
-                                    
-                                    let vc = SenderGraditNoticeBoardMenuViewController()
-                                    vc.is_read_enabled = self.is_read_enabled
-                                    vc.is_write_enabled = self.is_write_enabled
-                                    vc.view.backgroundColor = UIColor(named: "Principal")
-                                    vc.noticeSegments.backgroundColor = UIColor(named: "UnSelector")
-                                    vc.noticeSegments.selectedSegmentTintColor = UIColor(named: "Selector")
-                                    vc.str = self.strs
-                                    vc.strName = self.strName
-                                    vc.modalPresentationStyle = .fullScreen
-                                    self.present(vc, animated: true)
-                                }
+                                let vc = NewHomescreenVC()
+                                vc.modalPresentationStyle = .fullScreen
+                                self.present(vc, animated: true)
                             })
                             
                             self.present(refreshAlert, animated: true)
@@ -2580,9 +2460,7 @@ class SpecificStudentViewController: UIViewController,UITableViewDelegate,UITabl
                 present(refreshAlert, animated: true, completion: nil)
                  
                 
-            }
-            
-            else if self.MenuType == "10"{
+            }else if self.MenuType == "10"{
                 
                 
                 if selected_edit_hourAndPeriod == nil/*attendanceDropLbl.text == "Select hours"*/{
@@ -2612,11 +2490,6 @@ class SpecificStudentViewController: UIViewController,UITableViewDelegate,UITabl
                     
                     
                     refreshAlert.addAction(UIAlertAction(title: "CANCEL", style: .cancel, handler: { [self] (action: UIAlertAction!) in
-                        print("Handle Cancel Logic here")
-                        
-                        print("AttendanceTextView.textAttendanceTextView.text",AttendanceTextView.text)
-                        
-                        print("typeofAttendancetypeofAttendance",typeofAttendance)
                         
                     }))
                     
@@ -2670,14 +2543,11 @@ class SpecificStudentViewController: UIViewController,UITableViewDelegate,UITabl
                             
                             uploadPDFFileToAWS(pdfData: pdfData! as NSData)
                             
-                        }
-                        
-                        else if AssigmentFileType == "Text"{
+                        }else if AssigmentFileType == "Text"{
                             
                             assigmentText()
                             
-                        }
-                        else{
+                        }else{
                             
                             getImageURL(images: photoArray)
                             
@@ -2699,36 +2569,19 @@ class SpecificStudentViewController: UIViewController,UITableViewDelegate,UITabl
                     present(refreshAlert, animated: true, completion: nil)
                     
                 }
-                if  MenuType == "8" ||  HodYearSpefiy == "12" {
-                    
+                if  MenuType == "8"{
                     
                     let refreshAlert = UIAlertController(title: "", message: "Are you sure you want to submit?", preferredStyle: UIAlertController.Style.alert)
                     
                     refreshAlert.addAction(UIAlertAction(title: "OK", style: .default, handler: { [self] (action: UIAlertAction!) in
                         
-                        if AssigmentFileType == "pdf"{
-                            
-                            uploadPDFFileToAWS(pdfData: pdfData! as NSData)
-                            
-                        }
-                        
-                        else if AssigmentFileType == "Text"{
+                       if AssigmentFileType == "Text"{
                             
                             assigmentText()
                             
-                        }
-                        else{
+                        }else{
                             
-                            getImageURL(images: photoArray)
-                            
-                            DispatchQueue.main.asyncAfter(deadline: .now()+4.3) { [self] in
-                                
-                                KRProgressHUD.dismiss()
-                                
-                                assigmentImagePdf(imageArry:awsArry )
-                                
-                            }
-                            
+                            assigmentImagePdf(imageArry : awsArry)
                         }
                         
                     }))
@@ -2797,50 +2650,9 @@ class SpecificStudentViewController: UIViewController,UITableViewDelegate,UITabl
                         
                         refreshAlert.addAction(UIAlertAction(title: "OK", style: .default, handler: { [weak self] (action: UIAlertAction!) in
                             
-                            if self?.piroty == "p2" || self?.piroty == "p3" {
-                                
-                                let vc = SenderCommunicationHomePageViewController(nibName: nil, bundle: nil)
-                                vc.is_read_enabled = "1"
-                                vc.is_write_enabled = "1"
-                                vc.view.backgroundColor = UIColor(named: "Teaching Staff" )
-                                
-                                vc.CommuniSegementName.backgroundColor = UIColor(named: "HodUnSelector")
-                                vc.CommuniSegementName.selectedSegmentTintColor = UIColor(named: "HodSelector")
-                                vc.strName = self?.strName ?? []
-                                vc.str = self?.strs ?? []
-                                
-                                vc.modalPresentationStyle = .fullScreen
-                                self?.present(vc, animated: true , completion: nil)
-                                
-                            }else  if self?.piroty == "p7" {
-                                
-                                let vc = SenderCommunicationHomePageViewController(nibName: nil, bundle: nil)
-                                vc.is_read_enabled = "1"
-                                vc.is_write_enabled = "1"
-                                vc.view.backgroundColor = UIColor(named: "univercityColorCod" )
-                                
-                                vc.CommuniSegementName.backgroundColor = UIColor(named: "HodUnSelector")
-                                vc.CommuniSegementName.selectedSegmentTintColor = UIColor(named: "HodSelector")
-                                vc.strName = self?.strName ?? []
-                                vc.str = self?.strs ?? []
-                                
-                                vc.modalPresentationStyle = .fullScreen
-                                self?.present(vc, animated: true , completion: nil)
-                            }else{
-                                
-                                let vc = SenderCommunicationHomePageViewController(nibName: nil, bundle: nil)
-                                vc.is_read_enabled = "1"
-                                vc.is_write_enabled = "1"
-                                vc.view.backgroundColor = UIColor(named: "Principal" )
-                                
-                                vc.CommuniSegementName.backgroundColor = UIColor(named: "UnSelector")
-                                vc.CommuniSegementName.selectedSegmentTintColor = UIColor(named: "Selector")
-                                
-                                vc.strName = self?.strName ?? []
-                                vc.str = self?.strs ?? []
-                                vc.modalPresentationStyle = .fullScreen
-                                self?.present(vc, animated: true , completion: nil)
-                            }
+                            let vc = NewHomescreenVC()
+                            vc.modalPresentationStyle = .fullScreen
+                            self?.present(vc, animated: true)
                             
                         }))
                         
@@ -2948,32 +2760,10 @@ class SpecificStudentViewController: UIViewController,UITableViewDelegate,UITabl
                             
                             guard let self = self else { return }
                             
-                            if piroty == "p2" || piroty == "p3" {
-                                
-                                let vc = SenderCommunicationHomePageViewController(nibName: nil, bundle: nil)
-                                vc.is_read_enabled = is_read_enabled
-                                vc.is_write_enabled = is_write_enabled
-                                vc.view.backgroundColor = UIColor(named: "Teaching Staff")
-                                vc.CommuniSegementName.backgroundColor = UIColor(named: "HodUnSelector")
-                                vc.CommuniSegementName.selectedSegmentTintColor = UIColor(named: "HodSelector")
-                                vc.strName = self.strName
-                                vc.str = self.strs
-                                vc.modalPresentationStyle = .fullScreen
-                                self.present(vc, animated: true)
-                                
-                            } else {
-                                
-                                let vc = SenderCommunicationHomePageViewController(nibName: nil, bundle: nil)
-                                vc.is_read_enabled = is_read_enabled
-                                vc.is_write_enabled = is_write_enabled
-                                vc.view.backgroundColor = UIColor(named: "Principal")
-                                vc.CommuniSegementName.backgroundColor = UIColor(named: "UnSelector")
-                                vc.CommuniSegementName.selectedSegmentTintColor = UIColor(named: "Selector")
-                                vc.strName = self.strName
-                                vc.str = self.strs
-                                vc.modalPresentationStyle = .fullScreen
-                                self.present(vc, animated: true)
-                            }
+                            let vc = NewHomescreenVC()
+                            vc.modalPresentationStyle = .fullScreen
+                            self.present(vc, animated: true)
+                          
                         }))
                         
                         self.present(refreshAlert, animated: true)
@@ -3034,29 +2824,10 @@ class SpecificStudentViewController: UIViewController,UITableViewDelegate,UITabl
                         let refreshAlert = UIAlertController(title: "", message: particular.Message, preferredStyle: .alert)
                         
                         refreshAlert.addAction(UIAlertAction(title: "OK", style: .default){ _ in
-                            
-                            if self.piroty == "p2" || self.piroty == "p3" {
                                 
-                                let vc = SenderVideoHomePageViewController()
-                                vc.is_read_enabled = self.is_read_enabled
-                                vc.is_write_enabled = self.is_write_enabled
-                                vc.view.backgroundColor = UIColor(named: "Teaching Staff")
-                                vc.str = self.strs
-                                vc.strName = self.strName
+                                let vc = NewHomescreenVC()
                                 vc.modalPresentationStyle = .fullScreen
                                 self.present(vc, animated: true)
-                                
-                            } else {
-                                
-                                let vc = SenderVideoHomePageViewController()
-                                vc.is_read_enabled = self.is_read_enabled
-                                vc.is_write_enabled = self.is_write_enabled
-                                vc.view.backgroundColor = UIColor(named: "Principal")
-                                vc.str = self.strs
-                                vc.strName = self.strName
-                                vc.modalPresentationStyle = .fullScreen
-                                self.present(vc, animated: true)
-                            }
                         })
                         
                         self.present(refreshAlert, animated: true)
@@ -3067,28 +2838,9 @@ class SpecificStudentViewController: UIViewController,UITableViewDelegate,UITabl
                         
                         refreshAlert.addAction(UIAlertAction(title: "OK", style: .default){ _ in
                             
-                            if self.piroty == "p2" || self.piroty == "p3" {
-                                
-                                let vc = SenderVideoHomePageViewController()
-                                vc.is_read_enabled = self.is_read_enabled
-                                vc.is_write_enabled = self.is_write_enabled
-                                vc.view.backgroundColor = UIColor(named: "Teaching Staff")
-                                vc.str = self.strs
-                                vc.strName = self.strName
-                                vc.modalPresentationStyle = .fullScreen
-                                self.present(vc, animated: true)
-                                
-                            } else {
-                                
-                                let vc = SenderVideoHomePageViewController()
-                                vc.is_read_enabled = self.is_read_enabled
-                                vc.is_write_enabled = self.is_write_enabled
-                                vc.view.backgroundColor = UIColor(named: "Principal")
-                                vc.str = self.strs
-                                vc.strName = self.strName
-                                vc.modalPresentationStyle = .fullScreen
-                                self.present(vc, animated: true)
-                            }
+                            let vc = NewHomescreenVC()
+                            vc.modalPresentationStyle = .fullScreen
+                            self.present(vc, animated: true)
                         })
                         
                         self.present(refreshAlert, animated: true)
@@ -3122,28 +2874,10 @@ class SpecificStudentViewController: UIViewController,UITableViewDelegate,UITabl
                         
                         refreshAlert.addAction(UIAlertAction(title: "OK", style: .default){ _ in
                             
-                            if self.piroty == "p2" || self.piroty == "p3" {
-                                
-                                let vc = SenderVideoHomePageViewController()
-                                vc.is_read_enabled = self.is_read_enabled
-                                vc.is_write_enabled = self.is_write_enabled
-                                vc.view.backgroundColor = UIColor(named: "Teaching Staff")
-                                vc.str = self.strs
-                                vc.strName = self.strName
-                                vc.modalPresentationStyle = .fullScreen
-                                self.present(vc, animated: true)
-                                
-                            } else {
-                                
-                                let vc = SenderVideoHomePageViewController()
-                                vc.is_read_enabled = self.is_read_enabled
-                                vc.is_write_enabled = self.is_write_enabled
-                                vc.view.backgroundColor = UIColor(named: "Principal")
-                                vc.str = self.strs
-                                vc.strName = self.strName
-                                vc.modalPresentationStyle = .fullScreen
-                                self.present(vc, animated: true)
-                            }
+                            let vc = NewHomescreenVC()
+                            vc.modalPresentationStyle = .fullScreen
+                            self.present(vc, animated: true)
+                            
                         })
                         
                         self.present(refreshAlert, animated: true)
@@ -3154,28 +2888,9 @@ class SpecificStudentViewController: UIViewController,UITableViewDelegate,UITabl
                         
                         refreshAlert.addAction(UIAlertAction(title: "OK", style: .default){ _ in
                             
-                            if self.piroty == "p2" || self.piroty == "p3" {
-                                
-                                let vc = SenderVideoHomePageViewController()
-                                vc.is_read_enabled = self.is_read_enabled
-                                vc.is_write_enabled = self.is_write_enabled
-                                vc.view.backgroundColor = UIColor(named: "Teaching Staff")
-                                vc.str = self.strs
-                                vc.strName = self.strName
-                                vc.modalPresentationStyle = .fullScreen
-                                self.present(vc, animated: true)
-                                
-                            } else {
-                                
-                                let vc = SenderVideoHomePageViewController()
-                                vc.is_read_enabled = self.is_read_enabled
-                                vc.is_write_enabled = self.is_write_enabled
-                                vc.view.backgroundColor = UIColor(named: "Principal")
-                                vc.str = self.strs
-                                vc.strName = self.strName
-                                vc.modalPresentationStyle = .fullScreen
-                                self.present(vc, animated: true)
-                            }
+                            let vc = NewHomescreenVC()
+                            vc.modalPresentationStyle = .fullScreen
+                            self.present(vc, animated: true)
                         })
                         
                         self.present(refreshAlert, animated: true)
@@ -3241,32 +2956,9 @@ class SpecificStudentViewController: UIViewController,UITableViewDelegate,UITabl
                             
                             refreshAlert.addAction(UIAlertAction(title: "OK", style: .default){ _ in
                                 
-                                if self.piroty == "p2" || self.piroty == "p3" {
-                                    
-                                    let vc = SenderEventHomePageViewController()
-                                    vc.is_read_enabled = self.is_read_enabled
-                                    vc.is_write_enabled = self.is_write_enabled
-                                    vc.view.backgroundColor = UIColor(named: "Teaching Staff")
-                                    vc.eventSegmentName.backgroundColor = UIColor(named: "HodUnSelector")
-                                    vc.eventSegmentName.selectedSegmentTintColor = UIColor(named: "HodSelector")
-                                    vc.str = self.strs
-                                    vc.strName = self.strName
-                                    vc.modalPresentationStyle = .fullScreen
-                                    self.present(vc, animated: true)
-                                    
-                                } else {
-                                    
-                                    let vc = SenderEventHomePageViewController()
-                                    vc.is_read_enabled = self.is_read_enabled
-                                    vc.is_write_enabled = self.is_write_enabled
-                                    vc.view.backgroundColor = UIColor(named: "Principal")
-                                    vc.eventSegmentName.backgroundColor = UIColor(named: "UnSelector")
-                                    vc.eventSegmentName.selectedSegmentTintColor = UIColor(named: "Selector")
-                                    vc.str = self.strs
-                                    vc.strName = self.strName
-                                    vc.modalPresentationStyle = .fullScreen
-                                    self.present(vc, animated: true)
-                                }
+                                let vc = NewHomescreenVC()
+                                vc.modalPresentationStyle = .fullScreen
+                                self.present(vc, animated: true)
                             })
                             
                             self.present(refreshAlert, animated: true)
@@ -3280,33 +2972,10 @@ class SpecificStudentViewController: UIViewController,UITableViewDelegate,UITabl
                             let refreshAlert = UIAlertController(title: "", message: response.Message, preferredStyle: .alert)
                             
                             refreshAlert.addAction(UIAlertAction(title: "OK", style: .default){ _ in
-                                
-                                if self.piroty == "p2" || self.piroty == "p3" {
-                                    
-                                    let vc = SenderEventHomePageViewController()
-                                    vc.is_read_enabled = self.is_read_enabled
-                                    vc.is_write_enabled = self.is_write_enabled
-                                    vc.view.backgroundColor = UIColor(named: "Teaching Staff")
-                                    vc.eventSegmentName.backgroundColor = UIColor(named: "HodUnSelector")
-                                    vc.eventSegmentName.selectedSegmentTintColor = UIColor(named: "HodSelector")
-                                    vc.str = self.strs
-                                    vc.strName = self.strName
-                                    vc.modalPresentationStyle = .fullScreen
-                                    self.present(vc, animated: true)
-                                    
-                                } else {
-                                    
-                                    let vc = SenderEventHomePageViewController()
-                                    vc.is_read_enabled = self.is_read_enabled
-                                    vc.is_write_enabled = self.is_write_enabled
-                                    vc.view.backgroundColor = UIColor(named: "Principal")
-                                    vc.eventSegmentName.backgroundColor = UIColor(named: "UnSelector")
-                                    vc.eventSegmentName.selectedSegmentTintColor = UIColor(named: "Selector")
-                                    vc.str = self.strs
-                                    vc.strName = self.strName
-                                    vc.modalPresentationStyle = .fullScreen
-                                    self.present(vc, animated: true)
-                                }
+                             
+                                let vc = NewHomescreenVC()
+                                vc.modalPresentationStyle = .fullScreen
+                                self.present(vc, animated: true)
                             })
                             
                             self.present(refreshAlert, animated: true)
@@ -3343,32 +3012,9 @@ class SpecificStudentViewController: UIViewController,UITableViewDelegate,UITabl
                                 
                                 guard let self = self else { return }
                                 
-                                if self.piroty == "p2" || self.piroty == "p3" {
-                                    
-                                    let vc = SenderEventHomePageViewController()
-                                    vc.is_read_enabled = self.is_read_enabled
-                                    vc.is_write_enabled = self.is_write_enabled
-                                    vc.view.backgroundColor = UIColor(named: "Teaching Staff")
-                                    vc.eventSegmentName.backgroundColor = UIColor(named: "HodUnSelector")
-                                    vc.eventSegmentName.selectedSegmentTintColor = UIColor(named: "HodSelector")
-                                    vc.str = self.strs
-                                    vc.strName = self.strName
-                                    vc.modalPresentationStyle = .fullScreen
-                                    self.present(vc, animated: true)
-                                    
-                                } else {
-                                    
-                                    let vc = SenderEventHomePageViewController()
-                                    vc.is_read_enabled = self.is_read_enabled
-                                    vc.is_write_enabled = self.is_write_enabled
-                                    vc.view.backgroundColor = UIColor(named: "Principal")
-                                    vc.eventSegmentName.backgroundColor = UIColor(named: "UnSelector")
-                                    vc.eventSegmentName.selectedSegmentTintColor = UIColor(named: "Selector")
-                                    vc.str = self.strs
-                                    vc.strName = self.strName
-                                    vc.modalPresentationStyle = .fullScreen
-                                    self.present(vc, animated: true)
-                                }
+                                let vc = NewHomescreenVC()
+                                vc.modalPresentationStyle = .fullScreen
+                                self.present(vc, animated: true)
                                 
                             }))
                             
@@ -3565,39 +3211,10 @@ class SpecificStudentViewController: UIViewController,UITableViewDelegate,UITabl
                             let refreshAlert = UIAlertController(title: "", message: particular.Message, preferredStyle: UIAlertController.Style.alert)
                             
                             refreshAlert.addAction(UIAlertAction(title: "OK", style: .default, handler: { [weak self] (action: UIAlertAction!) in
-                                
-                                if self?.piroty == "p2" || self?.piroty == "p3" {
                                     
-                                    let vc = CommuniSMSViewController(nibName: nil, bundle: nil)
-                                    vc.is_read_enabled = self?.is_read_enabled ?? ""
-                                    vc.is_write_enabled = self?.is_write_enabled ?? ""
-                                    vc.view.backgroundColor = UIColor(named: "Teaching Staff" )
-                                    
-                                    vc.CommuniSegementName.backgroundColor = UIColor(named: "HodUnSelector")
-                                    vc.CommuniSegementName.selectedSegmentTintColor = UIColor(named: "HodSelector")
-                                    
-                                    vc.str = self?.strs ?? []
-                                    vc.strName = self?.strName ?? []
-                                    
+                                    let vc = NewHomescreenVC(nibName: nil, bundle: nil)
                                     vc.modalPresentationStyle = .fullScreen
                                     self?.present(vc, animated: true , completion: nil)
-                                    
-                                }else{
-                                    
-                                    let vc = CommuniSMSViewController(nibName: nil, bundle: nil)
-                                    vc.is_read_enabled = self?.is_read_enabled ?? ""
-                                    vc.is_write_enabled = self?.is_write_enabled ?? ""
-                                    vc.view.backgroundColor = UIColor(named: "Principal" )
-                                    
-                                    vc.CommuniSegementName.backgroundColor = UIColor(named: "UnSelector")
-                                    vc.CommuniSegementName.selectedSegmentTintColor = UIColor(named: "Selector")
-                                    
-                                    vc.str = self?.strs ?? []
-                                    vc.strName = self?.strName ?? []
-                                    vc.modalPresentationStyle = .fullScreen
-                                    self?.present(vc, animated: true , completion: nil)
-                                    
-                                }
                             }))
                             
                             self.present(refreshAlert, animated: true, completion: nil)
@@ -3608,40 +3225,10 @@ class SpecificStudentViewController: UIViewController,UITableViewDelegate,UITabl
                             let refreshAlert = UIAlertController(title: "", message: particular.Message, preferredStyle: UIAlertController.Style.alert)
                             
                             refreshAlert.addAction(UIAlertAction(title: "OK", style: .default, handler: { [weak self] (action: UIAlertAction!) in
-                                
-                                if self?.piroty == "p2" || self?.piroty == "p3" {
                                     
-                                    let vc = CommuniSMSViewController(nibName: nil, bundle: nil)
-                                    vc.is_read_enabled = self?.is_read_enabled ?? ""
-                                    vc.is_write_enabled = self?.is_write_enabled ?? ""
-                                    vc.view.backgroundColor = UIColor(named: "Teaching Staff" )
-                                    
-                                    vc.CommuniSegementName.backgroundColor = UIColor(named: "HodUnSelector")
-                                    vc.CommuniSegementName.selectedSegmentTintColor = UIColor(named: "HodSelector")
-                                    
-                                    vc.str = self?.strs ?? []
-                                    vc.strName = self?.strName ?? []
-                                    
+                                    let vc = NewHomescreenVC(nibName: nil, bundle: nil)
                                     vc.modalPresentationStyle = .fullScreen
                                     self?.present(vc, animated: true , completion: nil)
-                                    
-                                }else{
-                                    
-                                    let vc = CommuniSMSViewController(nibName: nil, bundle: nil)
-                                    vc.is_read_enabled = self?.is_read_enabled ?? ""
-                                    vc.is_write_enabled = self?.is_write_enabled ?? ""
-                                    vc.view.backgroundColor = UIColor(named: "Principal" )
-                                    
-                                    vc.CommuniSegementName.backgroundColor = UIColor(named: "UnSelector")
-                                    vc.CommuniSegementName.selectedSegmentTintColor = UIColor(named: "Selector")
-                                    
-                                    vc.str = self?.strs ?? []
-                                    vc.strName = self?.strName ?? []
-                                    
-                                    vc.modalPresentationStyle = .fullScreen
-                                    self?.present(vc, animated: true , completion: nil)
-                                    
-                                }
                                 
                             }))
                             
@@ -3678,41 +3265,10 @@ class SpecificStudentViewController: UIViewController,UITableViewDelegate,UITabl
                             
                             refreshAlert.addAction(UIAlertAction(title: "OK", style: .default, handler: {[weak self] (action: UIAlertAction!) in
                                 
-                                
-                                if self?.piroty == "p2" || self?.piroty == "p3" {
+                                let vc = NewHomescreenVC(nibName: nil, bundle: nil)
+                                vc.modalPresentationStyle = .fullScreen
+                                self?.present(vc, animated: true , completion: nil)
                                     
-                                    let vc = CommuniSMSViewController(nibName: nil, bundle: nil)
-                                    vc.is_read_enabled = self?.is_read_enabled ?? ""
-                                    vc.is_write_enabled = self?.is_write_enabled ?? ""
-                                    vc.view.backgroundColor = UIColor(named: "Teaching Staff" )
-                                    
-                                    vc.CommuniSegementName.backgroundColor = UIColor(named: "HodUnSelector")
-                                    vc.CommuniSegementName.selectedSegmentTintColor = UIColor(named: "HodSelector")
-                                    
-                                    vc.str = self?.strs ?? []
-                                    vc.strName = self?.strName ?? []
-                                    
-                                    vc.modalPresentationStyle = .fullScreen
-                                    self?.present(vc, animated: true , completion: nil)
-                                    
-                                }else{
-                                    
-                                    let vc = CommuniSMSViewController(nibName: nil, bundle: nil)
-                                    vc.is_read_enabled = self?.is_read_enabled ?? ""
-                                    vc.is_write_enabled = self?.is_write_enabled ?? ""
-                                    vc.view.backgroundColor = UIColor(named: "Principal" )
-                                    
-                                    vc.CommuniSegementName.backgroundColor = UIColor(named: "UnSelector")
-                                    vc.CommuniSegementName.selectedSegmentTintColor = UIColor(named: "Selector")
-                                    
-                                    vc.str = self?.strs ?? []
-                                    vc.strName = self?.strName ?? []
-                                    
-                                    vc.modalPresentationStyle = .fullScreen
-                                    self?.present(vc, animated: true , completion: nil)
-                                    
-                                }
-                                
                             }))
                             
                             self.present(refreshAlert, animated: true, completion: nil)
@@ -3723,39 +3279,9 @@ class SpecificStudentViewController: UIViewController,UITableViewDelegate,UITabl
                             
                             refreshAlert.addAction(UIAlertAction(title: "OK", style: .default, handler: {[weak self] (action: UIAlertAction!) in
                                 
-                                if self?.piroty == "p2" || self?.piroty == "p3" {
-                                    
-                                    let vc = CommuniSMSViewController(nibName: nil, bundle: nil)
-                                    vc.is_read_enabled = self?.is_read_enabled ?? ""
-                                    vc.is_write_enabled = self?.is_write_enabled ?? ""
-                                    vc.view.backgroundColor = UIColor(named: "Teaching Staff" )
-                                    
-                                    vc.CommuniSegementName.backgroundColor = UIColor(named: "HodUnSelector")
-                                    vc.CommuniSegementName.selectedSegmentTintColor = UIColor(named: "HodSelector")
-                                    
-                                    vc.str = self?.strs ?? []
-                                    vc.strName = self?.strName ?? []
-                                    
-                                    vc.modalPresentationStyle = .fullScreen
-                                    self?.present(vc, animated: true , completion: nil)
-                                }else{
-                                    
-                                    let vc = CommuniSMSViewController(nibName: nil, bundle: nil)
-                                    vc.is_read_enabled = self?.is_read_enabled ?? ""
-                                    vc.is_write_enabled = self?.is_write_enabled ?? ""
-                                    vc.view.backgroundColor = UIColor(named: "Principal" )
-                                    
-                                    vc.CommuniSegementName.backgroundColor = UIColor(named: "UnSelector")
-                                    vc.CommuniSegementName.selectedSegmentTintColor = UIColor(named: "Selector")
-                                    
-                                    vc.str = self?.strs ?? []
-                                    vc.strName = self?.strName ?? []
-                                    
-                                    vc.modalPresentationStyle = .fullScreen
-                                    self?.present(vc, animated: true , completion: nil)
-                                    
-                                }
-                                
+                                let vc = NewHomescreenVC(nibName: nil, bundle: nil)
+                                vc.modalPresentationStyle = .fullScreen
+                                self?.present(vc, animated: true , completion: nil)
                                 
                             }))
                             self.present(refreshAlert, animated: true, completion: nil)
@@ -3827,32 +3353,12 @@ class SpecificStudentViewController: UIViewController,UITableViewDelegate,UITabl
                         
                         refreshAlert.addAction(UIAlertAction(title: "OK", style: .default) { _ in
                             
-                            if self.piroty == "p2" || self.piroty == "p3" {
                                 
-                                let vc = SenderAssigmentHomePageViewController()
-                                vc.is_read_enabled = self.is_read_enabled
-                                vc.is_write_enabled = self.is_write_enabled
-                                vc.view.backgroundColor = UIColor(named: "Teaching Staff")
-                                vc.assigmentSegmentName.backgroundColor = UIColor(named: "HodUnSelector")
-                                vc.assigmentSegmentName.selectedSegmentTintColor = UIColor(named: "HodSelector")
-                                vc.str = self.strs
-                                vc.strName = self.strName
+                                let vc = NewHomescreenVC()
                                 vc.modalPresentationStyle = .fullScreen
                                 self.present(vc, animated: true)
                                 
-                            } else {
-                                
-                                let vc = SenderAssigmentHomePageViewController()
-                                vc.is_read_enabled = self.is_read_enabled
-                                vc.is_write_enabled = self.is_write_enabled
-                                vc.view.backgroundColor = UIColor(named: "Principal")
-                                vc.assigmentSegmentName.backgroundColor = UIColor(named: "UnSelector")
-                                vc.assigmentSegmentName.selectedSegmentTintColor = UIColor(named: "Selector")
-                                vc.str = self.strs
-                                vc.strName = self.strName
-                                vc.modalPresentationStyle = .fullScreen
-                                self.present(vc, animated: true)
-                            }
+                            
                         })
                         
                         self.present(refreshAlert, animated: true)
@@ -3916,32 +3422,9 @@ class SpecificStudentViewController: UIViewController,UITableViewDelegate,UITabl
                         
                         refreshAlert.addAction(UIAlertAction(title: "OK", style: .default) { _ in
                             
-                            if self.piroty == "p2" || self.piroty == "p3" {
-                                
-                                let vc = SenderAssigmentHomePageViewController()
-                                vc.is_read_enabled = self.is_read_enabled
-                                vc.is_write_enabled = self.is_write_enabled
-                                vc.view.backgroundColor = UIColor(named: "Teaching Staff")
-                                vc.assigmentSegmentName.backgroundColor = UIColor(named: "HodUnSelector")
-                                vc.assigmentSegmentName.selectedSegmentTintColor = UIColor(named: "HodSelector")
-                                vc.str = self.strs
-                                vc.strName = self.strName
-                                vc.modalPresentationStyle = .fullScreen
-                                self.present(vc, animated: true)
-                                
-                            } else {
-                                
-                                let vc = SenderAssigmentHomePageViewController()
-                                vc.is_read_enabled = self.is_read_enabled
-                                vc.is_write_enabled = self.is_write_enabled
-                                vc.view.backgroundColor = UIColor(named: "Principal")
-                                vc.assigmentSegmentName.backgroundColor = UIColor(named: "UnSelector")
-                                vc.assigmentSegmentName.selectedSegmentTintColor = UIColor(named: "Selector")
-                                vc.str = self.strs
-                                vc.strName = self.strName
-                                vc.modalPresentationStyle = .fullScreen
-                                self.present(vc, animated: true)
-                            }
+                            let vc = NewHomescreenVC()
+                            vc.modalPresentationStyle = .fullScreen
+                            self.present(vc, animated: true)
                         })
                         
                         self.present(refreshAlert, animated: true)
@@ -4008,32 +3491,9 @@ class SpecificStudentViewController: UIViewController,UITableViewDelegate,UITabl
                         
                         refreshAlert.addAction(UIAlertAction(title: "OK", style: .default) { _ in
                             
-                            if self.piroty == "p2" || self.piroty == "p3" {
-                                
-                                let vc = SenderAssigmentHomePageViewController()
-                                vc.is_read_enabled = self.is_read_enabled
-                                vc.is_write_enabled = self.is_write_enabled
-                                vc.view.backgroundColor = UIColor(named: "Teaching Staff")
-                                vc.assigmentSegmentName.backgroundColor = UIColor(named: "HodUnSelector")
-                                vc.assigmentSegmentName.selectedSegmentTintColor = UIColor(named: "HodSelector")
-                                vc.str = self.strs
-                                vc.strName = self.strName
-                                vc.modalPresentationStyle = .fullScreen
-                                self.present(vc, animated: true)
-                                
-                            } else {
-                                
-                                let vc = SenderAssigmentHomePageViewController()
-                                vc.is_read_enabled = self.is_read_enabled
-                                vc.is_write_enabled = self.is_write_enabled
-                                vc.view.backgroundColor = UIColor(named: "Principal")
-                                vc.assigmentSegmentName.backgroundColor = UIColor(named: "UnSelector")
-                                vc.assigmentSegmentName.selectedSegmentTintColor = UIColor(named: "Selector")
-                                vc.str = self.strs
-                                vc.strName = self.strName
-                                vc.modalPresentationStyle = .fullScreen
-                                self.present(vc, animated: true)
-                            }
+                            let vc = NewHomescreenVC()
+                            vc.modalPresentationStyle = .fullScreen
+                            self.present(vc, animated: true)
                         })
                         
                         self.present(refreshAlert, animated: true)
@@ -4098,32 +3558,10 @@ class SpecificStudentViewController: UIViewController,UITableViewDelegate,UITabl
                         
                         refreshAlert.addAction(UIAlertAction(title: "OK", style: .default) { _ in
                             
-                            if self.piroty == "p2" || self.piroty == "p3" {
-                                
-                                let vc = SenderAssigmentHomePageViewController()
-                                vc.is_read_enabled = self.is_read_enabled
-                                vc.is_write_enabled = self.is_write_enabled
-                                vc.view.backgroundColor = UIColor(named: "Teaching Staff")
-                                vc.assigmentSegmentName.backgroundColor = UIColor(named: "HodUnSelector")
-                                vc.assigmentSegmentName.selectedSegmentTintColor = UIColor(named: "HodSelector")
-                                vc.str = self.strs
-                                vc.strName = self.strName
-                                vc.modalPresentationStyle = .fullScreen
-                                self.present(vc, animated: true)
-                                
-                            } else {
-                                
-                                let vc = SenderAssigmentHomePageViewController()
-                                vc.is_read_enabled = self.is_read_enabled
-                                vc.is_write_enabled = self.is_write_enabled
-                                vc.view.backgroundColor = UIColor(named: "Principal")
-                                vc.assigmentSegmentName.backgroundColor = UIColor(named: "UnSelector")
-                                vc.assigmentSegmentName.selectedSegmentTintColor = UIColor(named: "Selector")
-                                vc.str = self.strs
-                                vc.strName = self.strName
-                                vc.modalPresentationStyle = .fullScreen
-                                self.present(vc, animated: true)
-                            }
+                            let vc = NewHomescreenVC()
+                            vc.modalPresentationStyle = .fullScreen
+                            self.present(vc, animated: true)
+                            
                         })
                         
                         self.present(refreshAlert, animated: true)
@@ -4187,7 +3625,7 @@ class SpecificStudentViewController: UIViewController,UITableViewDelegate,UITabl
         attendanceMark.processtype = "edit"
         attendanceMark.date = attendanceDate
         attendanceMark.type = typeofAttendance
-        attendanceMark.title = AttendanceTextView.text
+        attendanceMark.title = AttendanceTextField.text
         attendanceMark.presentlist = sss
         
         attendanceMark.absentlist = ttt
@@ -4221,36 +3659,7 @@ class SpecificStudentViewController: UIViewController,UITableViewDelegate,UITabl
                         
                         guard let self = self else { return }
                         
-                        if piroty == "p2" || piroty == "p3" {
-                            
-                            let vc = SenderAttendanceVcViewController(nibName: nil, bundle: nil)
-                            vc.is_read_enabled = is_read_enabled
-                            vc.is_write_enabled = is_write_enabled
-                            vc.view.backgroundColor = UIColor(named: "Teaching Staff" )
-                            vc.segmentName.backgroundColor = UIColor(named: "HodUnSelector")
-                            vc.segmentName.selectedSegmentTintColor = UIColor(named: "HodSelector")
-                            vc.str = strs
-                            vc.strName = strName
-                            
-                            vc.modalPresentationStyle = .fullScreen
-                            self.present(vc, animated: true , completion: nil)
-                            
-                        }
-                        else{
-                            
-                            let vc = SenderAttendanceVcViewController(nibName: nil, bundle: nil)
-                            vc.is_read_enabled = is_read_enabled
-                            vc.is_write_enabled = is_write_enabled
-                            vc.view.backgroundColor = UIColor(named: "Principal" )
-                            vc.segmentName.backgroundColor = UIColor(named: "UnSelector")
-                            vc.segmentName.selectedSegmentTintColor = UIColor(named: "Selector")
-                            vc.str = strs
-                            vc.strName = strName
-                            
-                            vc.modalPresentationStyle = .fullScreen
-                            self.present(vc, animated: true , completion: nil)
-                            
-                        }
+                          dismiss(animated: true)
                         
                     }))
                     
@@ -4265,38 +3674,7 @@ class SpecificStudentViewController: UIViewController,UITableViewDelegate,UITabl
                         
                         guard let self = self else { return }
                         
-                        if piroty == "p2" || piroty == "p3" {
-                            
-                            let vc = SenderAttendanceVcViewController(nibName: nil, bundle: nil)
-                            vc.is_read_enabled = is_read_enabled
-                            vc.is_write_enabled = is_write_enabled
-                            vc.view.backgroundColor = UIColor(named: "Teaching Staff" )
-                            vc.segmentName.backgroundColor = UIColor(named: "HodUnSelector")
-                            vc.segmentName.selectedSegmentTintColor = UIColor(named: "HodSelector")
-                            vc.str = strs
-                            vc.strName = strName
-                            
-                            
-                            vc.modalPresentationStyle = .fullScreen
-                            self.present(vc, animated: true , completion: nil)
-                            
-                        }
-                        
-                        else{
-                            
-                            let vc = SenderAttendanceVcViewController(nibName: nil, bundle: nil)
-                            vc.is_read_enabled = is_read_enabled
-                            vc.is_write_enabled = is_write_enabled
-                            vc.view.backgroundColor = UIColor(named: "Principal" )
-                            vc.segmentName.backgroundColor = UIColor(named: "UnSelector")
-                            vc.segmentName.selectedSegmentTintColor = UIColor(named: "Selector")
-                            vc.str = strs
-                            vc.strName = strName
-                            
-                            vc.modalPresentationStyle = .fullScreen
-                            self.present(vc, animated: true , completion: nil)
-                            
-                        }
+                    dismiss(animated: true)
                         
                     }))
                     
@@ -4312,13 +3690,6 @@ class SpecificStudentViewController: UIViewController,UITableViewDelegate,UITabl
     }
     
     func attendanceMarking(){
-        
-        
-        if AttendanceTextView.text == "Enter the topic"{
-            
-            AttendanceTextView.text = ""
-            
-        }
         
         var sss : [presentListDataDetails] = []
         var ttt : [absentlistdataDetails] = []
@@ -4378,7 +3749,7 @@ class SpecificStudentViewController: UIViewController,UITableViewDelegate,UITabl
         attendanceMark.userid =  stafId
         attendanceMark.subjectid = subjectID
         attendanceMark.type = typeofAttendance
-        attendanceMark.title = AttendanceTextView.text
+        attendanceMark.title = AttendanceTextField.text
         attendanceMark.processtype = "add"
         attendanceMark.date = attendanceDate
         attendanceMark.presentlist = presentList
@@ -4413,35 +3784,7 @@ class SpecificStudentViewController: UIViewController,UITableViewDelegate,UITabl
                         
                         guard let self = self else { return }
                         
-                        if piroty == "p2" || piroty == "p3" {
-                            
-                            let vc = SenderAttendanceVcViewController(nibName: nil, bundle: nil)
-                            vc.is_read_enabled = is_read_enabled
-                            vc.is_write_enabled = is_write_enabled
-                            vc.view.backgroundColor = UIColor(named: "Teaching Staff" )
-                            vc.segmentName.backgroundColor = UIColor(named: "HodUnSelector")
-                            vc.segmentName.selectedSegmentTintColor = UIColor(named: "HodSelector")
-                            vc.str = strs
-                            vc.strName = strName
-                            
-                            vc.modalPresentationStyle = .fullScreen
-                            self.present(vc, animated: true , completion: nil)
-                            
-                        } else{
-                            
-                            let vc = SenderAttendanceVcViewController(nibName: nil, bundle: nil)
-                            vc.is_read_enabled = is_read_enabled
-                            vc.is_write_enabled = is_write_enabled
-                            vc.view.backgroundColor = UIColor(named: "Principal" )
-                            vc.segmentName.backgroundColor = UIColor(named: "UnSelector")
-                            vc.segmentName.selectedSegmentTintColor = UIColor(named: "Selector")
-                            vc.str = strs
-                            vc.strName = strName
-                            
-                            vc.modalPresentationStyle = .fullScreen
-                            self.present(vc, animated: true , completion: nil)
-                            
-                        }
+                        dismiss(animated: true)
                         
                     }))
                     
@@ -4456,39 +3799,8 @@ class SpecificStudentViewController: UIViewController,UITableViewDelegate,UITabl
                         
                         guard let self = self else { return }
                         
-                        if piroty == "p2" || piroty == "p3" {
-                            
-                            let vc = SenderAttendanceVcViewController(nibName: nil, bundle: nil)
-                            vc.is_read_enabled = is_read_enabled
-                            vc.is_write_enabled = is_write_enabled
-                            vc.view.backgroundColor = UIColor(named: "Teaching Staff" )
-                            vc.segmentName.backgroundColor = UIColor(named: "HodUnSelector")
-                            vc.segmentName.selectedSegmentTintColor = UIColor(named: "HodSelector")
-                            vc.str = strs
-                            vc.strName = strName
-                            
-                            vc.modalPresentationStyle = .fullScreen
-                            self.present(vc, animated: true , completion: nil)
-                            
-                        }
-                        
-                        
-                        else{
-                            
-                            let vc = SenderAttendanceVcViewController(nibName: nil, bundle: nil)
-                            vc.is_read_enabled = is_read_enabled
-                            vc.is_write_enabled = is_write_enabled
-                            vc.view.backgroundColor = UIColor(named: "Principal" )
-                            vc.segmentName.backgroundColor = UIColor(named: "UnSelector")
-                            vc.segmentName.selectedSegmentTintColor = UIColor(named: "Selector")
-                            vc.str = strs
-                            vc.strName = strName
-                            
-                            vc.modalPresentationStyle = .fullScreen
-                            self.present(vc, animated: true , completion: nil)
-                            
-                        }
-                        
+                        dismiss(animated: true)
+
                     }))
                     
                     self.present(refreshAlert, animated: true, completion: nil)
@@ -4563,32 +3875,10 @@ class SpecificStudentViewController: UIViewController,UITableViewDelegate,UITabl
 
                     refreshAlert.addAction(UIAlertAction(title: "OK", style: .default, handler: { _ in
 
-                        if self.piroty == "p2" || self.piroty == "p3" {
-
-                            let vc = SenderImagePdfHomePageViewController()
-                            vc.is_read_enabled = self.is_read_enabled
-                            vc.is_write_enabled = self.is_write_enabled
-                            vc.view.backgroundColor = UIColor(named: "Teaching Staff")
-                            vc.imageSegmentName.backgroundColor = UIColor(named: "HodUnSelector")
-                            vc.imageSegmentName.selectedSegmentTintColor = UIColor(named: "HodSelector")
-                            vc.str = self.strs
-                            vc.strName = self.strName
+                            let vc = NewHomescreenVC()
                             vc.modalPresentationStyle = .fullScreen
                             self.present(vc, animated: true)
 
-                        } else {
-
-                            let vc = SenderImagePdfHomePageViewController()
-                            vc.is_read_enabled = self.is_read_enabled
-                            vc.is_write_enabled = self.is_write_enabled
-                            vc.view.backgroundColor = UIColor(named: "Principal")
-                            vc.imageSegmentName.backgroundColor = UIColor(named: "UnSelector")
-                            vc.imageSegmentName.selectedSegmentTintColor = UIColor(named: "Selector")
-                            vc.str = self.strs
-                            vc.strName = self.strName
-                            vc.modalPresentationStyle = .fullScreen
-                            self.present(vc, animated: true)
-                        }
                     }))
 
                     self.present(refreshAlert, animated: true)
@@ -4623,32 +3913,10 @@ class SpecificStudentViewController: UIViewController,UITableViewDelegate,UITabl
 
                     refreshAlert.addAction(UIAlertAction(title: "OK", style: .default, handler: { _ in
 
-                        if self.piroty == "p2" || self.piroty == "p3" {
-
-                            let vc = SenderImagePdfHomePageViewController()
-                            vc.is_read_enabled = self.is_read_enabled
-                            vc.is_write_enabled = self.is_write_enabled
-                            vc.view.backgroundColor = UIColor(named: "Teaching Staff")
-                            vc.imageSegmentName.backgroundColor = UIColor(named: "HodUnSelector")
-                            vc.imageSegmentName.selectedSegmentTintColor = UIColor(named: "HodSelector")
-                            vc.str = self.strs
-                            vc.strName = self.strName
-                            vc.modalPresentationStyle = .fullScreen
-                            self.present(vc, animated: true)
-
-                        } else {
-
-                            let vc = SenderImagePdfHomePageViewController()
-                            vc.is_read_enabled = self.is_read_enabled
-                            vc.is_write_enabled = self.is_write_enabled
-                            vc.view.backgroundColor = UIColor(named: "Principal")
-                            vc.imageSegmentName.backgroundColor = UIColor(named: "UnSelector")
-                            vc.imageSegmentName.selectedSegmentTintColor = UIColor(named: "Selector")
-                            vc.str = self.strs
-                            vc.strName = self.strName
-                            vc.modalPresentationStyle = .fullScreen
-                            self.present(vc, animated: true)
-                        }
+                        let vc = NewHomescreenVC()
+                        vc.modalPresentationStyle = .fullScreen
+                        self.present(vc, animated: true)
+                        
                     }))
 
                     self.present(refreshAlert, animated: true)
@@ -5049,7 +4317,7 @@ class SpecificStudentViewController: UIViewController,UITableViewDelegate,UITabl
                         
                         ImagePdfParticular(ImageFile: awsArry)
                         
-                    } else if MenuType == "6"      ||   MenuType == "6" {
+                    } else if MenuType == "6"{
                         
                         
                         assigmentImagePdf(imageArry : awsArry)
@@ -5161,6 +4429,60 @@ class SpecificStudentViewController: UIViewController,UITableViewDelegate,UITabl
         partialBtnName.setImage(UIImage(named: "radios"), for: .normal)
         generalBtnName.setImage(UIImage(named: "radio-button"), for: .normal)
         theroyBtnName.setImage(UIImage(named: "radio-button"), for: .normal)
+    }
+    
+    //MARK: Side Menu Actions
+    
+    @IBAction func ChangeRoleBtnAct(_ sender: UIButton) {
+        
+        let vc = PriorityScreenVC(nibName: nil, bundle: nil)
+        vc.modalPresentationStyle = .fullScreen
+        present(vc, animated: true,completion: nil)
+    }
+    
+    @IBAction func FaqBtnAct(_ sender: UIButton) {
+        let vc = FaqViewController(nibName: nil, bundle: nil)
+        vc.modalPresentationStyle = .fullScreen
+        present(vc, animated: true, completion: nil)
+    }
+    
+    @IBAction func HelpBtnAct(_ sender: UIButton) {
+        let vc = HelpViewController(nibName: nil, bundle: nil)
+        vc.modalPresentationStyle = .fullScreen
+        present(vc, animated: true, completion: nil)
+    }
+    
+    @IBAction func PrivacyPolicyBtnAct(_ sender: UIButton) {
+        let vc = PrivacyPolicyViewController(nibName: nil, bundle: nil)
+        vc.modalPresentationStyle = .fullScreen
+        present(vc, animated: true, completion: nil)
+    }
+    
+    @IBAction func TermsAndConditionsBtnAct(_ sender: UIButton) {
+        let vc = MenuTermsViewController(nibName: nil, bundle: nil)
+        vc.modalPresentationStyle = .fullScreen
+        present(vc, animated: true, completion: nil)
+    }
+    
+    @IBAction func ChangePasswordBtnAct(_ sender: UIButton) {
+        let vc = ChangePasswordVC(nibName: nil, bundle: nil)
+        vc.modalPresentationStyle = .fullScreen
+        present(vc, animated: true, completion: nil)
+    }
+    
+    @IBAction func LogoutBtnAct(_ sender: UIButton) {
+        
+        LogoutManager.shared.showLogoutAlert(from: self)
+    }
+}
+
+@available(iOS 16.0, *)
+extension SpecificStudentViewController : CustomTabBarDelegate {
+    func didTapSearch() {
+    }
+    
+    func didTapSideMenu() {
+        sideMenuView.isHidden.toggle()
     }
 }
 

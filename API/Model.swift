@@ -144,6 +144,10 @@ extension DashBoardData {
     var dashSubData: [AdData] {
         decodeArray(AdData.self)
     }
+    
+    var menus: [menuApiDataDetails]{
+        decodeArray(menuApiDataDetails.self)
+    }
 }
 
 struct AnyCodable: Codable {
@@ -176,18 +180,30 @@ struct AnyCodable: Codable {
     }
     
     func encode(to encoder: Encoder) throws {
-        
         var container = encoder.singleValueContainer()
-        
+
         switch value {
-        case let int as Int:
-            try container.encode(int)
-        case let double as Double:
-            try container.encode(double)
-        case let string as String:
-            try container.encode(string)
-        case let bool as Bool:
-            try container.encode(bool)
+        case let value as String:
+            try container.encode(value)
+
+        case let value as Bool:
+            try container.encode(value)
+
+        case let value as Int:
+            try container.encode(value)
+
+        case let value as Double:
+            try container.encode(value)
+
+        case let value as [AnyCodable]:
+            try container.encode(value)
+
+        case let value as [String: AnyCodable]:
+            try container.encode(value)
+
+        case is NSNull:
+            try container.encodeNil()
+
         default:
             try container.encodeNil()
         }
@@ -335,7 +351,6 @@ struct leaveResponce : Codable{
 }
 
 struct leaveDataDetails : Codable{
-    
     var createdon : String?
     var applicationid : String?
     var leaveapplicationtype : String?
@@ -345,6 +360,7 @@ struct leaveDataDetails : Codable{
     var leavereason : String?
     var leavestatus : String?
     var leavestatusid : String?
+    var isSelect: Bool?
 }
 
 //MARK: Get leave type
@@ -707,33 +723,148 @@ struct Training: Codable {
 }
 
 struct LoginResponse: Codable {
-    var Status                          : Int?
-    var Message                         : String?
-    var data                            : [datalogin]?
+    var Status: Int?
+    var Message: String?
+    var data: [LoginData]?
 }
 
-struct datalogin : Codable{
-    
-    var colgid                                : Int?
-    var memberid                              : Int?
-    var priority                              : String?
-    var membername                            : String?
-    var colgname                              : String?
-    var colgcity                              : String?
-    var colglogo                              : String?
-    var divid                                 : String?
-    var divname                               : String?
-    var courseid                              : String?
-    var coursename                            : String?
-    var deptid                                : String?
-    var deptname                              : String?
-    var yearid                                : String?
-    var yearname                              : String?
-    var sectionid                             : String?
-    var sectionname                           : String?
-    var semesterid                            : String?
-    var semestername                          : String?
-    var loginas                               : String?
-    var is_parent_target_enabled              : String?
-    var is_allow_to_make_call                 : Int?
+struct LoginData: Codable {
+    var login_data: [datalogin]?
+    var ivrnumbers: [String]?
+    var otpRequired : Bool?
+}
+
+struct datalogin: Codable {
+    var colgid: Int?
+    var memberid: Int?
+    var priority: String?
+    var membername: String?
+    var colgname: String?
+    var colgcity: String?
+    var colglogo: String?
+    var divid: String?
+    var divname: String?
+    var courseid: String?
+    var coursename: String?
+    var deptid: String?
+    var deptname: String?
+    var yearid: String?
+    var yearname: String?
+    var sectionid: String?
+    var sectionname: String?
+    var semesterid: String?
+    var semestername: String?
+    var loginas: String?
+    var is_parent_target_enabled: String?
+    var is_allow_to_make_call: Int?
+}
+
+struct LogoutResponse :Codable {
+    var Status: Bool?
+    var Message: String?
+}
+
+struct changePasswordModal: Codable {
+
+    var mobilenumber: String?
+    var oldpassword: String?
+    var newpassword: String?
+
+}
+
+struct changePasswordResponse: Codable {
+
+    var Status: Int?
+    var Message: String?
+
+}
+
+struct forgetModal: Codable {
+    var mobilenumber: String?
+}
+
+struct forgetResponce: Codable {
+
+    var Status: Int?
+    var Message: String?
+    var data: [dataForgetDetails]?
+
+}
+
+struct dataForgetDetails: Codable {
+
+    var ivrnumbers: [String]?
+}
+
+
+struct recentOTPModal: Codable {
+
+    var mobilenumber: String?
+    var otp: String?
+}
+
+struct DeviceLimitOTPModal: Codable {
+
+    var mobilenumber: String
+    var otp: String
+    var secure_id: String
+    var device_type: String
+}
+
+struct recentOTPResponce: Codable {
+
+    var Status: Int?
+    var Message: String?
+}
+
+struct confirmPasswordModal : Codable{
+    var mobilenumber : String!
+    var newpassword  : String!
+}
+
+struct ConfirmPassResp : Codable{
+    var Status : Int?
+    var Message : String?
+}
+
+struct StudentTimetableResponse: Codable {
+    var Status: Int?
+    var Message: String?
+    var data: [StudentTimetable]?
+}
+
+struct StudentTimetable: Codable {
+    var name: String?
+    var start_time: String?
+    var end_time: String?
+    var duration: String?
+    var order: Int?
+    var hour_type: String?
+    var subject_name: String?
+    var staff_name: String?
+    var facalty_name: String?
+}
+
+struct DeviceListResponse: Codable {
+    let Status: Int?
+    let Message: String?
+    let data: [DeviceModel]?
+}
+
+struct DeviceModel: Codable {
+    let id: Int
+    let deviceid: String
+    let devicename: String
+    let createdAt: String
+    let lastActiveAt: String
+    let isCurrentDevice: Bool?
+
+    enum CodingKeys: String, CodingKey {
+        case id
+        case deviceid
+        case devicename
+        case createdAt = "created_at"
+        case lastActiveAt = "last_active_at"
+        case isCurrentDevice
+    }
 }

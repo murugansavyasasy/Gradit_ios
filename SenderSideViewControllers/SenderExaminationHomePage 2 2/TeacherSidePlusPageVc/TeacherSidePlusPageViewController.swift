@@ -78,9 +78,18 @@ class TeacherSidePlusPageViewController: UIViewController,UITableViewDelegate,UI
         
         sideMenuView.isHidden = true
         
-        bigImg.sd_setImage(with: URL(string: addImageBackGroundurl), placeholderImage: UIImage(named: "ic_white"))
-        smallImg.sd_setImage(with: URL(string: smallImageUrl ), placeholderImage: UIImage(named: "ic_white"))
+        bigImg.setAdImage(
+            imageURL: addImageBackGroundurl,
+            adURL: imageWebUrl,
+            from: self
+        )
         
+        smallImg.setAdImage(
+            imageURL: smallImageUrl,
+            adURL: imageWebUrl,
+            placeholder: UIImage(named: "Default_Ad_small"),
+            from: self
+        )
         
         let defaults = UserDefaults.standard
         
@@ -469,30 +478,7 @@ class TeacherSidePlusPageViewController: UIViewController,UITableViewDelegate,UI
     
     @IBAction func logoutPressed() {
         
-        
-        
-        
-        let refreshAlert = UIAlertController(title: "", message: "Are you sure do you want to logout", preferredStyle: UIAlertController.Style.alert)
-        
-        refreshAlert.addAction(UIAlertAction(title: "YES", style: .default, handler: { (action: UIAlertAction!) in
-            
-            
-            UserDefaults.standard.removeObject(forKey: DefaultsKeys.mobileNumber)
-            
-            let vc = LoginNewViewController(nibName: nil, bundle: nil)
-            vc.modalPresentationStyle = .fullScreen
-            
-            self.present(vc, animated: true, completion: nil)
-            
-            
-        }))
-        
-        
-        refreshAlert.addAction(UIAlertAction(title: "NO", style: .cancel, handler: { (action: UIAlertAction!) in
-            print("Handle Cancel Logic here")
-        }))
-        
-        present(refreshAlert, animated: true, completion: nil)
+        LogoutManager.shared.showLogoutAlert(from: self)
         
     }
     
@@ -567,7 +553,7 @@ class TeacherSidePlusPageViewController: UIViewController,UITableViewDelegate,UI
     
     @IBAction func changePassowrdVC(){
         
-        let vc = ChangePasswordViewController(nibName: nil, bundle: nil)
+        let vc = ChangePasswordVC(nibName: nil, bundle: nil)
         vc.modalPresentationStyle = .fullScreen
         
         present(vc, animated: true, completion: nil)
@@ -576,7 +562,7 @@ class TeacherSidePlusPageViewController: UIViewController,UITableViewDelegate,UI
     
     
     @IBAction func priorityVc() {
-        let vc = PriorityViewController(nibName: nil, bundle: nil)
+        let vc = PriorityScreenVC(nibName: nil, bundle: nil)
         vc.modalPresentationStyle = .fullScreen
         present(vc, animated: true,completion: nil)
     }

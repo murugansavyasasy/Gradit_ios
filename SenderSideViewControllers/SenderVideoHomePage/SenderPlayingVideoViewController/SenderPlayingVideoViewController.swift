@@ -15,13 +15,8 @@ class SenderPlayingVideoViewController: UIViewController {
     
     @IBOutlet weak var WebVideo: WKWebView!
     
-   
-    @IBOutlet weak var videoView: UIView!
     @IBOutlet weak var descriptionLabel: UILabel!
     
-    
-    var viewBgColor : String!
-     
     
      
      var titlesss : String!
@@ -32,7 +27,7 @@ class SenderPlayingVideoViewController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         overrideUserInterfaceStyle = .light
-        view.backgroundColor = UIColor(named: viewBgColor)
+        view.backgroundColor = .priorityColor
         
         titleLabel.text = titlesss
         descriptionLabel.text = descriptionszs

@@ -13,62 +13,31 @@ import SystemConfiguration
 class ViewController: UIViewController {
     
     
-    @IBOutlet weak var gifimageView: UIImageView!
+    @IBOutlet weak var versionLbl: UILabel!
+    
     var versionCheck : [VersionCheckData] = []
-    
-    
-    
-    
-    
-    var termsCondition : String!
-    
-    
-    
+    // var termsCondition : String!
     var countryId : String!
-    
-    
-    
     var mobileNum : String!
-    
-    var data                            : [datalogin]!
-    
-    
-    
-    var LIVE_ITUNES =
-    
-    "https://apps.apple.com/us/app/gradit/id1574188445"
-    
-    
-    
-    var isversionupdateavailable   :  Int!
-    
-    var isforceupdaterequired :  Int!
-    
-    
-    
-    
-    var versionalertcontent   :  String!
-    
-    var versionalerttitle :  String!
-    
-    
+    var data : [datalogin]!
+    var LIVE_ITUNES = "https://apps.apple.com/us/app/gradit/id1574188445"
+    var isversionupdateavailable : Int!
+    var isforceupdaterequired : Int!
+    var versionalertcontent : String!
+    var versionalerttitle : String!
     var princiData : [String] = []
-    
-   var myArray = [[String:AnyObject]]()
+    var myArray = [[String:AnyObject]]()
     
     
     override func viewDidLoad() {
         
         super.viewDidLoad()
         
+        versionLbl.text = "Version " + DefaultsKeys.AppVersion
         
-//        fatalError("test Crash")
+        //fatalError("test Crash")
         
         overrideUserInterfaceStyle = .light
-        
-        // Do any additional setup after loading the view.
-        
-        
         
         var deviceId = UIDevice.current.identifierForVendor?.uuidString
         
@@ -77,54 +46,19 @@ class ViewController: UIViewController {
         print("DeviceTo1111kenDeviceToken",deviceId)
         
         defaults.set(deviceId, forKey: DefaultsKeys.DeviceToken)
-
         
         print("DeviceTokenDeviceToken",deviceId)
         print("DefaultsKeys.DeviceToken",DefaultsKeys.DeviceToken)
-        
-        
-//        let button = UIButton(type: .roundedRect)
-//        button.frame = CGRect(x: 20, y: 50, width: 100, height: 30)
-//        button.setTitle("Test Crash", for: [])
-//        button.addTarget(self, action: #selector(self.crashButtonTapped(_:)), for: .touchUpInside)
-//        view.addSubview(button)
-//    
-        
         print("viewDidload")
-        VersionCheck ()
-       
-         
         
-        
-        
-        
-        
-//        showAlert()
-        
-        
-        
-        
-        
-        
+       // VersionCheck ()
         
         let nc = NotificationCenter.default
         
         nc.addObserver(self,selector: #selector(ViewController.callNotification), name: NSNotification.Name(rawValue: "PushNotification"), object:nil)
-        
-        
-        
+        CheckCountrySelection()
     }
-    
-    
-//    @IBAction func crashButtonTapped(_ sender: AnyObject) {
-//          let numbers = [0]
-//          let _ = numbers[1]
-//      }
-    
-    
-    
-    
-    
+
     
     @objc func callNotification(notification:Notification) -> Void {
         
@@ -132,6 +66,22 @@ class ViewController: UIViewController {
         
     }
     
+    func CheckCountrySelection() {
+        
+        let defaults = UserDefaults.standard
+        
+        guard let countryId = defaults.string(forKey: DefaultsKeys.CountryId),
+              !countryId.isEmpty else {
+
+            DispatchQueue.main.async { [weak self] in
+                self?.presentVC(NewCountryScreenVC())
+            }
+            
+            return
+        }
+        
+        VersionCheck()
+    }
     
     func loginDetails() {
         
@@ -139,43 +89,44 @@ class ViewController: UIViewController {
         
         mobileNum      = defaults.string(forKey: DefaultsKeys.mobileNumber)
         let password   = defaults.string(forKey: DefaultsKeys.Password)
-        termsCondition = defaults.string(forKey: DefaultsKeys.TermsAndCondition)
+       // termsCondition = defaults.string(forKey: DefaultsKeys.TermsAndCondition)
         countryId      = defaults.string(forKey: DefaultsKeys.CountryId)
         
         // Terms check
-        guard termsCondition != nil else {
-            presentVC(TermsViewController())
-            return
-        }
+//        guard termsCondition != nil else {
+//            presentVC(TermsViewController())
+//            return
+//        }
         
         // Country check
-        guard countryId != nil else {
-            print("CountryListViewController")
-            presentVC(CountryListViewController())
-            return
-        }
+//        guard countryId != nil else {
+//            print("CountryListViewController")
+//            presentVC(NewCountryScreenVC())
+//            return
+//        }
         
         // Mobile check
         guard mobileNum != nil else {
-            print("LoginViewController")
-            presentVC(LoginNewViewController())
+            presentVC(LoginVc())
             return
         }
         
         let isUserSelectCountry = PreferencesUtil.checkPrefs(key: Constant.keyId)
         
         guard isUserSelectCountry else {
-            print("LoginViewController")
-            presentVC(LoginNewViewController())
+            presentVC(LoginVc())
             return
         }
         
         var login = LoginModal()
         login.mobilenumber = mobileNum
         login.Password     = password
+        login.secure_id = SecureIDManager.getSecureID()
+        login.device_type = "iphone"
+        
         
         APiCallManager.shared.callApi(
-            url: APIEndpoints.LoginFromApp,
+            url: APIEndpoints.LoginFromAppNew,
             httpMethod: .post,
             queryParam: nil,
             requestBody: login
@@ -187,66 +138,88 @@ class ViewController: UIViewController {
                 
             case .success(let success):
                 
+                if let jsonData = try? JSONEncoder().encode(success),
+                   let jsonString = String(data: jsonData, encoding: .utf8) {
+                    PreferencesUtil.saveToPrefs(key: Constant.keyId, value: jsonString)
+                }
+                
                 if success.Status == 1 {
                     
-                    let loginData = success.data ?? []
-                    
-                    do {
-                        let encoded = try JSONEncoder().encode(loginData)
-                        UserDefaults.standard.set(encoded, forKey: DefaultsKeys.loginDataList)
-                    }catch{
-                        print("Encoding profiles failed:", error)
-                    }
-                    
-                    if loginData.count == 1 {
-                        let vc = HomeScreenViewController(nibName: nil, bundle: nil)
-                        for i in loginData {
-                            
-                            defaults.set(i.colglogo, forKey: DefaultsKeys.colglogo)
-                            defaults.set(i.loginas, forKey: DefaultsKeys.loginAsType)
-                            defaults.set(i.membername, forKey: DefaultsKeys.memberName)
-                            defaults.set(i.colgname, forKey: DefaultsKeys.colgName)
-                            defaults.set(i.colgid, forKey: DefaultsKeys.collegeid)
-                            defaults.set(i.memberid, forKey: DefaultsKeys.memberid)
-                            defaults.set(i.priority, forKey: DefaultsKeys.priority)
-                            defaults.set(i.colgcity, forKey:DefaultsKeys.colgcity)
-                            defaults.set(i.divid ,   forKey:DefaultsKeys.divid)
-                            defaults.set(i.divname, forKey: DefaultsKeys.divname)
-                            defaults.set(i.courseid,forKey: DefaultsKeys.courseid)
-                            defaults.set(i.coursename,forKey:DefaultsKeys.coursename)
-                            defaults.set(i.deptid,forKey: DefaultsKeys.deptid)
-                            defaults.set(i.deptname,forKey: DefaultsKeys.deptname)
-                            defaults.set(i.yearid,forKey: DefaultsKeys.yearid)
-                            defaults.set(i.yearname,forKey: DefaultsKeys.yearname)
-                            defaults.set(i.sectionid,forKey: DefaultsKeys.sectionid)
-                            defaults.set(i.sectionname,forKey: DefaultsKeys.sectionname)
-                            defaults.set(i.semesterid,forKey: DefaultsKeys.semesterid)
-                            defaults.set(i.semestername,forKey: DefaultsKeys.semestername)
-                            defaults.set(i.is_parent_target_enabled,forKey: DefaultsKeys.is_parent_target_enabled)
-                            defaults.set(i.is_allow_to_make_call,forKey: DefaultsKeys.is_allow_to_make_call)
+                    if success.data?.first?.otpRequired == true {
+                        let vc = OTPScreenVC()
+                        vc.mobileNumber = mobileNum
+                        vc.password = password
+                        vc.isDeviceLimitOtp = true
+                        vc.LoginData = success.data?.first?.login_data ?? []
+                        vc.IVR_numbers = success.data?.first?.ivrnumbers ?? []
+                        vc.modalPresentationStyle = .fullScreen
+                        present(vc, animated: true)
+                    }else {
+                        
+                        let loginData = success.data?.first?.login_data ?? []
+                        
+                        do {
+                            let encoded = try JSONEncoder().encode(loginData)
+                            UserDefaults.standard.set(encoded, forKey: DefaultsKeys.loginDataList)
+                        }catch{
+                            print("Encoding profiles failed:", error)
                         }
                         
-                        vc.modalPresentationStyle = .fullScreen
-                        present(vc, animated: true,completion: nil)
-                    }else{
-                        
-                        let vc = PriorityViewController(nibName: nil, bundle: nil)
-                        vc.modalPresentationStyle = .fullScreen
-                        present(vc, animated: true,completion: nil)
-                        
+                        if loginData.count == 1 {
+                            let vc = NewHomescreenVC(nibName: nil, bundle: nil)
+                            for i in loginData {
+                                
+                                defaults.set(i.colglogo, forKey: DefaultsKeys.colglogo)
+                                defaults.set(i.loginas, forKey: DefaultsKeys.loginAsType)
+                                defaults.set(i.membername, forKey: DefaultsKeys.memberName)
+                                defaults.set(i.colgname, forKey: DefaultsKeys.colgName)
+                                defaults.set(i.colgid, forKey: DefaultsKeys.collegeid)
+                                defaults.set(i.memberid, forKey: DefaultsKeys.memberid)
+                                defaults.set(i.priority, forKey: DefaultsKeys.priority)
+                                defaults.set(i.colgcity, forKey:DefaultsKeys.colgcity)
+                                defaults.set(i.divid ,   forKey:DefaultsKeys.divid)
+                                defaults.set(i.divname, forKey: DefaultsKeys.divname)
+                                defaults.set(i.courseid,forKey: DefaultsKeys.courseid)
+                                defaults.set(i.coursename,forKey:DefaultsKeys.coursename)
+                                defaults.set(i.deptid,forKey: DefaultsKeys.deptid)
+                                defaults.set(i.deptname,forKey: DefaultsKeys.deptname)
+                                defaults.set(i.yearid,forKey: DefaultsKeys.yearid)
+                                defaults.set(i.yearname,forKey: DefaultsKeys.yearname)
+                                defaults.set(i.sectionid,forKey: DefaultsKeys.sectionid)
+                                defaults.set(i.sectionname,forKey: DefaultsKeys.sectionname)
+                                defaults.set(i.semesterid,forKey: DefaultsKeys.semesterid)
+                                defaults.set(i.semestername,forKey: DefaultsKeys.semestername)
+                                defaults.set(i.is_parent_target_enabled,forKey: DefaultsKeys.is_parent_target_enabled)
+                                defaults.set(i.is_allow_to_make_call,forKey: DefaultsKeys.is_allow_to_make_call)
+                            }
+                            
+                            vc.modalPresentationStyle = .fullScreen
+                            present(vc, animated: true,completion: nil)
+                        }else{
+                            
+                            let vc = PriorityScreenVC(nibName: nil, bundle: nil)
+                            vc.modalPresentationStyle = .fullScreen
+                            present(vc, animated: true,completion: nil)
+                            
+                        }
                     }
-                } else {
-                    
-                    presentVC(LoginNewViewController())
+                }else {
+
+                        AlertHelper.showOKAlert(on: self, title: "Failed", message: success.Message) {
+                            self.presentVC(LoginVc())
+                        }
                 }
                 
             case .failure(let error):
                 print("Error:", error.localizedDescription)
-                presentVC(LoginNewViewController())
+                
+                AlertHelper.showOKAlert(on: self, title: "Failed", message: error.localizedDescription) {
+                    self.presentVC(LoginVc())
+                }
             }
         }
     }
-
+    
     private func presentVC(_ vc: UIViewController) {
         vc.modalPresentationStyle = .fullScreen
         present(vc, animated: true)
@@ -268,7 +241,7 @@ class ViewController: UIViewController {
             queryParam: param,
             requestBody: nil
         ) { [weak self] (result: Result<VersionCheckResponse,Error>) in
-                
+            
             guard let self = self else {return}
             
             switch result {
@@ -292,7 +265,7 @@ class ViewController: UIViewController {
                 
                 defaults.set(versionCheck.first?.versionalertcontent, forKey: DefaultsKeys.versionalertcontent)
                 
-                defaults.set(versionCheck.first?.resumebuilder_baseurl ?? "", forKey: DefaultsKeys.PlacementBaseUrl)
+                defaults.set(versionCheck.first?.resumebuilder_baseurl, forKey: DefaultsKeys.PlacementBaseUrl)
                 
                 isversionupdateavailable = defaults.integer(forKey: DefaultsKeys.isversionupdateavailable)
                 
@@ -338,7 +311,7 @@ class ViewController: UIViewController {
                 print("Error",failure.localizedDescription)
             }
             
-            }
+        }
     }
     
     
@@ -352,24 +325,13 @@ class ViewController: UIViewController {
             
             UIApplication.shared.open(url, options: [:], completionHandler: nil)
         }
-    
         
         // or outside scope use this
-        
         guard let url = URL(string: "\(myUrl)"), !url.absoluteString.isEmpty else {
             
             return
-            
         }
         
         UIApplication.shared.open(url, options: [:], completionHandler: nil)
-        
     }
-    
-    
-    
-    
-    
-    
-   
 }

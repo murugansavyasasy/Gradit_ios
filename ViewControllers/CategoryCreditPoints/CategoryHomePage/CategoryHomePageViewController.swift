@@ -11,17 +11,16 @@ import ObjectMapper
 
 @available(iOS 16.0, *)
 class CategoryHomePageViewController: UIViewController,UITableViewDelegate,UITableViewDataSource {
-
-@IBOutlet weak var reusee: ReuseView!
-@IBOutlet weak var tv: UITableView!
-@IBOutlet weak var upArrowImageView: UIImageView!
-@IBOutlet weak var headingView: UIView!
-@IBOutlet weak var selectedCategoryView: UIView!
-@IBOutlet weak var noDataLabel: UILabel!
-@IBOutlet weak var noDataTextView: UIView!
-@IBOutlet weak var collection: UICollectionView!
-@IBOutlet weak var selectCategoryLabel: UILabel!
-@IBOutlet weak var swipeMenuHeight: NSLayoutConstraint!
+    
+    
+    @IBOutlet weak var topView: UIView!
+    @IBOutlet weak var tv: UITableView!
+    @IBOutlet weak var upArrowImageView: UIImageView!
+    @IBOutlet weak var headingView: UIView!
+    @IBOutlet weak var selectedCategoryView: UIView!
+    @IBOutlet weak var noDataLabel: UILabel!
+    @IBOutlet weak var noDataTextView: UIView!
+    @IBOutlet weak var selectCategoryLabel: UILabel!
     
     let dropDown = DropDown()
     var identiers = "CategoryTableViewCell"
@@ -39,6 +38,7 @@ class CategoryHomePageViewController: UIViewController,UITableViewDelegate,UITab
     var strName : [String] = []
     var is_read_enabled = ""
     var is_write_enabled = ""
+    
     
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -65,22 +65,8 @@ class CategoryHomePageViewController: UIViewController,UITableViewDelegate,UITab
         let  selectCategory = UITapGestureRecognizer(target: self, action: #selector(open_url))
         selectedCategoryView.addGestureRecognizer(selectCategory)
         
-        if priority == "p1" {
-            
-            view.backgroundColor = UIColor(named: "Principal" )
-            
-        }else if priority == "p4" {
-            
-            view.backgroundColor = UIColor(named: "studentViewColors")
-            
-        }else if priority == "p3" ||  priority == "p2" {
-            
-            view.backgroundColor = UIColor(named: "Teaching Staff")
-            
-        }else if priority == "p5"{
-            
-            view.backgroundColor = UIColor(named: "FatherColor")
-        }
+        view.backgroundColor = .priorityColor
+        topView.backgroundColor = .priorityColor
         
         noDataTextView.isHidden = true
         noDataLabel.isHidden = true
@@ -219,4 +205,5 @@ class CategoryHomePageViewController: UIViewController,UITableViewDelegate,UITab
         
         dismiss(animated: true)
     }
+    
 }

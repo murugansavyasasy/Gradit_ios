@@ -1,0 +1,166 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="25098" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="retina6_12" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="25073"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="System colors in document resources" minToolsVersion="11.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner" customClass="DeviceListVc" customModule="Gradit" customModuleProvider="target">
+            <connections>
+                <outlet property="contentStackView" destination="dvl-Sv-001" id="dvl-Ot-001"/>
+                <outlet property="footerLbl" destination="dvl-Lb-005" id="dvl-Ot-002"/>
+                <outlet property="sectionLbl" destination="dvl-Lb-004" id="dvl-Ot-003"/>
+                <outlet property="subtitleLbl" destination="dvl-Lb-002" id="dvl-Ot-004"/>
+                <outlet property="tableView" destination="dvl-Tv-001" id="dvl-Ot-005"/>
+                <outlet property="tableViewHeightConstraint" destination="dvl-Ct-th1" id="dvl-Ot-006"/>
+                <outlet property="titleLbl" destination="dvl-Lb-001" id="dvl-Ot-007"/>
+                <outlet property="usageCardView" destination="dvl-Uc-001" id="dvl-Ot-008"/>
+                <outlet property="usageIconImg" destination="dvl-Im-001" id="dvl-Ot-009"/>
+                <outlet property="usageLbl" destination="dvl-Lb-003" id="dvl-Ot-010"/>
+                <outlet property="usageProgressView" destination="dvl-Pv-001" id="dvl-Ot-011"/>
+                <outlet property="view" destination="dvl-Vw-001" id="dvl-Ot-012"/>
+            </connections>
+        </placeholder>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <view clearsContextBeforeDrawing="NO" contentMode="scaleToFill" id="dvl-Vw-001">
+            <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+            <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+            <subviews>
+                <scrollView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" showsHorizontalScrollIndicator="NO" translatesAutoresizingMaskIntoConstraints="NO" id="dvl-Sc-001">
+                    <rect key="frame" x="0.0" y="118" width="393" height="734"/>
+                    <subviews>
+                        <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="dvl-Cn-001" userLabel="Content View">
+                            <rect key="frame" x="0.0" y="0.0" width="393" height="452"/>
+                            <subviews>
+                                <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="dvl-Sv-001" userLabel="Content Stack View">
+                                    <rect key="frame" x="20" y="24" width="353" height="404"/>
+                                    <subviews>
+                                        <stackView opaque="NO" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="MoX-cG-Bqj">
+                                            <rect key="frame" x="0.0" y="0.0" width="353" height="35"/>
+                                            <subviews>
+                                                <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="JGy-rT-w6f" customClass="BackButton" customModule="Gradit" customModuleProvider="target">
+                                                    <rect key="frame" x="0.0" y="0.0" width="25" height="35"/>
+                                                    <constraints>
+                                                        <constraint firstAttribute="height" constant="35" id="Bba-Pj-G70"/>
+                                                        <constraint firstAttribute="width" constant="25" id="vFn-Yr-FfJ"/>
+                                                    </constraints>
+                                                    <state key="normal" title="Button"/>
+                                                    <buttonConfiguration key="configuration" style="plain" image="chevron.backward" catalog="system">
+                                                        <preferredSymbolConfiguration key="preferredSymbolConfigurationForImage" scale="large" weight="semibold"/>
+                                                    </buttonConfiguration>
+                                                </button>
+                                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Your Devices" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="dvl-Lb-001" userLabel="Title Lbl">
+                                                    <rect key="frame" x="25" y="0.0" width="328" height="35"/>
+                                                    <fontDescription key="fontDescription" type="boldSystem" pointSize="28"/>
+                                                    <nil key="textColor"/>
+                                                    <nil key="highlightedColor"/>
+                                                </label>
+                                            </subviews>
+                                        </stackView>
+                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Manage the devices signed in to your account." textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="dvl-Lb-002" userLabel="Subtitle Lbl">
+                                            <rect key="frame" x="0.0" y="43" width="353" height="18"/>
+                                            <fontDescription key="fontDescription" type="system" pointSize="15"/>
+                                            <color key="textColor" systemColor="secondaryLabelColor"/>
+                                            <nil key="highlightedColor"/>
+                                        </label>
+                                        <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="dvl-Uc-001" userLabel="Usage Card View">
+                                            <rect key="frame" x="0.0" y="69" width="353" height="76"/>
+                                            <subviews>
+                                                <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" translatesAutoresizingMaskIntoConstraints="NO" id="dvl-Im-001" userLabel="Usage Icon Img">
+                                                    <rect key="frame" x="16" y="18" width="22" height="26"/>
+                                                    <constraints>
+                                                        <constraint firstAttribute="width" constant="22" id="dvl-Ct-001"/>
+                                                        <constraint firstAttribute="height" constant="26" id="dvl-Ct-002"/>
+                                                    </constraints>
+                                                </imageView>
+                                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="2 of 2 devices used" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="dvl-Lb-003" userLabel="Usage Lbl">
+                                                    <rect key="frame" x="50" y="22" width="287" height="18"/>
+                                                    <fontDescription key="fontDescription" type="system" weight="medium" pointSize="15"/>
+                                                    <nil key="textColor"/>
+                                                    <nil key="highlightedColor"/>
+                                                </label>
+                                                <progressView opaque="NO" contentMode="scaleToFill" verticalHuggingPriority="750" progress="1" translatesAutoresizingMaskIntoConstraints="NO" id="dvl-Pv-001" userLabel="Usage Progress View">
+                                                    <rect key="frame" x="16" y="56" width="321" height="4"/>
+                                                    <constraints>
+                                                        <constraint firstAttribute="height" constant="4" id="dvl-Ct-003"/>
+                                                    </constraints>
+                                                </progressView>
+                                            </subviews>
+                                            <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                            <constraints>
+                                                <constraint firstItem="dvl-Im-001" firstAttribute="leading" secondItem="dvl-Uc-001" secondAttribute="leading" constant="16" id="dvl-Ct-004"/>
+                                                <constraint firstItem="dvl-Im-001" firstAttribute="top" secondItem="dvl-Uc-001" secondAttribute="top" constant="18" id="dvl-Ct-005"/>
+                                                <constraint firstItem="dvl-Lb-003" firstAttribute="leading" secondItem="dvl-Im-001" secondAttribute="trailing" constant="12" id="dvl-Ct-006"/>
+                                                <constraint firstItem="dvl-Lb-003" firstAttribute="centerY" secondItem="dvl-Im-001" secondAttribute="centerY" id="dvl-Ct-007"/>
+                                                <constraint firstAttribute="trailing" secondItem="dvl-Lb-003" secondAttribute="trailing" constant="16" id="dvl-Ct-008"/>
+                                                <constraint firstItem="dvl-Pv-001" firstAttribute="top" secondItem="dvl-Im-001" secondAttribute="bottom" constant="12" id="dvl-Ct-009"/>
+                                                <constraint firstItem="dvl-Pv-001" firstAttribute="leading" secondItem="dvl-Uc-001" secondAttribute="leading" constant="16" id="dvl-Ct-010"/>
+                                                <constraint firstAttribute="trailing" secondItem="dvl-Pv-001" secondAttribute="trailing" constant="16" id="dvl-Ct-011"/>
+                                                <constraint firstAttribute="bottom" secondItem="dvl-Pv-001" secondAttribute="bottom" constant="16" id="dvl-Ct-012"/>
+                                            </constraints>
+                                        </view>
+                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="SIGNED-IN DEVICES" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="dvl-Lb-004" userLabel="Section Lbl">
+                                            <rect key="frame" x="0.0" y="153" width="353" height="15.666666666666657"/>
+                                            <fontDescription key="fontDescription" type="system" weight="medium" pointSize="13"/>
+                                            <color key="textColor" systemColor="secondaryLabelColor"/>
+                                            <nil key="highlightedColor"/>
+                                        </label>
+                                        <tableView clipsSubviews="YES" contentMode="scaleToFill" scrollEnabled="NO" style="plain" separatorStyle="none" rowHeight="-1" estimatedRowHeight="94" sectionHeaderHeight="28" sectionFooterHeight="28" translatesAutoresizingMaskIntoConstraints="NO" id="dvl-Tv-001">
+                                            <rect key="frame" x="0.0" y="176.66666666666669" width="353" height="188"/>
+                                            <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                            <constraints>
+                                                <constraint firstAttribute="height" constant="188" id="dvl-Ct-th1"/>
+                                            </constraints>
+                                        </tableView>
+                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="If you no longer use a device, remove it to free up a slot. Removing a device signs it out of your account." textAlignment="natural" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="dvl-Lb-005" userLabel="Footer Lbl">
+                                            <rect key="frame" x="0.0" y="372.66666666666663" width="353" height="31.333333333333314"/>
+                                            <fontDescription key="fontDescription" type="system" pointSize="13"/>
+                                            <color key="textColor" systemColor="secondaryLabelColor"/>
+                                            <nil key="highlightedColor"/>
+                                        </label>
+                                    </subviews>
+                                </stackView>
+                            </subviews>
+                            <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                            <constraints>
+                                <constraint firstItem="dvl-Sv-001" firstAttribute="top" secondItem="dvl-Cn-001" secondAttribute="top" constant="24" id="dvl-Ct-013"/>
+                                <constraint firstItem="dvl-Sv-001" firstAttribute="leading" secondItem="dvl-Cn-001" secondAttribute="leading" constant="20" id="dvl-Ct-014"/>
+                                <constraint firstAttribute="trailing" secondItem="dvl-Sv-001" secondAttribute="trailing" constant="20" id="dvl-Ct-015"/>
+                                <constraint firstAttribute="bottom" secondItem="dvl-Sv-001" secondAttribute="bottom" constant="24" id="dvl-Ct-016"/>
+                            </constraints>
+                        </view>
+                    </subviews>
+                    <constraints>
+                        <constraint firstItem="dvl-Cn-001" firstAttribute="top" secondItem="dvl-Sc-001" secondAttribute="top" id="dvl-Ct-017"/>
+                        <constraint firstItem="dvl-Cn-001" firstAttribute="leading" secondItem="dvl-Sc-001" secondAttribute="leading" id="dvl-Ct-018"/>
+                        <constraint firstAttribute="trailing" secondItem="dvl-Cn-001" secondAttribute="trailing" id="dvl-Ct-019"/>
+                        <constraint firstAttribute="bottom" secondItem="dvl-Cn-001" secondAttribute="bottom" id="dvl-Ct-020"/>
+                        <constraint firstItem="dvl-Cn-001" firstAttribute="width" secondItem="dvl-Sc-001" secondAttribute="width" id="dvl-Ct-021"/>
+                    </constraints>
+                </scrollView>
+            </subviews>
+            <viewLayoutGuide key="safeArea" id="dvl-Sa-001"/>
+            <color key="backgroundColor" systemColor="systemGroupedBackgroundColor"/>
+            <constraints>
+                <constraint firstItem="dvl-Sc-001" firstAttribute="top" secondItem="dvl-Sa-001" secondAttribute="top" id="dvl-Ct-022"/>
+                <constraint firstItem="dvl-Sc-001" firstAttribute="leading" secondItem="dvl-Vw-001" secondAttribute="leading" id="dvl-Ct-023"/>
+                <constraint firstAttribute="trailing" secondItem="dvl-Sc-001" secondAttribute="trailing" id="dvl-Ct-024"/>
+                <constraint firstAttribute="bottom" secondItem="dvl-Sc-001" secondAttribute="bottom" id="dvl-Ct-025"/>
+            </constraints>
+            <point key="canvasLocation" x="0.0" y="0.0"/>
+        </view>
+    </objects>
+    <resources>
+        <image name="chevron.backward" catalog="system" width="93" height="128"/>
+        <systemColor name="secondaryLabelColor">
+            <color red="0.23529411764705882" green="0.23529411764705882" blue="0.2627450980392157" alpha="0.59999999999999998" colorSpace="custom" customColorSpace="sRGB"/>
+        </systemColor>
+        <systemColor name="systemGroupedBackgroundColor">
+            <color red="0.94901960784313721" green="0.94901960784313721" blue="0.96862745098039216" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </systemColor>
+    </resources>
+</document>

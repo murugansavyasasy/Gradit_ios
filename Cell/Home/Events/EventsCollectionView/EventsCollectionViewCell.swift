@@ -20,6 +20,10 @@ class EventsCollectionViewCell: UICollectionViewCell {
     override func awakeFromNib() {
         super.awakeFromNib()
         // Initialization code
+        fullView.backgroundColor = .systemGreen.withAlphaComponent(0.1)
+        fullView.borderColor = .systemGreen.withAlphaComponent(0.12)
+        fullView.borderWidth = 1
+        fullView.cornerRadius = 10
     }
 
 }

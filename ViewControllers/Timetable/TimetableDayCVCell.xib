@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="23504" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="retina6_12" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="23506"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner"/>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <collectionViewCell opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" id="dyc-Cl-a01" customClass="TimetableDayCVCell" customModule="Gradit" customModuleProvider="target">
+            <rect key="frame" x="0.0" y="0.0" width="48" height="48"/>
+            <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+            <view key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center">
+                <rect key="frame" x="0.0" y="0.0" width="48" height="48"/>
+                <autoresizingMask key="autoresizingMask"/>
+                <subviews>
+                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="dyc-Bg-a01" userLabel="Container View">
+                        <rect key="frame" x="0.0" y="0.0" width="48" height="48"/>
+                        <subviews>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Mon" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" minimumScaleFactor="0.69999999999999996" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="dyc-Lb-a01">
+                                <rect key="frame" x="2" y="14" width="44" height="20"/>
+                                <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="15"/>
+                                <color key="textColor" red="0.110" green="0.114" blue="0.157" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                        </subviews>
+                        <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                        <constraints>
+                            <constraint firstItem="dyc-Lb-a01" firstAttribute="leading" secondItem="dyc-Bg-a01" secondAttribute="leading" constant="2" id="dyc-c1-a01"/>
+                            <constraint firstItem="dyc-Bg-a01" firstAttribute="trailing" secondItem="dyc-Lb-a01" secondAttribute="trailing" constant="2" id="dyc-c2-a01"/>
+                            <constraint firstItem="dyc-Lb-a01" firstAttribute="centerY" secondItem="dyc-Bg-a01" secondAttribute="centerY" id="dyc-c3-a01"/>
+                        </constraints>
+                    </view>
+                </subviews>
+            </view>
+            <constraints>
+                <constraint firstItem="dyc-Bg-a01" firstAttribute="top" secondItem="dyc-Cl-a01" secondAttribute="top" id="dyc-c4-a01"/>
+                <constraint firstItem="dyc-Bg-a01" firstAttribute="leading" secondItem="dyc-Cl-a01" secondAttribute="leading" id="dyc-c5-a01"/>
+                <constraint firstItem="dyc-Cl-a01" firstAttribute="trailing" secondItem="dyc-Bg-a01" secondAttribute="trailing" id="dyc-c6-a01"/>
+                <constraint firstItem="dyc-Cl-a01" firstAttribute="bottom" secondItem="dyc-Bg-a01" secondAttribute="bottom" id="dyc-c7-a01"/>
+            </constraints>
+            <connections>
+                <outlet property="containerView" destination="dyc-Bg-a01" id="dyc-o1-a01"/>
+                <outlet property="dayLbl" destination="dyc-Lb-a01" id="dyc-o2-a01"/>
+            </connections>
+            <point key="canvasLocation" x="0.0" y="0.0"/>
+        </collectionViewCell>
+    </objects>
+</document>
