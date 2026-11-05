@@ -349,17 +349,7 @@ class SenderImagePdfPlusNextPageViewController: UIViewController, UITextViewDele
     }
 
     @IBAction func logoutPressed() {
-        let refreshAlert = UIAlertController(title: "", message: "Are you sure do you want to logout", preferredStyle: .alert)
-        refreshAlert.addAction(UIAlertAction(title: "YES", style: .default, handler: { _ in
-            UserDefaults.standard.removeObject(forKey: DefaultsKeys.mobileNumber)
-            let vc = LoginVc(nibName: nil, bundle: nil)
-            vc.modalPresentationStyle = .fullScreen
-            self.present(vc, animated: true, completion: nil)
-        }))
-        refreshAlert.addAction(UIAlertAction(title: "NO", style: .cancel, handler: { _ in
-            print("Handle Cancel Logic here")
-        }))
-        present(refreshAlert, animated: true, completion: nil)
+        LogoutManager.shared.showLogoutAlert(from: self)
     }
 
     @IBAction func faqRedirect() {

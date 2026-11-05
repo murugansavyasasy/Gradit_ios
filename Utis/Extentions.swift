@@ -107,3 +107,150 @@ extension UIViewController {
         present(vc, animated: true)
     }
 }
+
+final class LogoutManager {
+
+    static let shared = LogoutManager()
+
+    private init() {}
+
+    func showLogoutAlert(from viewController: UIViewController) {
+
+        let alert = UIAlertController(
+            title: "Logout",
+            message: "Are you sure you want to logout? You'll need to sign in again to access your account",
+            preferredStyle: .alert
+        )
+
+        alert.addAction(UIAlertAction(title: "YES", style: .destructive) { _ in
+            self.callLogoutAPI(from: viewController)
+        })
+
+        alert.addAction(UIAlertAction(title: "NO", style: .cancel))
+
+        viewController.present(alert, animated: true)
+    }
+
+    private func callLogoutAPI(from viewController: UIViewController) {
+
+        let mobileNum  = UserDefaults.standard.string(
+            forKey: DefaultsKeys.mobileNumber
+        )
+       
+        let logout = LogoutModel(
+            mobilenumber: mobileNum ?? "",
+            secure_id: SecureIDManager.getSecureID(),
+            device_type: "iphone"
+        )
+    
+        APiCallManager.shared
+            .callApi(
+                url: APIEndpoints.LogoutAppNew,
+                httpMethod: .post,
+                queryParam: nil,
+                requestBody: logout
+            ) { [weak self] (result:Result<LogoutResponse,Error>) in
+                    
+                    guard let self = self else { return }
+                    
+                    switch result {
+                    case .success(let success):
+                        
+                        if success.Status == true {
+                            self.clearSession()
+                            self.navigateToLogin(from: viewController)
+                        }else {
+                            AlertHelper
+                                .showOKAlert(
+                                    on: viewController,
+                                    title: "Failed",
+                                    message: success.Message
+                                )
+                        }
+                        
+                    case .failure(let failure):
+                        
+                        AlertHelper
+                            .showOKAlert(
+                                on: viewController,
+                                title: "Failed",
+                                message: failure.localizedDescription
+                            )
+                    }
+                    
+                }
+    }
+
+    private func clearSession() {
+
+        UserDefaults.standard.removeObject(
+            forKey: DefaultsKeys.mobileNumber
+        )
+        UserDefaults.standard.removeObject(
+            forKey: DefaultsKeys.Password
+        )
+    }
+
+    private func navigateToLogin(from viewController: UIViewController) {
+
+        let vc = LoginVc(nibName: nil, bundle: nil)
+        vc.modalPresentationStyle = .fullScreen
+        viewController.present(vc, animated: true)
+    }
+}
+
+import Security
+ 
+class KeychainHelper {
+    static let shared = KeychainHelper()
+    
+    func save(key: String, data: Data) {
+        let query: [String: Any] = [
+            kSecClass as String: kSecClassGenericPassword,
+            kSecAttrAccount as String: key,
+            kSecValueData as String: data,
+            kSecAttrAccessible as String: kSecAttrAccessibleAfterFirstUnlock
+        ]
+        
+        SecItemDelete(query as CFDictionary) // Delete existing key if any
+        SecItemAdd(query as CFDictionary, nil)
+    }
+    
+    func retrieve(key: String) -> Data? {
+        let query: [String: Any] = [
+            kSecClass as String: kSecClassGenericPassword,
+            kSecAttrAccount as String: key,
+            kSecReturnData as String: true,
+            kSecMatchLimit as String: kSecMatchLimitOne
+        ]
+        
+        var result: AnyObject?
+        let status = SecItemCopyMatching(query as CFDictionary, &result)
+        
+        if status == errSecSuccess {
+            return result as? Data
+        }
+        return nil
+    }
+}
+
+class SecureIDManager {
+    static let secureIDKey = "com.savyasasy.gradit.secureID"
+
+    static func getSecureID() -> String {
+        // 1️⃣ Check if Secure ID already exists in Keychain
+        if let savedData = KeychainHelper.shared.retrieve(key: secureIDKey),
+           let savedSecureID = String(data: savedData, encoding: .utf8) {
+            return savedSecureID
+        }
+
+        // 2️⃣ If not, generate a new one
+        let newSecureID = UUID().uuidString
+        if let data = newSecureID.data(using: .utf8) {
+            KeychainHelper.shared.save(key: secureIDKey, data: data)
+        }
+
+        return newSecureID
+    }
+}
+

@@ -1327,6 +1327,7 @@
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		8465E0F13036C8A500FF2213 /* NewAuthScreens */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = NewAuthScreens; sourceTree = "<group>"; };
+		84AE443530988EC400FAA968 /* Timetable */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = Timetable; sourceTree = "<group>"; };
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -1641,6 +1642,7 @@
 		1891461C290A69D000034317 /* ViewControllers */ = {
 			isa = PBXGroup;
 			children = (
+				84AE443530988EC400FAA968 /* Timetable */,
 				8465E0F13036C8A500FF2213 /* NewAuthScreens */,
 				FA37170A2E5ACDE20089D831 /* PlacementEventTraining */,
 				FA85C7342DE70AE700B57E47 /* ResumeBuilder */,
@@ -4188,6 +4190,7 @@
 			);
 			fileSystemSynchronizedGroups = (
 				8465E0F13036C8A500FF2213 /* NewAuthScreens */,
+				84AE443530988EC400FAA968 /* Timetable */,
 			);
 			name = Vs_GradItCollege;
 			productName = Vs_GradItCollege;
@@ -5245,7 +5248,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = Vs_GradItCollege/Vs_GradItCollegeDebug.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 3.5.5;
+				CURRENT_PROJECT_VERSION = 3.5.9;
 				DEVELOPMENT_TEAM = VPA36TGVRS;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = Vs_GradItCollege/Info.plist;
@@ -5268,7 +5271,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 3.5.5;
+				MARKETING_VERSION = 3.5.9;
 				ONLY_ACTIVE_ARCH = YES;
 				PRODUCT_BUNDLE_IDENTIFIER = app.com.gradit;
 				PRODUCT_NAME = Gradit;
@@ -5286,7 +5289,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = Vs_GradItCollege/Vs_GradItCollege.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 3.5.5;
+				CURRENT_PROJECT_VERSION = 3.5.9;
 				DEVELOPMENT_TEAM = VPA36TGVRS;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = Vs_GradItCollege/Info.plist;
@@ -5309,7 +5312,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 3.5.5;
+				MARKETING_VERSION = 3.5.9;
 				ONLY_ACTIVE_ARCH = YES;
 				PRODUCT_BUNDLE_IDENTIFIER = app.com.gradit;
 				PRODUCT_NAME = Gradit;

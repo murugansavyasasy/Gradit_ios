@@ -155,9 +155,11 @@ class LoginVc: UIViewController, UITextFieldDelegate {
         var login = LoginModal ()
         login.mobilenumber = mobileNumber
         login.Password     = password
+        login.secure_id = SecureIDManager.getSecureID()
+        login.device_type = "iphone"
         
         APiCallManager.shared.callApi(
-            url: APIEndpoints.LoginFromApp,
+            url: APIEndpoints.LoginFromAppNew,
             httpMethod: .post,
             queryParam: nil,
             requestBody: login
@@ -169,64 +171,78 @@ class LoginVc: UIViewController, UITextFieldDelegate {
             case .success(let success):
                 if success.Status == 1 {
                     
-                    let defaults = UserDefaults.standard
-                    
-                    defaults.set(mobileNumberTextfield.text, forKey: DefaultsKeys.mobileNumber)
-                    defaults.set(passwordTextField.text,forKey: DefaultsKeys.Password)
-                    
-                    let loginData = success.data ?? []
-                    
                     if let jsonData = try? JSONEncoder().encode(success),
                        let jsonString = String(data: jsonData, encoding: .utf8) {
                         PreferencesUtil.saveToPrefs(key: Constant.keyId, value: jsonString)
                     }
                     
-                    do {
-                        let encoded = try JSONEncoder().encode(loginData)
-                        UserDefaults.standard.set(encoded, forKey: DefaultsKeys.loginDataList)
-                    }catch{
-                        print("Encoding profiles failed:", error)
-                    }
-                    
-                    if loginData.count == 1 {
-                        let vc = NewHomescreenVC(nibName: nil, bundle: nil)
-                        for i in loginData {
-                            
-                            defaults.set(i.colglogo, forKey: DefaultsKeys.colglogo)
-                            defaults.set(i.loginas, forKey: DefaultsKeys.loginAsType)
-                            defaults.set(i.membername, forKey: DefaultsKeys.memberName)
-                            defaults.set(i.colgname, forKey: DefaultsKeys.colgName)
-                            defaults.set(i.colgid, forKey: DefaultsKeys.collegeid)
-                            defaults.set(i.memberid, forKey: DefaultsKeys.memberid)
-                            defaults.set(i.priority, forKey: DefaultsKeys.priority)
-                            defaults.set(i.colgcity, forKey:DefaultsKeys.colgcity)
-                            defaults.set(i.divid ,   forKey:DefaultsKeys.divid)
-                            defaults.set(i.divname, forKey: DefaultsKeys.divname)
-                            defaults.set(i.courseid,forKey: DefaultsKeys.courseid)
-                            defaults.set(i.coursename,forKey:DefaultsKeys.coursename)
-                            defaults.set(i.deptid,forKey: DefaultsKeys.deptid)
-                            defaults.set(i.deptname,forKey: DefaultsKeys.deptname)
-                            defaults.set(i.yearid,forKey: DefaultsKeys.yearid)
-                            defaults.set(i.yearname,forKey: DefaultsKeys.yearname)
-                            defaults.set(i.sectionid,forKey: DefaultsKeys.sectionid)
-                            defaults.set(i.sectionname,forKey: DefaultsKeys.sectionname)
-                            defaults.set(i.semesterid,forKey: DefaultsKeys.semesterid)
-                            defaults.set(i.semestername,forKey: DefaultsKeys.semestername)
-                            defaults.set(i.is_parent_target_enabled,forKey: DefaultsKeys.is_parent_target_enabled)
-                            defaults.set(i.is_allow_to_make_call,forKey: DefaultsKeys.is_allow_to_make_call)
+                    if success.data?.first?.otpRequired == true {
+                        let vc = OTPScreenVC()
+                        vc.isDeviceLimitOtp = true
+                        vc.password = password
+                        vc.mobileNumber = mobileNumberTextfield.text
+                        vc.LoginData = success.data?.first?.login_data ?? []
+                        vc.IVR_numbers = success.data?.first?.ivrnumbers ?? []
+                        vc.modalPresentationStyle = .fullScreen
+                        present(vc, animated: true)
+                    }else {
+                        
+                        let defaults = UserDefaults.standard
+                        
+                        defaults.set(mobileNumberTextfield.text, forKey: DefaultsKeys.mobileNumber)
+                        defaults.set(passwordTextField.text,forKey: DefaultsKeys.Password)
+                        
+                        let loginData = success.data?.first?.login_data ?? []
+                        
+                        do {
+                            let encoded = try JSONEncoder().encode(loginData)
+                            UserDefaults.standard.set(encoded, forKey: DefaultsKeys.loginDataList)
+                        }catch{
+                            print("Encoding profiles failed:", error)
                         }
                         
-                        vc.modalPresentationStyle = .fullScreen
-                        present(vc, animated: true,completion: nil)
-                    }else{
-                        
-                        let vc = PriorityScreenVC(nibName: nil, bundle: nil)
-                        vc.modalPresentationStyle = .fullScreen
-                        present(vc, animated: true,completion: nil)
-                        
+                        if loginData.count == 1 {
+                            let vc = NewHomescreenVC(nibName: nil, bundle: nil)
+                            for i in loginData {
+                                
+                                defaults.set(i.colglogo, forKey: DefaultsKeys.colglogo)
+                                defaults.set(i.loginas, forKey: DefaultsKeys.loginAsType)
+                                defaults.set(i.membername, forKey: DefaultsKeys.memberName)
+                                defaults.set(i.colgname, forKey: DefaultsKeys.colgName)
+                                defaults.set(i.colgid, forKey: DefaultsKeys.collegeid)
+                                defaults.set(i.memberid, forKey: DefaultsKeys.memberid)
+                                defaults.set(i.priority, forKey: DefaultsKeys.priority)
+                                defaults.set(i.colgcity, forKey:DefaultsKeys.colgcity)
+                                defaults.set(i.divid ,   forKey:DefaultsKeys.divid)
+                                defaults.set(i.divname, forKey: DefaultsKeys.divname)
+                                defaults.set(i.courseid,forKey: DefaultsKeys.courseid)
+                                defaults.set(i.coursename,forKey:DefaultsKeys.coursename)
+                                defaults.set(i.deptid,forKey: DefaultsKeys.deptid)
+                                defaults.set(i.deptname,forKey: DefaultsKeys.deptname)
+                                defaults.set(i.yearid,forKey: DefaultsKeys.yearid)
+                                defaults.set(i.yearname,forKey: DefaultsKeys.yearname)
+                                defaults.set(i.sectionid,forKey: DefaultsKeys.sectionid)
+                                defaults.set(i.sectionname,forKey: DefaultsKeys.sectionname)
+                                defaults.set(i.semesterid,forKey: DefaultsKeys.semesterid)
+                                defaults.set(i.semestername,forKey: DefaultsKeys.semestername)
+                                defaults.set(i.is_parent_target_enabled,forKey: DefaultsKeys.is_parent_target_enabled)
+                                defaults.set(i.is_allow_to_make_call,forKey: DefaultsKeys.is_allow_to_make_call)
+                            }
+                            
+                            vc.modalPresentationStyle = .fullScreen
+                            present(vc, animated: true,completion: nil)
+                        }else{
+                            
+                            let vc = PriorityScreenVC(nibName: nil, bundle: nil)
+                            vc.modalPresentationStyle = .fullScreen
+                            present(vc, animated: true,completion: nil)
+                            
+                        }
                     }
-                }else {showAlert(title: "", message: success.Message ?? "")
-                    
+                }else{
+                   
+                    showAlert(title: "", message: success.Message ?? "")
+                   
                 }
                 
             case .failure(let failure):
@@ -314,3 +330,19 @@ class LoginVc: UIViewController, UITextFieldDelegate {
         }
     }
 }
+
+//enum DeviceIdentifier {
+//
+//    private static let key = "device_installation_id"
+//
+//    static var id: String {
+//        if let existingID = UserDefaults.standard.string(forKey: key) {
+//            return existingID
+//        }
+//
+//        let newID = UUID().uuidString
+//        UserDefaults.standard.set(newID, forKey: key)
+//
+//        return newID
+//    }
+//}

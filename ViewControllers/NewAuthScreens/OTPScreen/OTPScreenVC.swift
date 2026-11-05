@@ -37,6 +37,9 @@ class OTPScreenVC: UIViewController, OTPFieldViewDelegate {
     var IVR_numbers: [String] = []
     var NotReceivedMessage: String?
     private var CountryData : CountryData?
+    var password: String?
+    var isDeviceLimitOtp = false
+    var LoginData : [datalogin] = []
     
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -63,7 +66,7 @@ class OTPScreenVC: UIViewController, OTPFieldViewDelegate {
             )
         resendLbl.addGestureRecognizer(tapGesture)
         
-        callusLbl.text = NotReceivedMessage
+        callusLbl.text = NotReceivedMessage ?? "If you didn't receive OTP through SMS or mail, Please Call us"
         
         ivrStack.arrangedSubviews.forEach({$0.removeFromSuperview()})
         for i in IVR_numbers {
@@ -131,12 +134,6 @@ class OTPScreenVC: UIViewController, OTPFieldViewDelegate {
     
     @IBAction func verifyBtn(_ sender: Any) {
         
-        let vc = ReasetPasswordVC(nibName: nil, bundle: nil)
-        vc.mobileNumber = mobileNumber
-        vc.modalPresentationStyle = .fullScreen
-        present(vc, animated: true,completion: nil)
-        return
-        
         guard let otp = otp, !otp.isEmpty else {
             let alert = UIAlertController(
                 title: "",
@@ -151,50 +148,156 @@ class OTPScreenVC: UIViewController, OTPFieldViewDelegate {
             return
         }
         
-        var verify = recentOTPModal()
-        
-        verify.mobilenumber = mobileNumber
-        verify.otp = otp
-        APiCallManager.shared.callApi(
-            url: APIEndpoints.VerifyOTP,
-            httpMethod: .post,
-            queryParam: nil,
-            requestBody: verify
-        ) { [weak self] (result: Result<recentOTPResponce, Error>) in
+        if !isDeviceLimitOtp{
             
-            guard let self = self else { return }
+            let verify = DeviceLimitOTPModal(
+                mobilenumber: mobileNumber ?? "",
+                otp: otp,
+                secure_id: SecureIDManager.getSecureID(),
+                device_type: "iphone"
+            )
             
-            switch result {
+            APiCallManager.shared.callApi(
+                url: APIEndpoints.NewVerifyOTP,
+                httpMethod: .post,
+                queryParam: nil,
+                requestBody: verify
+            ) { [weak self] (result: Result<recentOTPResponce, Error>) in
                 
-            case .success(let forgetResponse):
+                guard let self = self else { return }
                 
-                if forgetResponse.Status == 1 {
+                switch result {
                     
-                    let vc = ReasetPasswordVC(nibName: nil, bundle: nil)
-                    vc.mobileNumber = mobileNumber
-                    vc.modalPresentationStyle = .fullScreen
-                    present(vc, animated: true,completion: nil)
+                case .success(let forgetResponse):
                     
-                }else {
+                    if forgetResponse.Status == 1 {
+                        
+                        let vc = ReasetPasswordVC(nibName: nil, bundle: nil)
+                        vc.mobileNumber = mobileNumber
+                        vc.modalPresentationStyle = .fullScreen
+                        present(vc, animated: true,completion: nil)
+                        
+                    }else {
+                        
+                        let refreshAlert = UIAlertController(title: "", message: forgetResponse.Message, preferredStyle: UIAlertController.Style.alert)
+                        
+                        refreshAlert.addAction(UIAlertAction(title: "OK", style: .default, handler: { (action: UIAlertAction!) in
+                            
+                        }))
+                        
+                        self.present(refreshAlert, animated: true, completion: nil)
+                    }
                     
-                    let refreshAlert = UIAlertController(title: "", message: forgetResponse.Message, preferredStyle: UIAlertController.Style.alert)
+                case .failure(let error):
+                    let refreshAlert = UIAlertController(title: "", message: error.localizedDescription, preferredStyle: UIAlertController.Style.alert)
                     
                     refreshAlert.addAction(UIAlertAction(title: "OK", style: .default, handler: { (action: UIAlertAction!) in
                         
                     }))
                     
                     self.present(refreshAlert, animated: true, completion: nil)
+                    print(error.localizedDescription)
                 }
+            }
+        }else {
+            
+            let param  = DeviceLimitOTPModal(
+                mobilenumber: mobileNumber ?? "",
+                otp: otp,
+                secure_id: SecureIDManager.getSecureID(),
+                device_type: "iphone"
+            )
+            
+            APiCallManager.shared.callApi(
+                url: APIEndpoints.NewVerifyOTP,
+                httpMethod: .post,
+                queryParam: nil,
+                requestBody: param
+            ) { [weak self] (result: Result<DeviceListResponse, Error>) in
                 
-            case .failure(let error):
-                let refreshAlert = UIAlertController(title: "", message: error.localizedDescription, preferredStyle: UIAlertController.Style.alert)
+                guard let self = self else { return }
                 
-                refreshAlert.addAction(UIAlertAction(title: "OK", style: .default, handler: { (action: UIAlertAction!) in
+                switch result {
                     
-                }))
-                
-                self.present(refreshAlert, animated: true, completion: nil)
-                print(error.localizedDescription)
+                case .success(let forgetResponse):
+                    
+                    if forgetResponse.Status == 1 {
+                        
+                        let defaults = UserDefaults.standard
+                        
+                        defaults.set(mobileNumber,forKey: DefaultsKeys.mobileNumber)
+                        defaults.set(password,forKey: DefaultsKeys.Password)
+                        
+                        do {
+                            let encoded = try JSONEncoder().encode(LoginData)
+                            UserDefaults.standard.set(encoded, forKey: DefaultsKeys.loginDataList)
+                        }catch{
+                            print("Encoding profiles failed:", error)
+                        }
+                        
+                        if LoginData.count == 1 {
+                            let vc = NewHomescreenVC(nibName: nil, bundle: nil)
+                            for i in LoginData {
+                                
+                                defaults.set(i.colglogo, forKey: DefaultsKeys.colglogo)
+                                defaults.set(i.loginas, forKey: DefaultsKeys.loginAsType)
+                                defaults.set(i.membername, forKey: DefaultsKeys.memberName)
+                                defaults.set(i.colgname, forKey: DefaultsKeys.colgName)
+                                defaults.set(i.colgid, forKey: DefaultsKeys.collegeid)
+                                defaults.set(i.memberid, forKey: DefaultsKeys.memberid)
+                                defaults.set(i.priority, forKey: DefaultsKeys.priority)
+                                defaults.set(i.colgcity, forKey:DefaultsKeys.colgcity)
+                                defaults.set(i.divid ,   forKey:DefaultsKeys.divid)
+                                defaults.set(i.divname, forKey: DefaultsKeys.divname)
+                                defaults.set(i.courseid,forKey: DefaultsKeys.courseid)
+                                defaults.set(i.coursename,forKey:DefaultsKeys.coursename)
+                                defaults.set(i.deptid,forKey: DefaultsKeys.deptid)
+                                defaults.set(i.deptname,forKey: DefaultsKeys.deptname)
+                                defaults.set(i.yearid,forKey: DefaultsKeys.yearid)
+                                defaults.set(i.yearname,forKey: DefaultsKeys.yearname)
+                                defaults.set(i.sectionid,forKey: DefaultsKeys.sectionid)
+                                defaults.set(i.sectionname,forKey: DefaultsKeys.sectionname)
+                                defaults.set(i.semesterid,forKey: DefaultsKeys.semesterid)
+                                defaults.set(i.semestername,forKey: DefaultsKeys.semestername)
+                                defaults.set(i.is_parent_target_enabled,forKey: DefaultsKeys.is_parent_target_enabled)
+                                defaults.set(i.is_allow_to_make_call,forKey: DefaultsKeys.is_allow_to_make_call)
+                            }
+                            
+                            vc.modalPresentationStyle = .fullScreen
+                            present(vc, animated: true,completion: nil)
+                        }else{
+                            
+                            let vc = PriorityScreenVC(nibName: nil, bundle: nil)
+                            vc.modalPresentationStyle = .fullScreen
+                            present(vc, animated: true,completion: nil)
+                            
+                        }
+                        
+                    }else {
+                        
+                        let refreshAlert = UIAlertController(
+                            title: "",
+                            message: forgetResponse.Message,
+                            preferredStyle: UIAlertController.Style.alert
+                        )
+                        
+                        refreshAlert.addAction(UIAlertAction(title: "OK", style: .default, handler: { (action: UIAlertAction!) in
+                            
+                        }))
+                        
+                        self.present(refreshAlert, animated: true, completion: nil)
+                    }
+                    
+                case .failure(let error):
+                    let refreshAlert = UIAlertController(title: "", message: error.localizedDescription, preferredStyle: UIAlertController.Style.alert)
+                    
+                    refreshAlert.addAction(UIAlertAction(title: "OK", style: .default, handler: { (action: UIAlertAction!) in
+                        
+                    }))
+                    
+                    self.present(refreshAlert, animated: true, completion: nil)
+                    print(error.localizedDescription)
+                }
             }
         }
     }

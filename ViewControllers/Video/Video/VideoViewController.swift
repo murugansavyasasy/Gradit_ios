@@ -405,24 +405,7 @@ class VideoViewController: UIViewController,UITableViewDelegate,UITableViewDataS
     
     @IBAction func logoutPressed() {
         
-        let refreshAlert = UIAlertController(title: "", message: "Are you sure do you want to logout", preferredStyle: UIAlertController.Style.alert)
-        
-        refreshAlert.addAction(UIAlertAction(title: "YES", style: .default, handler: { (action: UIAlertAction!) in
-            
-            UserDefaults.standard.removeObject(forKey: DefaultsKeys.mobileNumber)
-            
-            let vc = LoginVc(nibName: nil, bundle: nil)
-            vc.modalPresentationStyle = .fullScreen
-            
-            self.present(vc, animated: true, completion: nil)
-            
-        }))
-        
-        refreshAlert.addAction(UIAlertAction(title: "NO", style: .cancel, handler: { (action: UIAlertAction!) in
-        }))
-        
-        present(refreshAlert, animated: true, completion: nil)
-        
+        LogoutManager.shared.showLogoutAlert(from: self)
     }
     
     @IBAction func faqRedirect() {

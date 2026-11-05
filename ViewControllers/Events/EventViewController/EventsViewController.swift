@@ -484,13 +484,7 @@ class EventsViewController: UIViewController, UITableViewDataSource,UITableViewD
     }
     
     @IBAction func logoutPressed() {
-        AlertHelper.showOKCancelAlert(on: self, title: "", message: "Are you sure do you want to logout",okTitle: "",cancelTitle: "",okAction:{
-            
-            UserDefaults.standard.removeObject(forKey: DefaultsKeys.mobileNumber)
-            let vc = LoginVc(nibName: nil, bundle: nil)
-            vc.modalPresentationStyle = .fullScreen
-            self.present(vc, animated: true, completion: nil)
-        })
+        LogoutManager.shared.showLogoutAlert(from: self)
     }
     
     

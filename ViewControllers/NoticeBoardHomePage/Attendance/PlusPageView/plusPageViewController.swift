@@ -410,10 +410,7 @@ class plusPageViewController: UIViewController, UITextViewDelegate {
     }
     
     @IBAction func logoutPressed() {
-        AlertHelper.showOKCancelAlert(on: self, title: "", message: "Are you sure do you want to logout", okTitle: "YES", cancelTitle: "NO", okAction: {
-            UserDefaults.standard.removeObject(forKey: DefaultsKeys.mobileNumber)
-            self.presentFullScreen(LoginVc(nibName: nil, bundle: nil))
-        })
+        LogoutManager.shared.showLogoutAlert(from: self)
     }
     
     @objc func keyboardWillShow(notification: NSNotification) {

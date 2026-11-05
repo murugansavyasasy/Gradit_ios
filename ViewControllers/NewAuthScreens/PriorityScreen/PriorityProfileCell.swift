@@ -122,16 +122,24 @@ class PriorityProfileCell: UITableViewCell, UITableViewDelegate, UITableViewData
         cell.FirstLetterLbl.text = user.membername?.first?.uppercased()
         cell.nameLbl.text = user.membername
         
-        var details = [user.coursename,user.yearname,user.semestername,user.colgname]
+        var details = [
+            user.colgname,
+            user.coursename,
+            user.deptname,
+        ]
         
         if user.priority != "p4" && user.priority != "p5" {
             details.insert(user.loginas, at: 0)
         }
         
+        if user.priority == "p4" || user.priority == "p5" {
+            details.append( (user.yearname ?? "") + " - " + (user.semestername ?? ""))
+        }
+        
         let detailString = details
             .compactMap{$0}
             .filter({!$0.isEmpty})
-            .joined(separator: " • ")
+            .joined(separator: "\n")
         
         cell.detailsLbl.text = detailString
         

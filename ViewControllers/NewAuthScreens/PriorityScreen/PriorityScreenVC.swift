@@ -33,7 +33,7 @@ class PriorityScreenVC: UIViewController {
         loadLoginData()
         
         tv.register(UINib(nibName: "PriorityProfileCell", bundle: nil), forCellReuseIdentifier: "PriorityProfileCell")
-        tv.register(UINib(nibName: "PriorityCollegeDetailsCell", bundle: nil), forCellReuseIdentifier: "PriorityCollegeDetailsCell")
+        
         tv.delegate = self
         tv.dataSource = self
         tv.showsVerticalScrollIndicator = false
@@ -80,27 +80,7 @@ class PriorityScreenVC: UIViewController {
     }
     
     @IBAction func logoutAct(_ sender: Any) {
-        let alert = UIAlertController(
-            title: "",
-            message: "Are you sure you want to logout?",
-            preferredStyle: .alert
-        )
-
-        let yesAction = UIAlertAction(title: "Yes", style: .destructive) { [weak self] _ in
-            UserDefaults.standard.removeObject(forKey: DefaultsKeys.mobileNumber)
-
-            let vc = LoginVc(nibName: nil, bundle: nil)
-            vc.modalPresentationStyle = .fullScreen
-
-            self?.present(vc, animated: true)
-        }
-
-        let cancelAction = UIAlertAction(title: "Cancel", style: .cancel)
-
-        alert.addAction(yesAction)
-        alert.addAction(cancelAction)
-
-        present(alert, animated: true)
+        LogoutManager.shared.showLogoutAlert(from: self)
     }
     
 }
@@ -109,38 +89,21 @@ class PriorityScreenVC: UIViewController {
 extension PriorityScreenVC: UITableViewDelegate, UITableViewDataSource {
     
     func numberOfSections(in tableView: UITableView) -> Int {
-        return 2
+        return 1
     }
     
     func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
-      return section == 0 ? 1 : prioritySections.count
+      return prioritySections.count
     }
     
     func tableView(_ tableView: UITableView, titleForHeaderInSection section: Int) -> String? {
         
-        if section == 0 {
-            return ""
-        }else{
             return "PROFILES BY ROLE"
-        }
     }
     
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
         
-        if indexPath.section == 0 {
-            guard let cell = tv.dequeueReusableCell(withIdentifier: "PriorityCollegeDetailsCell", for: indexPath) as? PriorityCollegeDetailsCell
-            else { return UITableViewCell() }
-            
-            let college = prioritySections.first?.users.first
-            let url = URL(string: college?.colglogo ?? "")
-            cell.collegeLogo.sd_setImage(with: url,placeholderImage: UIImage(systemName: "building.columns.fill"))
-            cell.collegeNameLbl.text = college?.colgname
-            cell.collegeAddressLbl.text = college?.colgcity
-            
-            return cell
-            
-        }else{
-            
+      
             guard let cell = tv.dequeueReusableCell(withIdentifier: "PriorityProfileCell", for: indexPath) as? PriorityProfileCell else {
                 return UITableViewCell()
             }
@@ -184,7 +147,6 @@ extension PriorityScreenVC: UITableViewDelegate, UITableViewDataSource {
             }
             
             return cell
-        }
     }
     
     func tableView(_ tableView: UITableView, heightForRowAt indexPath: IndexPath) -> CGFloat {
@@ -193,10 +155,7 @@ extension PriorityScreenVC: UITableViewDelegate, UITableViewDataSource {
     
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
         
-        guard indexPath.section == 1 else { return }
-        
         prioritySections[indexPath.row].isExpanded.toggle()
-        //tv.reloadData()
         tv.reloadRows(at: [indexPath], with: .fade)
     }
     

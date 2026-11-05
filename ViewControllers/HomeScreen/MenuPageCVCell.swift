@@ -35,7 +35,8 @@ class MenuPageCVCell: UICollectionViewCell, UICollectionViewDelegate, UICollecti
         "attendance": "calendar.badge.checkmark",
         "assignment": "doc.plaintext.fill",
         "circular": "photo.fill",
-        
+        "time_table": "calendar.badge.clock",
+
         
         // MARK: - Communication / Campus
         
@@ -302,6 +303,9 @@ class MenuPageCVCell: UICollectionViewCell, UICollectionViewDelegate, UICollecti
                         vc.str = str
                         vc.strName = strName
                         vc.view.backgroundColor = UIColor(named: "StudentParent")
+                        present(vc)
+                    } else if slug == "time_table" {
+                        let vc = StudentTimetableVC(nibName: nil, bundle: nil)
                         present(vc)
                     }
                 } else if priority == "p1" {
@@ -797,6 +801,9 @@ class MenuPageCVCell: UICollectionViewCell, UICollectionViewDelegate, UICollecti
                         vc.is_read_enabled = read
                         vc.is_write_enabled = write
                         vc.view.backgroundColor = UIColor(named: "FatherColor")
+                        present(vc)
+                    }else if slug == "time_table" {
+                        let vc = StudentTimetableVC(nibName: nil, bundle: nil)
                         present(vc)
                     }
                 } else if priority == "p6" {

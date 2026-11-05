@@ -309,18 +309,7 @@ final class SenderExaminationNextPageViewController: UIViewController, UITableVi
     }
 
     @IBAction private func logoutPressed() {
-        let refreshAlert = UIAlertController(title: "", message: "Are you sure do you want to logout", preferredStyle: .alert)
-
-        refreshAlert.addAction(UIAlertAction(title: "YES", style: .default, handler: { [weak self] _ in
-            guard let self = self else { return }
-            UserDefaults.standard.removeObject(forKey: DefaultsKeys.mobileNumber)
-            let vc = LoginVc(nibName: nil, bundle: nil)
-            vc.modalPresentationStyle = .fullScreen
-            self.present(vc, animated: true, completion: nil)
-        }))
-
-        refreshAlert.addAction(UIAlertAction(title: "NO", style: .cancel, handler: nil))
-        present(refreshAlert, animated: true, completion: nil)
+        LogoutManager.shared.showLogoutAlert(from: self)
     }
 
     @IBAction private func faqRedirect() {
