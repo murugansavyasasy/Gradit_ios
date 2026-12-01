@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="25408" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="retina6_1" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="25407"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner" customClass="PlacementMenuViewController" customModule="Gradit" customModuleProvider="target">
+            <connections>
+                <outlet property="accentBarView" destination="pmv-ab-001" id="pmv-o01-001"/>
+                <outlet property="backButton" destination="pmv-bb-001" id="pmv-o02-001"/>
+                <outlet property="collectionView" destination="pmv-cv-001" id="pmv-o03-001"/>
+                <outlet property="contentContainerView" destination="pmv-cc-001" id="pmv-o04-001"/>
+                <outlet property="emptyLabel" destination="pmv-em-001" id="pmv-o05-001"/>
+                <outlet property="headerView" destination="pmv-hd-001" id="pmv-o06-001"/>
+                <outlet property="heroIconBoxView" destination="pmv-hb-001" id="pmv-o07-001"/>
+                <outlet property="heroIconImageView" destination="pmv-hi-001" id="pmv-o08-001"/>
+                <outlet property="heroSubtitleLabel" destination="pmv-hsl-001" id="pmv-o09-001"/>
+                <outlet property="heroTitleLabel" destination="pmv-ht-001" id="pmv-o10-001"/>
+                <outlet property="sectionTitleLabel" destination="pmv-sl-001" id="pmv-o11-001"/>
+                <outlet property="titleLabel" destination="pmv-tl-001" id="pmv-o12-001"/>
+                <outlet property="view" destination="i5M-Pr-FkT" id="pmv-o13-001"/>
+            </connections>
+        </placeholder>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <view clearsContextBeforeDrawing="NO" contentMode="scaleToFill" id="i5M-Pr-FkT">
+            <rect key="frame" x="0.0" y="0.0" width="414" height="896"/>
+            <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+            <subviews>
+                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="pmv-hd-001" userLabel="Header View">
+                    <rect key="frame" x="0.0" y="0.0" width="414" height="208.5"/>
+                    <subviews>
+                        <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="pmv-bb-001" userLabel="Back Button">
+                            <rect key="frame" x="14" y="49.5" width="40" height="40"/>
+                            <constraints>
+                                <constraint firstAttribute="width" constant="40" id="pmv-c01-001"/>
+                                <constraint firstAttribute="height" constant="40" id="pmv-c02-001"/>
+                            </constraints>
+                            <connections>
+                                <action selector="backTapped:" destination="-1" eventType="touchUpInside" id="pmv-a01-001"/>
+                            </connections>
+                        </button>
+                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Placement" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="pmv-tl-001" userLabel="Title Label">
+                            <rect key="frame" x="64" y="56" width="109.5" height="26.5"/>
+                            <fontDescription key="fontDescription" type="boldSystem" pointSize="22"/>
+                            <color key="textColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                            <nil key="highlightedColor"/>
+                        </label>
+                        <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="pmv-hb-001" userLabel="Hero Icon Box">
+                            <rect key="frame" x="20" y="104.5" width="56" height="56"/>
+                            <subviews>
+                                <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="center" horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="pmv-hi-001" userLabel="Hero Icon">
+                                    <rect key="frame" x="15" y="15" width="26" height="26"/>
+                                    <constraints>
+                                        <constraint firstAttribute="width" constant="26" id="pmv-c03-001"/>
+                                        <constraint firstAttribute="height" constant="26" id="pmv-c04-001"/>
+                                    </constraints>
+                                </imageView>
+                            </subviews>
+                            <constraints>
+                                <constraint firstAttribute="width" constant="56" id="pmv-c05-001"/>
+                                <constraint firstAttribute="height" constant="56" id="pmv-c06-001"/>
+                                <constraint firstItem="pmv-hi-001" firstAttribute="centerX" secondItem="pmv-hb-001" secondAttribute="centerX" id="pmv-c07-001"/>
+                                <constraint firstItem="pmv-hi-001" firstAttribute="centerY" secondItem="pmv-hb-001" secondAttribute="centerY" id="pmv-c08-001"/>
+                            </constraints>
+                        </view>
+                        <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="4" translatesAutoresizingMaskIntoConstraints="NO" id="pmv-hs-001" userLabel="Hero Text Stack">
+                            <rect key="frame" x="92" y="102.5" width="302" height="58"/>
+                            <subviews>
+                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Your placement corner" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="pmv-ht-001" userLabel="Hero Title Label">
+                                    <rect key="frame" x="0.0" y="0.0" width="302" height="20.5"/>
+                                    <fontDescription key="fontDescription" type="boldSystem" pointSize="17"/>
+                                    <color key="textColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                    <nil key="highlightedColor"/>
+                                </label>
+                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Training, drives, resume and feedback in one place" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="pmv-hsl-001" userLabel="Hero Subtitle Label">
+                                    <rect key="frame" x="0.0" y="24.5" width="302" height="33.5"/>
+                                    <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                                    <color key="textColor" white="1" alpha="0.80000000000000004" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                    <nil key="highlightedColor"/>
+                                </label>
+                            </subviews>
+                        </stackView>
+                    </subviews>
+                    <constraints>
+                        <constraint firstItem="pmv-bb-001" firstAttribute="leading" secondItem="pmv-hd-001" secondAttribute="leading" constant="14" id="pmv-c09-001"/>
+                        <constraint firstItem="pmv-bb-001" firstAttribute="centerY" secondItem="pmv-tl-001" secondAttribute="centerY" id="pmv-c10-001"/>
+                        <constraint firstItem="pmv-tl-001" firstAttribute="leading" secondItem="pmv-bb-001" secondAttribute="trailing" constant="10" id="pmv-c11-001"/>
+                        <constraint firstAttribute="trailing" relation="greaterThanOrEqual" secondItem="pmv-tl-001" secondAttribute="trailing" constant="20" id="pmv-c12-001"/>
+                        <constraint firstItem="pmv-hb-001" firstAttribute="leading" secondItem="pmv-hd-001" secondAttribute="leading" constant="20" id="pmv-c13-001"/>
+                        <constraint firstItem="pmv-hb-001" firstAttribute="top" secondItem="pmv-tl-001" secondAttribute="bottom" constant="22" id="pmv-c14-001"/>
+                        <constraint firstItem="pmv-hs-001" firstAttribute="leading" secondItem="pmv-hb-001" secondAttribute="trailing" constant="16" id="pmv-c15-001"/>
+                        <constraint firstAttribute="trailing" secondItem="pmv-hs-001" secondAttribute="trailing" constant="20" id="pmv-c16-001"/>
+                        <constraint firstItem="pmv-hs-001" firstAttribute="top" secondItem="pmv-hb-001" secondAttribute="top" constant="-2" id="pmv-c17-001"/>
+                    </constraints>
+                </view>
+                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="pmv-cc-001" userLabel="Content Container">
+                    <rect key="frame" x="0.0" y="184.5" width="414" height="711.5"/>
+                    <subviews>
+                        <stackView opaque="NO" contentMode="scaleToFill" alignment="center" spacing="10" translatesAutoresizingMaskIntoConstraints="NO" id="pmv-sr-001" userLabel="Section Title Row">
+                            <rect key="frame" x="18" y="22" width="178" height="24"/>
+                            <subviews>
+                                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="pmv-ab-001" userLabel="Accent Bar">
+                                    <rect key="frame" x="0.0" y="0.0" width="4" height="24"/>
+                                    <constraints>
+                                        <constraint firstAttribute="width" constant="4" id="pmv-c18-001"/>
+                                        <constraint firstAttribute="height" constant="24" id="pmv-c19-001"/>
+                                    </constraints>
+                                </view>
+                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Choose an option" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="pmv-sl-001" userLabel="Section Title Label">
+                                    <rect key="frame" x="14" y="0.0" width="164" height="24"/>
+                                    <fontDescription key="fontDescription" type="boldSystem" pointSize="20"/>
+                                    <nil key="textColor"/>
+                                    <nil key="highlightedColor"/>
+                                </label>
+                            </subviews>
+                        </stackView>
+                        <collectionView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" dataMode="none" translatesAutoresizingMaskIntoConstraints="NO" id="pmv-cv-001" userLabel="Collection View">
+                            <rect key="frame" x="0.0" y="56" width="414" height="655.5"/>
+                            <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                            <collectionViewFlowLayout key="collectionViewLayout" minimumLineSpacing="14" minimumInteritemSpacing="14" id="pmv-fl-001">
+                                <size key="itemSize" width="170" height="230"/>
+                                <size key="headerReferenceSize" width="0.0" height="0.0"/>
+                                <size key="footerReferenceSize" width="0.0" height="0.0"/>
+                                <inset key="sectionInset" minX="18" minY="8" maxX="18" maxY="24"/>
+                            </collectionViewFlowLayout>
+                        </collectionView>
+                    </subviews>
+                    <color key="backgroundColor" white="0.94999999999999996" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                    <constraints>
+                        <constraint firstItem="pmv-sr-001" firstAttribute="top" secondItem="pmv-cc-001" secondAttribute="top" constant="22" id="pmv-c20-001"/>
+                        <constraint firstItem="pmv-sr-001" firstAttribute="leading" secondItem="pmv-cc-001" secondAttribute="leading" constant="18" id="pmv-c21-001"/>
+                        <constraint firstAttribute="trailing" relation="greaterThanOrEqual" secondItem="pmv-sr-001" secondAttribute="trailing" constant="18" id="pmv-c22-001"/>
+                        <constraint firstItem="pmv-cv-001" firstAttribute="top" secondItem="pmv-sr-001" secondAttribute="bottom" constant="10" id="pmv-c23-001"/>
+                        <constraint firstItem="pmv-cv-001" firstAttribute="leading" secondItem="pmv-cc-001" secondAttribute="leading" id="pmv-c24-001"/>
+                        <constraint firstAttribute="trailing" secondItem="pmv-cv-001" secondAttribute="trailing" id="pmv-c25-001"/>
+                        <constraint firstAttribute="bottom" secondItem="pmv-cv-001" secondAttribute="bottom" id="pmv-c26-001"/>
+                    </constraints>
+                </view>
+            </subviews>
+            <viewLayoutGuide key="safeArea" id="pmv-sa-001"/>
+            <color key="backgroundColor" white="0.94999999999999996" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+            <constraints>
+                <constraint firstItem="pmv-hd-001" firstAttribute="top" secondItem="i5M-Pr-FkT" secondAttribute="top" id="pmv-c27-001"/>
+                <constraint firstItem="pmv-hd-001" firstAttribute="leading" secondItem="i5M-Pr-FkT" secondAttribute="leading" id="pmv-c28-001"/>
+                <constraint firstAttribute="trailing" secondItem="pmv-hd-001" secondAttribute="trailing" id="pmv-c29-001"/>
+                <constraint firstItem="pmv-tl-001" firstAttribute="top" secondItem="pmv-sa-001" secondAttribute="top" constant="8" id="pmv-c30-001"/>
+                <constraint firstItem="pmv-cc-001" firstAttribute="top" relation="greaterThanOrEqual" secondItem="pmv-hb-001" secondAttribute="bottom" constant="24" id="pmv-c31-001"/>
+                <constraint firstItem="pmv-cc-001" firstAttribute="top" relation="greaterThanOrEqual" secondItem="pmv-hs-001" secondAttribute="bottom" constant="24" id="pmv-c32-001"/>
+                <constraint firstItem="pmv-cc-001" firstAttribute="top" secondItem="pmv-hb-001" secondAttribute="bottom" priority="250" constant="24" id="pmv-c33-001"/>
+                <constraint firstItem="pmv-hd-001" firstAttribute="bottom" secondItem="pmv-cc-001" secondAttribute="top" constant="24" id="pmv-c34-001"/>
+                <constraint firstItem="pmv-cc-001" firstAttribute="leading" secondItem="i5M-Pr-FkT" secondAttribute="leading" id="pmv-c35-001"/>
+                <constraint firstAttribute="trailing" secondItem="pmv-cc-001" secondAttribute="trailing" id="pmv-c36-001"/>
+                <constraint firstAttribute="bottom" secondItem="pmv-cc-001" secondAttribute="bottom" id="pmv-c37-001"/>
+            </constraints>
+            <point key="canvasLocation" x="0.0" y="0.0"/>
+        </view>
+        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="No placement options available." textAlignment="center" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" id="pmv-em-001" userLabel="Empty Label">
+            <rect key="frame" x="0.0" y="0.0" width="393" height="120"/>
+            <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+            <fontDescription key="fontDescription" type="system" pointSize="15"/>
+            <nil key="textColor"/>
+            <nil key="highlightedColor"/>
+            <point key="canvasLocation" x="500" y="0.0"/>
+        </label>
+    </objects>
+</document>

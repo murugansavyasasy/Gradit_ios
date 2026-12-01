@@ -144,8 +144,6 @@
 		5245E46E293F546900925CBC /* PlusScreenNextPageViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 5245E46C293F546900925CBC /* PlusScreenNextPageViewController.xib */; };
 		5245E487293F57EA00925CBC /* SenderExaminationTableViewCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = 5245E485293F57EA00925CBC /* SenderExaminationTableViewCell.xib */; };
 		5245E488293F57EA00925CBC /* SenderExaminationTableViewCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5245E486293F57EA00925CBC /* SenderExaminationTableViewCell.swift */; };
-		5245E491293F607F00925CBC /* SenderUpcomEventResponce.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5245E48C293F607F00925CBC /* SenderUpcomEventResponce.swift */; };
-		5245E492293F607F00925CBC /* SenderPastEventResponce.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5245E48D293F607F00925CBC /* SenderPastEventResponce.swift */; };
 		5245E493293F607F00925CBC /* SenderEventHomePageViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5245E48E293F607F00925CBC /* SenderEventHomePageViewController.swift */; };
 		5245E4A1293F61C100925CBC /* SenderEventDetailsPageViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5245E49F293F61C100925CBC /* SenderEventDetailsPageViewController.swift */; };
 		5245E4A2293F61C100925CBC /* SenderEventDetailsPageViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 5245E4A0293F61C100925CBC /* SenderEventDetailsPageViewController.xib */; };
@@ -337,8 +335,6 @@
 		52D9145D29ED5DC800D0D8DD /* ChatSenderSideTableViewCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = 52D9145C29ED5DC800D0D8DD /* ChatSenderSideTableViewCell.xib */; };
 		52D9146029ED5E0500D0D8DD /* chatBlockResp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52D9145F29ED5E0500D0D8DD /* chatBlockResp.swift */; };
 		52D9146629ED62EA00D0D8DD /* chatResponceApi.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52D9146529ED62EA00D0D8DD /* chatResponceApi.swift */; };
-		52E3B7A62A0E458700371DF5 /* ShowSelectedImageViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52E3B7A42A0E458700371DF5 /* ShowSelectedImageViewController.swift */; };
-		52E3B7A72A0E458700371DF5 /* ShowSelectedImageViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 52E3B7A52A0E458700371DF5 /* ShowSelectedImageViewController.xib */; };
 		52E3B7AB2A0E49E900371DF5 /* ShowImageCollectionViewCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52E3B7A92A0E49E900371DF5 /* ShowImageCollectionViewCell.swift */; };
 		52E3B7AC2A0E49E900371DF5 /* ShowImageCollectionViewCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = 52E3B7AA2A0E49E900371DF5 /* ShowImageCollectionViewCell.xib */; };
 		52F1D43F29D1483500CD5E86 /* SendVideoToEntierResponce.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52F1D43E29D1483500CD5E86 /* SendVideoToEntierResponce.swift */; };
@@ -366,12 +362,8 @@
 		840B3D332B1899D20022363F /* SwipeableView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 840B3D322B1899D20022363F /* SwipeableView.swift */; };
 		840B3D352B1899DA0022363F /* SwipeableItems.swift in Sources */ = {isa = PBXBuildFile; fileRef = 840B3D342B1899DA0022363F /* SwipeableItems.swift */; };
 		840F009A2B29762E00C017CF /* Shinner.swift in Sources */ = {isa = PBXBuildFile; fileRef = 840F00992B29762E00C017CF /* Shinner.swift */; };
-		842787EF2BD8E0C400DD780D /* ShowSelectedImageViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 842787E12BD8E0C300DD780D /* ShowSelectedImageViewController.xib */; };
-		842787F02BD8E0C400DD780D /* ShowSelectedImageViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 842787E22BD8E0C300DD780D /* ShowSelectedImageViewController.swift */; };
-		842787F12BD8E0C400DD780D /* SenderUpcomEventResponce.swift in Sources */ = {isa = PBXBuildFile; fileRef = 842787E32BD8E0C300DD780D /* SenderUpcomEventResponce.swift */; };
 		842787F42BD8E0C400DD780D /* SenderImageViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 842787E82BD8E0C300DD780D /* SenderImageViewController.xib */; };
 		842787F52BD8E0C400DD780D /* SenderImageViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 842787E92BD8E0C300DD780D /* SenderImageViewController.swift */; };
-		842787F62BD8E0C400DD780D /* SenderPastEventResponce.swift in Sources */ = {isa = PBXBuildFile; fileRef = 842787EA2BD8E0C300DD780D /* SenderPastEventResponce.swift */; };
 		842787F72BD8E0C400DD780D /* SenderEventDetailsPageViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 842787EC2BD8E0C300DD780D /* SenderEventDetailsPageViewController.swift */; };
 		842787F82BD8E0C400DD780D /* SenderEventDetailsPageViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 842787ED2BD8E0C300DD780D /* SenderEventDetailsPageViewController.xib */; };
 		842787F92BD8E0C400DD780D /* SenderEventHomePageViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 842787EE2BD8E0C300DD780D /* SenderEventHomePageViewController.swift */; };
@@ -434,6 +426,7 @@
 		846EDCE0302343D200BE47B3 /* MenuCVCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = 846EDCDF302343D200BE47B3 /* MenuCVCell.xib */; };
 		846EDCE1302343D200BE47B3 /* MenuCVCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 846EDCDE302343D200BE47B3 /* MenuCVCell.swift */; };
 		847392B52C3923BB00828B0F /* vimeUpload.swift in Sources */ = {isa = PBXBuildFile; fileRef = 847392B42C3923BB00828B0F /* vimeUpload.swift */; };
+		8477B13230B167DD005A632B /* ProfilePhotoTvcell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8477B13130B167DD005A632B /* ProfilePhotoTvcell.swift */; };
 		848522DF2AA1F18300DA8F8B /* ToasteMessage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 848522DE2AA1F18300DA8F8B /* ToasteMessage.swift */; };
 		8485ABCB2F973210000A06B8 /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 8485ABCA2F973210000A06B8 /* GoogleService-Info.plist */; };
 		848666C62B791A0C006AEEC5 /* TextMessageTableViewCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 848666C42B791A0C006AEEC5 /* TextMessageTableViewCell.swift */; };
@@ -462,14 +455,16 @@
 		849009822B958FA600FC28DF /* AssigmentNotSubViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 849009802B958FA600FC28DF /* AssigmentNotSubViewController.xib */; };
 		849009852B9594C600FC28DF /* NotSubmitTableViewCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 849009832B9594C600FC28DF /* NotSubmitTableViewCell.swift */; };
 		849009862B9594C600FC28DF /* NotSubmitTableViewCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = 849009842B9594C600FC28DF /* NotSubmitTableViewCell.xib */; };
-		8490EDA83024B2DE00616CA3 /* MenuPageCVCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = 8490EDA73024B2DE00616CA3 /* MenuPageCVCell.xib */; };
-		8490EDA93024B2DE00616CA3 /* MenuPageCVCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8490EDA63024B2DE00616CA3 /* MenuPageCVCell.swift */; };
+		8490EDA93024B2DE00616CA3 /* MenuTVCell+Navigation.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8490EDA63024B2DE00616CA3 /* MenuTVCell+Navigation.swift */; };
 		84928CE42B3C0106007C18D5 /* SenderCommuTextTableViewCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84928CE22B3C0106007C18D5 /* SenderCommuTextTableViewCell.swift */; };
 		84928CE52B3C0106007C18D5 /* SenderCommuTextTableViewCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = 84928CE32B3C0106007C18D5 /* SenderCommuTextTableViewCell.xib */; };
 		8495DC282C1B0CCE00783AD7 /* FeePaymentViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 8495DC272C1B0CCE00783AD7 /* FeePaymentViewController.xib */; };
 		8495DC292C1B0CCE00783AD7 /* FeePaymentViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8495DC262C1B0CCE00783AD7 /* FeePaymentViewController.swift */; };
 		84999CF42B60183A00D7C256 /* CommuniSMSViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84999CF22B60183A00D7C256 /* CommuniSMSViewController.swift */; };
 		84999CF52B60183A00D7C256 /* CommuniSMSViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 84999CF32B60183A00D7C256 /* CommuniSMSViewController.xib */; };
+		849A935830AAE27D006627C7 /* VenueBookedSlotView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 849A935730AAE27D006627C7 /* VenueBookedSlotView.swift */; };
+		849A935A30AAE292006627C7 /* VenueAvailabilityPopupViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 849A935930AAE292006627C7 /* VenueAvailabilityPopupViewController.swift */; };
+		849A935C30AAE293006627C7 /* VenueAvailabilityPopupViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 849A935B30AAE293006627C7 /* VenueAvailabilityPopupViewController.xib */; };
 		84A99DD42AC2A4BE00512FEB /* GetSubjectVcViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 84A99DBC2AC2A4BE00512FEB /* GetSubjectVcViewController.xib */; };
 		84A99DD52AC2A4BE00512FEB /* GetSubjectVcViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84A99DBD2AC2A4BE00512FEB /* GetSubjectVcViewController.swift */; };
 		84A99DD72AC2A4BE00512FEB /* SenderExaminationPlusNextPageViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 84A99DC02AC2A4BE00512FEB /* SenderExaminationPlusNextPageViewController.xib */; };
@@ -496,6 +491,8 @@
 		84B05B9C2B903F210003A2D3 /* AssigmentMoreCollectionViewCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84B05B9A2B903F210003A2D3 /* AssigmentMoreCollectionViewCell.swift */; };
 		84B05B9D2B903F210003A2D3 /* AssigmentMoreCollectionViewCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = 84B05B9B2B903F210003A2D3 /* AssigmentMoreCollectionViewCell.xib */; };
 		84B05B9F2B9068EA0003A2D3 /* PutMarkResp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84B05B9E2B9068EA0003A2D3 /* PutMarkResp.swift */; };
+		84B21C8530AEB7670031129E /* MenuPagedGridLayout.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84B21C8430AEB7670031129E /* MenuPagedGridLayout.swift */; };
+		84B21C8730AEB76C0031129E /* MenuOrderStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84B21C8630AEB76C0031129E /* MenuOrderStore.swift */; };
 		84B244432B82D13100F33A86 /* AttendanceDetailsViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84B244412B82D13100F33A86 /* AttendanceDetailsViewController.swift */; };
 		84B244442B82D13100F33A86 /* AttendanceDetailsViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 84B244422B82D13100F33A86 /* AttendanceDetailsViewController.xib */; };
 		84B244462B82D24C00F33A86 /* AttendanceDetResp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84B244452B82D24C00F33A86 /* AttendanceDetResp.swift */; };
@@ -529,6 +526,11 @@
 		84E8904B2BA30D810021379C /* assigmntMoreSubViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 84E890492BA30D810021379C /* assigmntMoreSubViewController.xib */; };
 		84E8904F2BA30E860021379C /* MoreSubCollectionViewCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84E8904D2BA30E860021379C /* MoreSubCollectionViewCell.swift */; };
 		84E890502BA30E860021379C /* MoreSubCollectionViewCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = 84E8904E2BA30E860021379C /* MoreSubCollectionViewCell.xib */; };
+		84E921EE30A81F29008DC2FF /* EventFormComponents.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84E921ED30A81F29008DC2FF /* EventFormComponents.swift */; };
+		84E921F030A81F35008DC2FF /* EventVenueOptionTableViewCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84E921EF30A81F35008DC2FF /* EventVenueOptionTableViewCell.swift */; };
+		84E921F230A81F47008DC2FF /* EventVenueOptionTableViewCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = 84E921F130A81F47008DC2FF /* EventVenueOptionTableViewCell.xib */; };
+		84E921F430A81F9F008DC2FF /* NewEventCreationViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84E921F330A81F9F008DC2FF /* NewEventCreationViewController.swift */; };
+		84E921F630A81FC8008DC2FF /* NewEventCreationViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 84E921F530A81FC8008DC2FF /* NewEventCreationViewController.xib */; };
 		84F49C743060F5D1004DA701 /* Extentions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84F49C733060F5D1004DA701 /* Extentions.swift */; };
 		84F6FC722B32B737006E768B /* Nunito-ExtraBoldItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 84F6FC632B32B737006E768B /* Nunito-ExtraBoldItalic.ttf */; };
 		84F6FC732B32B737006E768B /* Nunito-ExtraBold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 84F6FC642B32B737006E768B /* Nunito-ExtraBold.ttf */; };
@@ -815,8 +817,6 @@
 		5245E46C293F546900925CBC /* PlusScreenNextPageViewController.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = PlusScreenNextPageViewController.xib; sourceTree = "<group>"; };
 		5245E485293F57EA00925CBC /* SenderExaminationTableViewCell.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = SenderExaminationTableViewCell.xib; sourceTree = "<group>"; };
 		5245E486293F57EA00925CBC /* SenderExaminationTableViewCell.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = SenderExaminationTableViewCell.swift; sourceTree = "<group>"; };
-		5245E48C293F607F00925CBC /* SenderUpcomEventResponce.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = SenderUpcomEventResponce.swift; sourceTree = "<group>"; };
-		5245E48D293F607F00925CBC /* SenderPastEventResponce.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = SenderPastEventResponce.swift; sourceTree = "<group>"; };
 		5245E48E293F607F00925CBC /* SenderEventHomePageViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = SenderEventHomePageViewController.swift; sourceTree = "<group>"; };
 		5245E49F293F61C100925CBC /* SenderEventDetailsPageViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = SenderEventDetailsPageViewController.swift; sourceTree = "<group>"; };
 		5245E4A0293F61C100925CBC /* SenderEventDetailsPageViewController.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = SenderEventDetailsPageViewController.xib; sourceTree = "<group>"; };
@@ -1013,8 +1013,6 @@
 		52D9145C29ED5DC800D0D8DD /* ChatSenderSideTableViewCell.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = ChatSenderSideTableViewCell.xib; sourceTree = "<group>"; };
 		52D9145F29ED5E0500D0D8DD /* chatBlockResp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = chatBlockResp.swift; sourceTree = "<group>"; };
 		52D9146529ED62EA00D0D8DD /* chatResponceApi.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = chatResponceApi.swift; sourceTree = "<group>"; };
-		52E3B7A42A0E458700371DF5 /* ShowSelectedImageViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShowSelectedImageViewController.swift; sourceTree = "<group>"; };
-		52E3B7A52A0E458700371DF5 /* ShowSelectedImageViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = ShowSelectedImageViewController.xib; sourceTree = "<group>"; };
 		52E3B7A92A0E49E900371DF5 /* ShowImageCollectionViewCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShowImageCollectionViewCell.swift; sourceTree = "<group>"; };
 		52E3B7AA2A0E49E900371DF5 /* ShowImageCollectionViewCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = ShowImageCollectionViewCell.xib; sourceTree = "<group>"; };
 		52F1D43E29D1483500CD5E86 /* SendVideoToEntierResponce.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SendVideoToEntierResponce.swift; sourceTree = "<group>"; };
@@ -1046,12 +1044,8 @@
 		840B3D322B1899D20022363F /* SwipeableView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = SwipeableView.swift; sourceTree = "<group>"; };
 		840B3D342B1899DA0022363F /* SwipeableItems.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = SwipeableItems.swift; sourceTree = "<group>"; };
 		840F00992B29762E00C017CF /* Shinner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Shinner.swift; sourceTree = "<group>"; };
-		842787E12BD8E0C300DD780D /* ShowSelectedImageViewController.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = ShowSelectedImageViewController.xib; sourceTree = "<group>"; };
-		842787E22BD8E0C300DD780D /* ShowSelectedImageViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ShowSelectedImageViewController.swift; sourceTree = "<group>"; };
-		842787E32BD8E0C300DD780D /* SenderUpcomEventResponce.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = SenderUpcomEventResponce.swift; sourceTree = "<group>"; };
 		842787E82BD8E0C300DD780D /* SenderImageViewController.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = SenderImageViewController.xib; sourceTree = "<group>"; };
 		842787E92BD8E0C300DD780D /* SenderImageViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = SenderImageViewController.swift; sourceTree = "<group>"; };
-		842787EA2BD8E0C300DD780D /* SenderPastEventResponce.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = SenderPastEventResponce.swift; sourceTree = "<group>"; };
 		842787EC2BD8E0C300DD780D /* SenderEventDetailsPageViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = SenderEventDetailsPageViewController.swift; sourceTree = "<group>"; };
 		842787ED2BD8E0C300DD780D /* SenderEventDetailsPageViewController.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = SenderEventDetailsPageViewController.xib; sourceTree = "<group>"; };
 		842787EE2BD8E0C300DD780D /* SenderEventHomePageViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = SenderEventHomePageViewController.swift; sourceTree = "<group>"; };
@@ -1114,6 +1108,7 @@
 		846EDCDE302343D200BE47B3 /* MenuCVCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuCVCell.swift; sourceTree = "<group>"; };
 		846EDCDF302343D200BE47B3 /* MenuCVCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = MenuCVCell.xib; sourceTree = "<group>"; };
 		847392B42C3923BB00828B0F /* vimeUpload.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = vimeUpload.swift; sourceTree = "<group>"; };
+		8477B13130B167DD005A632B /* ProfilePhotoTvcell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfilePhotoTvcell.swift; sourceTree = "<group>"; };
 		848522DE2AA1F18300DA8F8B /* ToasteMessage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ToasteMessage.swift; sourceTree = "<group>"; };
 		8485ABCA2F973210000A06B8 /* GoogleService-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "GoogleService-Info.plist"; sourceTree = "<group>"; };
 		848666C42B791A0C006AEEC5 /* TextMessageTableViewCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TextMessageTableViewCell.swift; sourceTree = "<group>"; };
@@ -1142,14 +1137,16 @@
 		849009802B958FA600FC28DF /* AssigmentNotSubViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = AssigmentNotSubViewController.xib; sourceTree = "<group>"; };
 		849009832B9594C600FC28DF /* NotSubmitTableViewCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotSubmitTableViewCell.swift; sourceTree = "<group>"; };
 		849009842B9594C600FC28DF /* NotSubmitTableViewCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = NotSubmitTableViewCell.xib; sourceTree = "<group>"; };
-		8490EDA63024B2DE00616CA3 /* MenuPageCVCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuPageCVCell.swift; sourceTree = "<group>"; };
-		8490EDA73024B2DE00616CA3 /* MenuPageCVCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = MenuPageCVCell.xib; sourceTree = "<group>"; };
+		8490EDA63024B2DE00616CA3 /* MenuTVCell+Navigation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MenuTVCell+Navigation.swift"; sourceTree = "<group>"; };
 		84928CE22B3C0106007C18D5 /* SenderCommuTextTableViewCell.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = SenderCommuTextTableViewCell.swift; sourceTree = "<group>"; };
 		84928CE32B3C0106007C18D5 /* SenderCommuTextTableViewCell.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = SenderCommuTextTableViewCell.xib; sourceTree = "<group>"; };
 		8495DC262C1B0CCE00783AD7 /* FeePaymentViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FeePaymentViewController.swift; sourceTree = "<group>"; };
 		8495DC272C1B0CCE00783AD7 /* FeePaymentViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = FeePaymentViewController.xib; sourceTree = "<group>"; };
 		84999CF22B60183A00D7C256 /* CommuniSMSViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CommuniSMSViewController.swift; sourceTree = "<group>"; };
 		84999CF32B60183A00D7C256 /* CommuniSMSViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = CommuniSMSViewController.xib; sourceTree = "<group>"; };
+		849A935730AAE27D006627C7 /* VenueBookedSlotView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VenueBookedSlotView.swift; sourceTree = "<group>"; };
+		849A935930AAE292006627C7 /* VenueAvailabilityPopupViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VenueAvailabilityPopupViewController.swift; sourceTree = "<group>"; };
+		849A935B30AAE293006627C7 /* VenueAvailabilityPopupViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = VenueAvailabilityPopupViewController.xib; sourceTree = "<group>"; };
 		84A99DBC2AC2A4BE00512FEB /* GetSubjectVcViewController.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = GetSubjectVcViewController.xib; sourceTree = "<group>"; };
 		84A99DBD2AC2A4BE00512FEB /* GetSubjectVcViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = GetSubjectVcViewController.swift; sourceTree = "<group>"; };
 		84A99DC02AC2A4BE00512FEB /* SenderExaminationPlusNextPageViewController.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = SenderExaminationPlusNextPageViewController.xib; sourceTree = "<group>"; };
@@ -1176,6 +1173,8 @@
 		84B05B9A2B903F210003A2D3 /* AssigmentMoreCollectionViewCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AssigmentMoreCollectionViewCell.swift; sourceTree = "<group>"; };
 		84B05B9B2B903F210003A2D3 /* AssigmentMoreCollectionViewCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = AssigmentMoreCollectionViewCell.xib; sourceTree = "<group>"; };
 		84B05B9E2B9068EA0003A2D3 /* PutMarkResp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PutMarkResp.swift; sourceTree = "<group>"; };
+		84B21C8430AEB7670031129E /* MenuPagedGridLayout.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuPagedGridLayout.swift; sourceTree = "<group>"; };
+		84B21C8630AEB76C0031129E /* MenuOrderStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuOrderStore.swift; sourceTree = "<group>"; };
 		84B244412B82D13100F33A86 /* AttendanceDetailsViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AttendanceDetailsViewController.swift; sourceTree = "<group>"; };
 		84B244422B82D13100F33A86 /* AttendanceDetailsViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = AttendanceDetailsViewController.xib; sourceTree = "<group>"; };
 		84B244452B82D24C00F33A86 /* AttendanceDetResp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AttendanceDetResp.swift; sourceTree = "<group>"; };
@@ -1209,6 +1208,11 @@
 		84E890492BA30D810021379C /* assigmntMoreSubViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = assigmntMoreSubViewController.xib; sourceTree = "<group>"; };
 		84E8904D2BA30E860021379C /* MoreSubCollectionViewCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MoreSubCollectionViewCell.swift; sourceTree = "<group>"; };
 		84E8904E2BA30E860021379C /* MoreSubCollectionViewCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = MoreSubCollectionViewCell.xib; sourceTree = "<group>"; };
+		84E921ED30A81F29008DC2FF /* EventFormComponents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EventFormComponents.swift; sourceTree = "<group>"; };
+		84E921EF30A81F35008DC2FF /* EventVenueOptionTableViewCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EventVenueOptionTableViewCell.swift; sourceTree = "<group>"; };
+		84E921F130A81F47008DC2FF /* EventVenueOptionTableViewCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = EventVenueOptionTableViewCell.xib; sourceTree = "<group>"; };
+		84E921F330A81F9F008DC2FF /* NewEventCreationViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NewEventCreationViewController.swift; sourceTree = "<group>"; };
+		84E921F530A81FC8008DC2FF /* NewEventCreationViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = NewEventCreationViewController.xib; sourceTree = "<group>"; };
 		84EABBDF2BB300A300EEB722 /* NotificationService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationService.swift; sourceTree = "<group>"; };
 		84EABBE12BB300A300EEB722 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		84F49C733060F5D1004DA701 /* Extentions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Extentions.swift; sourceTree = "<group>"; };
@@ -1327,6 +1331,9 @@
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		8465E0F13036C8A500FF2213 /* NewAuthScreens */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = NewAuthScreens; sourceTree = "<group>"; };
+		847EA2F130B40B73004F07E9 /* CustomizeResume */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = CustomizeResume; sourceTree = "<group>"; };
+		847EA31430B46DF9004F07E9 /* Placement */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = Placement; sourceTree = "<group>"; };
+		849A935D30AB3971006627C7 /* EventRequests */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = EventRequests; sourceTree = "<group>"; };
 		84AE443530988EC400FAA968 /* Timetable */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = Timetable; sourceTree = "<group>"; };
 /* End PBXFileSystemSynchronizedRootGroup section */
 
@@ -1642,6 +1649,7 @@
 		1891461C290A69D000034317 /* ViewControllers */ = {
 			isa = PBXGroup;
 			children = (
+				847EA31430B46DF9004F07E9 /* Placement */,
 				84AE443530988EC400FAA968 /* Timetable */,
 				8465E0F13036C8A500FF2213 /* NewAuthScreens */,
 				FA37170A2E5ACDE20089D831 /* PlacementEventTraining */,
@@ -2270,14 +2278,13 @@
 		5245E489293F607F00925CBC /* SenderEventHomePage */ = {
 			isa = PBXGroup;
 			children = (
-				52E3B7A32A0E455600371DF5 /* ShowSelcdImageVC */,
-				5245E48C293F607F00925CBC /* SenderUpcomEventResponce.swift */,
-				5245E48D293F607F00925CBC /* SenderPastEventResponce.swift */,
+				849A935D30AB3971006627C7 /* EventRequests */,
 				842787DF2BD8E0C300DD780D /* SenderEventHomePage */,
 				5245E48E293F607F00925CBC /* SenderEventHomePageViewController.swift */,
 				84E502AA2C12F5CC008836C9 /* SenderEventHomePageViewController.xib */,
 				5245E49E293F61C100925CBC /* SenderEventDetailsPage */,
 				5245E4A3293F61EC00925CBC /* SenderImageViewController */,
+				84E921EC30A81E2E008DC2FF /* NewEventCreation */,
 			);
 			path = SenderEventHomePage;
 			sourceTree = "<group>";
@@ -2930,10 +2937,11 @@
 				846EDCDB3023435300BE47B3 /* MenuTVCell.xib */,
 				846EDCDE302343D200BE47B3 /* MenuCVCell.swift */,
 				846EDCDF302343D200BE47B3 /* MenuCVCell.xib */,
-				8490EDA63024B2DE00616CA3 /* MenuPageCVCell.swift */,
-				8490EDA73024B2DE00616CA3 /* MenuPageCVCell.xib */,
+				8490EDA63024B2DE00616CA3 /* MenuTVCell+Navigation.swift */,
 				84D87BF53025E03500782DBA /* CustomTabBar.swift */,
 				84D87BF93025E84F00782DBA /* CustomTabBar.xib */,
+				84B21C8430AEB7670031129E /* MenuPagedGridLayout.swift */,
+				84B21C8630AEB76C0031129E /* MenuOrderStore.swift */,
 			);
 			path = HomeScreen;
 			sourceTree = "<group>";
@@ -3324,15 +3332,6 @@
 			path = chatBlockApi;
 			sourceTree = "<group>";
 		};
-		52E3B7A32A0E455600371DF5 /* ShowSelcdImageVC */ = {
-			isa = PBXGroup;
-			children = (
-				52E3B7A42A0E458700371DF5 /* ShowSelectedImageViewController.swift */,
-				52E3B7A52A0E458700371DF5 /* ShowSelectedImageViewController.xib */,
-			);
-			path = ShowSelcdImageVC;
-			sourceTree = "<group>";
-		};
 		52E3B7A82A0E49C300371DF5 /* ShowImageCvCell */ = {
 			isa = PBXGroup;
 			children = (
@@ -3474,23 +3473,11 @@
 		842787DF2BD8E0C300DD780D /* SenderEventHomePage */ = {
 			isa = PBXGroup;
 			children = (
-				842787E02BD8E0C300DD780D /* ShowSelcdImageVC */,
 				842787E42BD8E0C300DD780D /* SenderImageViewController */,
 				842787EB2BD8E0C300DD780D /* SenderEventDetailsPage */,
-				842787E32BD8E0C300DD780D /* SenderUpcomEventResponce.swift */,
-				842787EA2BD8E0C300DD780D /* SenderPastEventResponce.swift */,
 				842787EE2BD8E0C300DD780D /* SenderEventHomePageViewController.swift */,
 			);
 			name = SenderEventHomePage;
-			sourceTree = "<group>";
-		};
-		842787E02BD8E0C300DD780D /* ShowSelcdImageVC */ = {
-			isa = PBXGroup;
-			children = (
-				842787E12BD8E0C300DD780D /* ShowSelectedImageViewController.xib */,
-				842787E22BD8E0C300DD780D /* ShowSelectedImageViewController.swift */,
-			);
-			path = ShowSelcdImageVC;
 			sourceTree = "<group>";
 		};
 		842787E42BD8E0C300DD780D /* SenderImageViewController */ = {
@@ -3956,6 +3943,21 @@
 			path = MoreSub;
 			sourceTree = "<group>";
 		};
+		84E921EC30A81E2E008DC2FF /* NewEventCreation */ = {
+			isa = PBXGroup;
+			children = (
+				84E921ED30A81F29008DC2FF /* EventFormComponents.swift */,
+				84E921EF30A81F35008DC2FF /* EventVenueOptionTableViewCell.swift */,
+				84E921F130A81F47008DC2FF /* EventVenueOptionTableViewCell.xib */,
+				84E921F330A81F9F008DC2FF /* NewEventCreationViewController.swift */,
+				84E921F530A81FC8008DC2FF /* NewEventCreationViewController.xib */,
+				849A935730AAE27D006627C7 /* VenueBookedSlotView.swift */,
+				849A935930AAE292006627C7 /* VenueAvailabilityPopupViewController.swift */,
+				849A935B30AAE293006627C7 /* VenueAvailabilityPopupViewController.xib */,
+			);
+			path = NewEventCreation;
+			sourceTree = "<group>";
+		};
 		84EABBDE2BB300A300EEB722 /* NotificationService */ = {
 			isa = PBXGroup;
 			children = (
@@ -4081,6 +4083,7 @@
 				FAC5E5AA2E263746009287B7 /* SelectionTvcell.xib */,
 				FAC773A92E2768EC00DE2E11 /* SelectionCV.swift */,
 				FAC773AA2E2768EC00DE2E11 /* SelectionCV.xib */,
+				8477B13130B167DD005A632B /* ProfilePhotoTvcell.swift */,
 			);
 			path = ResumeTemplate;
 			sourceTree = "<group>";
@@ -4145,6 +4148,7 @@
 				FA85C7362DE70B7800B57E47 /* ResumeVC.xib */,
 				FAA65F202E29028000D98CEF /* PopupVC.swift */,
 				FAA65F212E29028000D98CEF /* PopupVC.xib */,
+				847EA2F130B40B73004F07E9 /* CustomizeResume */,
 			);
 			path = ResumeBuilder;
 			sourceTree = "<group>";
@@ -4190,6 +4194,9 @@
 			);
 			fileSystemSynchronizedGroups = (
 				8465E0F13036C8A500FF2213 /* NewAuthScreens */,
+				847EA2F130B40B73004F07E9 /* CustomizeResume */,
+				847EA31430B46DF9004F07E9 /* Placement */,
+				849A935D30AB3971006627C7 /* EventRequests */,
 				84AE443530988EC400FAA968 /* Timetable */,
 			);
 			name = Vs_GradItCollege;
@@ -4308,6 +4315,7 @@
 				8434F2DD2CBCD538009BA2B0 /* Map Location.gif in Resources */,
 				8434F2DE2CBCD538009BA2B0 /* deleteVc.xib in Resources */,
 				8434F2DF2CBCD538009BA2B0 /* PunchHistTableViewCell.xib in Resources */,
+				84E921F630A81FC8008DC2FF /* NewEventCreationViewController.xib in Resources */,
 				FA42D19E2DED5E9D0074E0E8 /* ViewResumeVC.xib in Resources */,
 				8434F2E02CBCD538009BA2B0 /* deleteTV.xib in Resources */,
 				525197DC2983911000238CB8 /* AttechmentDownloadViewController.xib in Resources */,
@@ -4315,7 +4323,6 @@
 				848BA1222BBF10F800FC65BF /* chatResTableViewCell.xib in Resources */,
 				848F2A43306BDF650099BA5C /* plusPageViewController.xib in Resources */,
 				18BAB413290F9349009FC2AA /* DistributionSummary.plist in Resources */,
-				52E3B7A72A0E458700371DF5 /* ShowSelectedImageViewController.xib in Resources */,
 				52A699D929AC8A240072C0D6 /* SenderAttendanceTableViewCell.xib in Resources */,
 				FA6D75552E17F86800ACBADF /* addAcademicTV.xib in Resources */,
 				FA1AC02E2DE83A950037B996 /* ResumeHeaderCell.xib in Resources */,
@@ -4393,9 +4400,7 @@
 				FA35D4A52E20DAAE0081E8CF /* SkillSetsTv.xib in Resources */,
 				84E502AB2C12F5CC008836C9 /* SenderEventHomePageViewController.xib in Resources */,
 				52FD03A72A4AE56C0092D78B /* LeftViewCell.xib in Resources */,
-				842787EF2BD8E0C400DD780D /* ShowSelectedImageViewController.xib in Resources */,
 				524C04B229405D5D000A6975 /* SenderImagePdfTableViewCell.xib in Resources */,
-				8490EDA83024B2DE00616CA3 /* MenuPageCVCell.xib in Resources */,
 				5245E4B5293F62CE00925CBC /* SenderEventTableViewCell.xib in Resources */,
 				84C85C08301B389400F8F9BB /* NewHomescreenVC.xib in Resources */,
 				52259C57292F559D008CE7CC /* ImageDownloadViewController.xib in Resources */,
@@ -4405,6 +4410,7 @@
 				84D87BFA3025E84F00782DBA /* CustomTabBar.xib in Resources */,
 				52D9145629ED5CD500D0D8DD /* ChatSenderInteractViewController.xib in Resources */,
 				846EDCE0302343D200BE47B3 /* MenuCVCell.xib in Resources */,
+				849A935C30AAE293006627C7 /* VenueAvailabilityPopupViewController.xib in Resources */,
 				52AAA79C297272AE0047A696 /* PickvideoViewController.xib in Resources */,
 				84F6FC722B32B737006E768B /* Nunito-ExtraBoldItalic.ttf in Resources */,
 				FAC5E5A72E26352F009287B7 /* GenerateResumeVC.xib in Resources */,
@@ -4515,6 +4521,7 @@
 				18BAB3ED290F933F009FC2AA /* NotificationViewController.xib in Resources */,
 				FA1AC07D2DE8485B0037B996 /* AcademicRecordTVcell.xib in Resources */,
 				527027D229C8C772007C34FD /* SenderFacultyViewController.xib in Resources */,
+				84E921F230A81F47008DC2FF /* EventVenueOptionTableViewCell.xib in Resources */,
 				84F6FC782B32B737006E768B /* Nunito-Bold.ttf in Resources */,
 				84A99DDB2AC2A4BE00512FEB /* TeacherSidePlusPageViewController.xib in Resources */,
 				18BAB412290F9349009FC2AA /* ExportOptions.plist in Resources */,
@@ -4716,7 +4723,6 @@
 				84E8904A2BA30D810021379C /* assigmntMoreSubViewController.swift in Sources */,
 				848BA11C2BBEBA2600FC65BF /* ResiverTvTableViewCell.swift in Sources */,
 				FAA65F272E2906D400D98CEF /* myResumeTV.swift in Sources */,
-				842787F62BD8E0C400DD780D /* SenderPastEventResponce.swift in Sources */,
 				18E890312A27571900DF9BF2 /* SenderComunicationPlusNextPageViewController.swift in Sources */,
 				FA25AEBA2DE9ADE800A0BE3F /* ResumetemplatesVC.swift in Sources */,
 				842787F52BD8E0C400DD780D /* SenderImageViewController.swift in Sources */,
@@ -4768,6 +4774,7 @@
 				84C38AA92B44EA95004CC3D5 /* ChatsCollectionViewCell.swift in Sources */,
 				524045BE2930ABCE006FC70E /* CheckBox.swift in Sources */,
 				844DBB2A2F59975700B85E60 /* Model.swift in Sources */,
+				8477B13230B167DD005A632B /* ProfilePhotoTvcell.swift in Sources */,
 				5245E51B293F733700925CBC /* SenderNoticeBoardCollegeResponce.swift in Sources */,
 				52F6AF88295466630006B9A1 /* CourseHomePageViewController.swift in Sources */,
 				188F780B29124824000CB50F /* AssignmentTableviewCel.swift in Sources */,
@@ -4811,6 +4818,7 @@
 				18BAB408290F9349009FC2AA /* HelpViewController.swift in Sources */,
 				84B244432B82D13100F33A86 /* AttendanceDetailsViewController.swift in Sources */,
 				842D393A2C09E1A6002F217B /* CoreDataStack.swift in Sources */,
+				84E921EE30A81F29008DC2FF /* EventFormComponents.swift in Sources */,
 				189145E4290A616E00034317 /* ViewController.swift in Sources */,
 				8495DC292C1B0CCE00783AD7 /* FeePaymentViewController.swift in Sources */,
 				FA9A872B2E16ACC30050B6A5 /* SkillSet_Resp.swift in Sources */,
@@ -4838,7 +4846,6 @@
 				5247A47129AE04EB004C1EDD /* TotalAddLoadPageViewController.swift in Sources */,
 				848EA8C32B2C58F80057D3A9 /* HallTicketCollectionViewCell.swift in Sources */,
 				528123B129BFA34600C08142 /* ParticularStafResponce.swift in Sources */,
-				5245E491293F607F00925CBC /* SenderUpcomEventResponce.swift in Sources */,
 				5284BD75292E4A9A00120C74 /* SemesterHomePageViewController.swift in Sources */,
 				18BAB40B290F9349009FC2AA /* FaqViewController.swift in Sources */,
 				84B05B9C2B903F210003A2D3 /* AssigmentMoreCollectionViewCell.swift in Sources */,
@@ -4857,6 +4864,7 @@
 				FA0AC3B92DE8C24100315105 /* CustomTextfield.swift in Sources */,
 				18BAB3E3290F9317009FC2AA /* ProfileTableViewCell.swift in Sources */,
 				523D8108292E45F8005280C2 /* VideoViewController.swift in Sources */,
+				84B21C8530AEB7670031129E /* MenuPagedGridLayout.swift in Sources */,
 				84B05B972B8F1F570003A2D3 /* MoreImageCCCollectionViewCell.swift in Sources */,
 				52D9144329EA715F00D0D8DD /* SendVideoParticularResp.swift in Sources */,
 				847392B52C3923BB00828B0F /* vimeUpload.swift in Sources */,
@@ -4887,6 +4895,7 @@
 				5262A56929A72CE700177D9C /* ChatTvTableViewCell.swift in Sources */,
 				52AAA7A529727A480047A696 /* PickPDFViewController.swift in Sources */,
 				84928CE42B3C0106007C18D5 /* SenderCommuTextTableViewCell.swift in Sources */,
+				849A935830AAE27D006627C7 /* VenueBookedSlotView.swift in Sources */,
 				FA6EA4D62E25372400602DA4 /* ProjectsTv.swift in Sources */,
 				84B25FA92AB58985006159C6 /* plusPageViewController.swift in Sources */,
 				524C04C629405D9E000A6975 /* SenderImagePdfPlusNextPageViewController.swift in Sources */,
@@ -4896,6 +4905,7 @@
 				52877F8B2A2DF35A00AE6DAE /* AppReadStatusResponce.swift in Sources */,
 				8488A4A12BCFB23800340596 /* Zoom.swift in Sources */,
 				52911EC9299914B000624748 /* audioPlayer.swift in Sources */,
+				84B21C8730AEB76C0031129E /* MenuOrderStore.swift in Sources */,
 				5245E51D293F733700925CBC /* SenderGraditNoticeBoardMenuViewController.swift in Sources */,
 				5205E1D929B73AA800FFA2A1 /* GetGroupResponce.swift in Sources */,
 				1891461B290A69C100034317 /* UIViewStyles.swift in Sources */,
@@ -4926,7 +4936,6 @@
 				520B8D5B29F161CA00C74185 /* voiceUploadResponce.swift in Sources */,
 				84E8904F2BA30E860021379C /* MoreSubCollectionViewCell.swift in Sources */,
 				848BA1212BBF10F800FC65BF /* chatResTableViewCell.swift in Sources */,
-				52E3B7A62A0E458700371DF5 /* ShowSelectedImageViewController.swift in Sources */,
 				846EDCE1302343D200BE47B3 /* MenuCVCell.swift in Sources */,
 				52D298F729FA3596008DD072 /* HomeScreenLeaveRequestTableViewCell.swift in Sources */,
 				52C0DADE29D6C57E0051F95F /* ExameViewResiverTableViewCell.swift in Sources */,
@@ -4934,12 +4943,12 @@
 				842787F72BD8E0C400DD780D /* SenderEventDetailsPageViewController.swift in Sources */,
 				842FD0D62AAB025300CE44A5 /* SpecificStudentViewController.swift in Sources */,
 				846E47B73063FE5500045255 /* SenderAssigmentHomePageViewController.swift in Sources */,
+				849A935A30AAE292006627C7 /* VenueAvailabilityPopupViewController.swift in Sources */,
 				18914653290A6C1D00034317 /* CountryTableViewCell.swift in Sources */,
 				FA9A86DA2E164E670050B6A5 /* profileResp.swift in Sources */,
 				84F49C743060F5D1004DA701 /* Extentions.swift in Sources */,
 				52D9142D29E6B62D00D0D8DD /* EntierVideoResponce.swift in Sources */,
 				18BAB3EC290F933F009FC2AA /* NotificationModal.swift in Sources */,
-				5245E492293F607F00925CBC /* SenderPastEventResponce.swift in Sources */,
 				84A99DDE2AC2A4BE00512FEB /* GetSectionAndViewController.swift in Sources */,
 				527027B629C7772C007C34FD /* SendImagePdfEntierClgResponce.swift in Sources */,
 				FA6D75502E17B2E000ACBADF /* AcademicCvcell.swift in Sources */,
@@ -4955,6 +4964,7 @@
 				52877F8F2A2DF35A00AE6DAE /* OverAllCountResponce.swift in Sources */,
 				529A50B029DE56F300951E05 /* AssignmetSubmmitedRespen.swift in Sources */,
 				8434F2FD2CBCD599009BA2B0 /* UIImage+Gif.swift in Sources */,
+				84E921F030A81F35008DC2FF /* EventVenueOptionTableViewCell.swift in Sources */,
 				FA3717112E5AD02F0089D831 /* PlacementEventTvCell.swift in Sources */,
 				FA25AEB12DE9755B00A0BE3F /* EditAcademicVc.swift in Sources */,
 				84B25FAB2AB58985006159C6 /* AttendanceViewController.swift in Sources */,
@@ -4971,7 +4981,7 @@
 				5292BB2029C1ED6C00D6FB94 /* mydepartmentssTableViewCell.swift in Sources */,
 				FA7C841B2E1F8FDF00673050 /* FooterCell.swift in Sources */,
 				52F1D44929D16F2100CD5E86 /* ExamViewPageResponcess.swift in Sources */,
-				8490EDA93024B2DE00616CA3 /* MenuPageCVCell.swift in Sources */,
+				8490EDA93024B2DE00616CA3 /* MenuTVCell+Navigation.swift in Sources */,
 				FA25AEFA2DE9DDFB00A0BE3F /* TemplateTvCell.swift in Sources */,
 				52F1D43F29D1483500CD5E86 /* SendVideoToEntierResponce.swift in Sources */,
 				5245E521293F735900925CBC /* SenderNoticeBoardNextPageViewController.swift in Sources */,
@@ -5010,10 +5020,10 @@
 				52721DCD29DBE23300351A54 /* attendanceSubjectTableViewCell.swift in Sources */,
 				52CF617229C08DE700053BC9 /* MyDeparmentViewController.swift in Sources */,
 				52F1D44F29D174E100CD5E86 /* ExamViewPageTvTableViewCell.swift in Sources */,
-				842787F02BD8E0C400DD780D /* ShowSelectedImageViewController.swift in Sources */,
 				52BD986329B30F11003F60FC /* GetDivisionResponce.swift in Sources */,
 				84A99DDA2AC2A4BE00512FEB /* TeacherSidePlusPageViewController.swift in Sources */,
 				FA6D75572E18082300ACBADF /* AddFooter.swift in Sources */,
+				84E921F430A81F9F008DC2FF /* NewEventCreationViewController.swift in Sources */,
 				FA35D4A42E20DAAE0081E8CF /* SkillSetsTv.swift in Sources */,
 				5245E488293F57EA00925CBC /* SenderExaminationTableViewCell.swift in Sources */,
 				52D9145229ED5B9500D0D8DD /* chatIntracrtResp.swift in Sources */,
@@ -5061,7 +5071,6 @@
 				18E8902B2A27571900DF9BF2 /* VoiceRecoredViewController.swift in Sources */,
 				5284BDC3292E4D8400120C74 /* FacultyResponce.swift in Sources */,
 				FA3717182E5AEA770089D831 /* PlacementCVcell.swift in Sources */,
-				842787F12BD8E0C400DD780D /* SenderUpcomEventResponce.swift in Sources */,
 				846EDCDD3023435300BE47B3 /* MenuTVCell.swift in Sources */,
 				5245E46D293F546900925CBC /* PlusScreenNextPageViewController.swift in Sources */,
 				52A2E6BA2A13412200DFE33C /* VideoRestionTableViewCell.swift in Sources */,
@@ -5248,7 +5257,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = Vs_GradItCollege/Vs_GradItCollegeDebug.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 3.5.9;
+				CURRENT_PROJECT_VERSION = 3.6.0;
 				DEVELOPMENT_TEAM = VPA36TGVRS;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = Vs_GradItCollege/Info.plist;
@@ -5271,7 +5280,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 3.5.9;
+				MARKETING_VERSION = 3.6.0;
 				ONLY_ACTIVE_ARCH = YES;
 				PRODUCT_BUNDLE_IDENTIFIER = app.com.gradit;
 				PRODUCT_NAME = Gradit;
@@ -5289,7 +5298,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = Vs_GradItCollege/Vs_GradItCollege.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 3.5.9;
+				CURRENT_PROJECT_VERSION = 3.6.0;
 				DEVELOPMENT_TEAM = VPA36TGVRS;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = Vs_GradItCollege/Info.plist;
@@ -5312,7 +5321,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 3.5.9;
+				MARKETING_VERSION = 3.6.0;
 				ONLY_ACTIVE_ARCH = YES;
 				PRODUCT_BUNDLE_IDENTIFIER = app.com.gradit;
 				PRODUCT_NAME = Gradit;

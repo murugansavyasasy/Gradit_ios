@@ -24,6 +24,7 @@ class ResumetemplatesVC: UIViewController, UITableViewDelegate, UITableViewDataS
     var resume_Url = ""
     let defaults = UserDefaults.standard
     var memberId : String?
+    private let collegeId = UserDefaults.standard.string(forKey: DefaultsKeys.collegeid) ?? ""
     
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -84,13 +85,17 @@ class ResumetemplatesVC: UIViewController, UITableViewDelegate, UITableViewDataS
     
     func Generate_Resume_Api(){
         
+        let dateFormatter = DateFormatter()
+        dateFormatter.dateFormat = "yyyy-MM-dd"
+        let dateString = dateFormatter.string(from: Date())
+        
         var request = ResumeRequest()
         request.context = context
         request.templateNumber = templatenumber
         request.themeColor = themecolour
         request.idMember = Int(memberId ?? "")
         request.bucket = "gradit-communication"
-        request.bucketPath = "2025-02-12/7033"
+        request.bucketPath = "placement/\(collegeId)/\(dateString)"
         
         APiCallManager.shared.callApi(
          url: APIEndpoints.resume_post_resume,
@@ -147,6 +152,10 @@ class ResumetemplatesVC: UIViewController, UITableViewDelegate, UITableViewDataS
         vc.IsNewResume = true
         vc.File_url = resume_Url
         vc.isAwsurl = true
+        // Needed by "Edit content" to customize and regenerate this resume
+        vc.resumeContext = context
+        vc.templateNumber = templatenumber
+        vc.themeColor = themecolour
         vc.modalPresentationStyle = .fullScreen
         present(vc, animated: true)
     }

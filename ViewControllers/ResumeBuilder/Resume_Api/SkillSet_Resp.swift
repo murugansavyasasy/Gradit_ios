@@ -10,6 +10,8 @@ import Foundation
 struct projects: Codable {
 
     var title: String?
+    /// AI generated, returned by resume/generate-content
+    var description: String?
 
 }
 
@@ -19,6 +21,8 @@ struct Internship: Codable {
     var from: String?
     var companyName: String?
     var designation: String?
+    /// AI generated, returned by resume/generate-content
+    var description: String?
 
 }
 
@@ -27,6 +31,8 @@ struct Certification: Codable {
     var duration: String?
     var institute: String?
     var courseName: String?
+    /// AI generated, returned by resume/generate-content
+    var description: String?
 
 }
 

@@ -33,6 +33,7 @@ class ViewResumeVC: UIViewController, WKNavigationDelegate {
     @IBOutlet weak var resumenameBtn: UIButton!
     @IBOutlet weak var DeleteBtn: UIButton!
     @IBOutlet weak var shareBtn: UIButton!
+    @IBOutlet weak var editContentBtn: UIButton!
         
     var currentZoom: CGFloat = 1.0
     var File_url = ""
@@ -44,6 +45,11 @@ class ViewResumeVC: UIViewController, WKNavigationDelegate {
     var collegeId: String?
     let defaults = UserDefaults.standard
     var memberId : String?
+    
+    // Set for a newly generated resume, used by "Edit content"
+    var resumeContext: ResumeContext?
+    var templateNumber: Int?
+    var themeColor: String?
     
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -91,6 +97,12 @@ class ViewResumeVC: UIViewController, WKNavigationDelegate {
         NameresumeLbl.setFont(style: .medium, size: FontSize.title)
         MarkdefaultLbl.setFont(style: .regular, size: FontSize.title)
         viewResumeLbl.setFont(style: .medium, size: FontSize.title)
+        
+        editContentBtn.layer.cornerRadius = 12
+        editContentBtn.layer.borderColor = UIColor.systemIndigo.cgColor
+        editContentBtn.layer.borderWidth = 1.5
+        // Only a newly generated resume has the data needed to edit its content
+        editContentBtn.isHidden = !(IsNewResume && isAwsurl && resumeContext != nil)
         
         saveBtn.layer.cornerRadius = 10
         downloadBtn.layer.cornerRadius = 10
@@ -214,6 +226,38 @@ class ViewResumeVC: UIViewController, WKNavigationDelegate {
                 }
             }
         }
+    
+    @IBAction func editContentAct(_ sender: Any) {
+        
+        guard let resumeContext = resumeContext else { return }
+        
+        let vc = CustomizeResumeVC(nibName: nil, bundle: nil)
+        vc.requestContext = resumeContext
+        vc.templateNumber = templateNumber
+        vc.themeColor = themeColor
+        vc.onResumeUpdated = { [weak self] fileUrl, updatedContext in
+            self?.reloadResume(fileUrl: fileUrl, context: updatedContext)
+        }
+        vc.modalPresentationStyle = .fullScreen
+        present(vc, animated: true)
+    }
+    
+    /// Shows the regenerated / edited resume PDF. It is a new file, so it has to be saved again.
+    func reloadResume(fileUrl: String, context: ResumeContext) {
+        File_url = fileUrl
+        resumeContext = context
+        
+        if let url = URL(string: fileUrl) {
+            Webview.load(URLRequest(url: url))
+        }
+        
+        saveBtn.isHidden = false
+        downloadBtn.isHidden = true
+        shareBtn.isHidden = true
+        nameField.text = ""
+        hidePopup()
+    }
+    
     
     @IBAction func ChangeTemplateAct(_ sender: Any) {
         

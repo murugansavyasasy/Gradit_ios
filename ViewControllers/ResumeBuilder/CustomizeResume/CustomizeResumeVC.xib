@@ -1,0 +1,384 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="23504" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="retina6_12" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="23506"/>
+        <capability name="Image references" minToolsVersion="12.0"/>
+        <capability name="Named colors" minToolsVersion="9.0"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="System colors in document resources" minToolsVersion="11.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner" customClass="CustomizeResumeVC" customModule="Gradit" customModuleProvider="target">
+            <connections>
+                <outlet property="ApplyBodyLbl" destination="Crv-Abl-061" id="Crv-o01-b01"/>
+                <outlet property="ApplyBtn" destination="Crv-Ap-016" id="Crv-o02-b02"/>
+                <outlet property="ApplyIconView" destination="Crv-Aiv-056" id="Crv-o03-b03"/>
+                <outlet property="ApplyTitleLbl" destination="Crv-Atl-060" id="Crv-o04-b04"/>
+                <outlet property="BackBtn" destination="Crv-Bb-005" id="Crv-o05-b05"/>
+                <outlet property="BackView" destination="Crv-Bv-004" id="Crv-o06-b06"/>
+                <outlet property="BannerNoteLbl" destination="Crv-Bnl-028" id="Crv-o07-b07"/>
+                <outlet property="BannerTitleLbl" destination="Crv-Btl-027" id="Crv-o08-b08"/>
+                <outlet property="BannerView" destination="Crv-Bn-023" id="Crv-o09-b09"/>
+                <outlet property="CancelBtn" destination="Crv-Cb-014" id="Crv-o10-b10"/>
+                <outlet property="FooterLineView" destination="Crv-Fl-011" id="Crv-o11-b11"/>
+                <outlet property="FooterView" destination="Crv-Fv-010" id="Crv-o12-b12"/>
+                <outlet property="IntroLbl" destination="Crv-In-022" id="Crv-o13-b13"/>
+                <outlet property="NoteTitleLbl" destination="Crv-Ntl-045" id="Crv-o14-b14"/>
+                <outlet property="NoteView" destination="Crv-Nv-041" id="Crv-o15-b15"/>
+                <outlet property="RegenBodyLbl" destination="Crv-Rbl-052" id="Crv-o16-b16"/>
+                <outlet property="RegenIconView" destination="Crv-Riv-047" id="Crv-o17-b17"/>
+                <outlet property="RegenTitleLbl" destination="Crv-Rtl-051" id="Crv-o18-b18"/>
+                <outlet property="RegenerateBtn" destination="Crv-Rg-015" id="Crv-o19-b19"/>
+                <outlet property="TableFooterView" destination="Crv-Tfv-040" id="Crv-o20-b20"/>
+                <outlet property="TableHeaderView" destination="Crv-Thv-020" id="Crv-o21-b21"/>
+                <outlet property="tableview" destination="Crv-Tv-009" id="Crv-o22-b22"/>
+                <outlet property="view" destination="Crv-Rv-001" id="Crv-o23-b23"/>
+            </connections>
+        </placeholder>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <view clearsContextBeforeDrawing="NO" contentMode="scaleToFill" id="Crv-Rv-001">
+            <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+            <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+            <subviews>
+                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Crv-Bv-004">
+                    <rect key="frame" x="0.0" y="59" width="393" height="60"/>
+                    <subviews>
+                        <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="leading" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Crv-Bb-005">
+                            <rect key="frame" x="10" y="15" width="353" height="30"/>
+                            <constraints>
+                                <constraint firstAttribute="height" constant="30" id="Crv-k01-a01"/>
+                            </constraints>
+                            <color key="tintColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                            <inset key="titleEdgeInsets" minX="5" minY="0.0" maxX="0.0" maxY="0.0"/>
+                            <state key="normal" title="Customize Your Resume">
+                                <imageReference key="image" image="arrow.left" catalog="system" symbolScale="large"/>
+                                <preferredSymbolConfiguration key="preferredSymbolConfiguration" weight="medium"/>
+                            </state>
+                            <connections>
+                                <action selector="BackAct:" destination="-1" eventType="touchUpInside" id="Crv-Ac-006"/>
+                            </connections>
+                        </button>
+                    </subviews>
+                    <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                    <constraints>
+                        <constraint firstAttribute="height" constant="60" id="Crv-k02-a02"/>
+                        <constraint firstItem="Crv-Bb-005" firstAttribute="centerY" secondItem="Crv-Bv-004" secondAttribute="centerY" id="Crv-k03-a03"/>
+                        <constraint firstItem="Crv-Bb-005" firstAttribute="leading" secondItem="Crv-Bv-004" secondAttribute="leading" constant="10" id="Crv-k04-a04"/>
+                        <constraint firstAttribute="trailing" secondItem="Crv-Bb-005" secondAttribute="trailing" constant="30" id="Crv-k05-a05"/>
+                    </constraints>
+                </view>
+                <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" style="grouped" separatorStyle="none" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="18" estimatedSectionHeaderHeight="-1" sectionFooterHeight="18" estimatedSectionFooterHeight="-1" translatesAutoresizingMaskIntoConstraints="NO" id="Crv-Tv-009">
+                    <rect key="frame" x="0.0" y="119" width="393" height="563"/>
+                    <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                </tableView>
+                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Crv-Fv-010">
+                    <rect key="frame" x="0.0" y="682" width="393" height="136"/>
+                    <subviews>
+                        <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Crv-Fl-011">
+                            <rect key="frame" x="0.0" y="0.0" width="393" height="1"/>
+                            <color key="backgroundColor" systemColor="systemGray6Color"/>
+                            <constraints>
+                                <constraint firstAttribute="height" constant="1" id="Crv-k06-a06"/>
+                            </constraints>
+                        </view>
+                        <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="10" translatesAutoresizingMaskIntoConstraints="NO" id="Crv-Fs-012">
+                            <rect key="frame" x="16" y="12" width="361" height="106"/>
+                            <subviews>
+                                <stackView opaque="NO" contentMode="scaleToFill" spacing="10" translatesAutoresizingMaskIntoConstraints="NO" id="Crv-Fr-013">
+                                    <rect key="frame" x="0.0" y="0.0" width="361" height="46"/>
+                                    <subviews>
+                                        <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Crv-Cb-014">
+                                            <rect key="frame" x="0.0" y="0.0" width="108" height="46"/>
+                                            <constraints>
+                                                <constraint firstAttribute="width" constant="108" id="Crv-k07-a07"/>
+                                                <constraint firstAttribute="height" constant="46" id="Crv-k08-a08"/>
+                                            </constraints>
+                                            <state key="normal" title="Cancel"/>
+                                            <connections>
+                                                <action selector="BackAct:" destination="-1" eventType="touchUpInside" id="Crv-Ac-017"/>
+                                            </connections>
+                                        </button>
+                                        <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Crv-Rg-015">
+                                            <rect key="frame" x="118" y="0.0" width="243" height="46"/>
+                                            <state key="normal" title="Regenerate with AI"/>
+                                            <connections>
+                                                <action selector="RegenerateAct:" destination="-1" eventType="touchUpInside" id="Crv-Ac-018"/>
+                                            </connections>
+                                        </button>
+                                    </subviews>
+                                </stackView>
+                                <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Crv-Ap-016">
+                                    <rect key="frame" x="0.0" y="56" width="361" height="50"/>
+                                    <constraints>
+                                        <constraint firstAttribute="height" constant="50" id="Crv-k09-a09"/>
+                                    </constraints>
+                                    <state key="normal" title="Apply Changes to Template"/>
+                                    <connections>
+                                        <action selector="ApplyAct:" destination="-1" eventType="touchUpInside" id="Crv-Ac-019"/>
+                                    </connections>
+                                </button>
+                            </subviews>
+                        </stackView>
+                    </subviews>
+                    <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                    <constraints>
+                        <constraint firstItem="Crv-Fl-011" firstAttribute="top" secondItem="Crv-Fv-010" secondAttribute="top" id="Crv-k10-a10"/>
+                        <constraint firstItem="Crv-Fl-011" firstAttribute="leading" secondItem="Crv-Fv-010" secondAttribute="leading" id="Crv-k11-a11"/>
+                        <constraint firstAttribute="trailing" secondItem="Crv-Fl-011" secondAttribute="trailing" id="Crv-k12-a12"/>
+                        <constraint firstItem="Crv-Fs-012" firstAttribute="top" secondItem="Crv-Fv-010" secondAttribute="top" constant="12" id="Crv-k13-a13"/>
+                        <constraint firstItem="Crv-Fs-012" firstAttribute="leading" secondItem="Crv-Fv-010" secondAttribute="leading" constant="16" id="Crv-k14-a14"/>
+                        <constraint firstAttribute="trailing" secondItem="Crv-Fs-012" secondAttribute="trailing" constant="16" id="Crv-k15-a15"/>
+                        <constraint firstAttribute="bottom" secondItem="Crv-Fs-012" secondAttribute="bottom" constant="18" id="Crv-k16-a16"/>
+                    </constraints>
+                </view>
+            </subviews>
+            <viewLayoutGuide key="safeArea" id="Crv-Sa-002"/>
+            <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+            <constraints>
+                <constraint firstItem="Crv-Bv-004" firstAttribute="top" secondItem="Crv-Sa-002" secondAttribute="top" id="Crv-k17-a17"/>
+                <constraint firstItem="Crv-Bv-004" firstAttribute="leading" secondItem="Crv-Sa-002" secondAttribute="leading" id="Crv-k18-a18"/>
+                <constraint firstItem="Crv-Sa-002" firstAttribute="trailing" secondItem="Crv-Bv-004" secondAttribute="trailing" id="Crv-k19-a19"/>
+                <constraint firstItem="Crv-Tv-009" firstAttribute="top" secondItem="Crv-Bv-004" secondAttribute="bottom" id="Crv-k20-a20"/>
+                <constraint firstItem="Crv-Tv-009" firstAttribute="leading" secondItem="Crv-Sa-002" secondAttribute="leading" id="Crv-k21-a21"/>
+                <constraint firstItem="Crv-Sa-002" firstAttribute="trailing" secondItem="Crv-Tv-009" secondAttribute="trailing" id="Crv-k22-a22"/>
+                <constraint firstItem="Crv-Fv-010" firstAttribute="top" secondItem="Crv-Tv-009" secondAttribute="bottom" id="Crv-k23-a23"/>
+                <constraint firstItem="Crv-Fv-010" firstAttribute="leading" secondItem="Crv-Sa-002" secondAttribute="leading" id="Crv-k24-a24"/>
+                <constraint firstItem="Crv-Sa-002" firstAttribute="trailing" secondItem="Crv-Fv-010" secondAttribute="trailing" id="Crv-k25-a25"/>
+                <constraint firstItem="Crv-Sa-002" firstAttribute="bottom" secondItem="Crv-Fv-010" secondAttribute="bottom" id="Crv-k26-a26"/>
+            </constraints>
+            <point key="canvasLocation" x="136" y="20"/>
+        </view>
+        <view contentMode="scaleToFill" id="Crv-Thv-020" userLabel="Table Header View">
+            <rect key="frame" x="0.0" y="0.0" width="393" height="150"/>
+            <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+            <subviews>
+                <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="16" translatesAutoresizingMaskIntoConstraints="NO" id="Crv-Hs-021">
+                    <rect key="frame" x="16" y="19" width="361" height="117"/>
+                    <subviews>
+                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Review your details, personalize your content and choose what appears in your resume." textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Crv-In-022">
+                            <rect key="frame" x="0.0" y="0.0" width="361" height="40"/>
+                            <fontDescription key="fontDescription" type="system" pointSize="15"/>
+                            <color key="textColor" name="IndigoColour"/>
+                            <nil key="highlightedColor"/>
+                        </label>
+                        <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Crv-Bn-023">
+                            <rect key="frame" x="0.0" y="56" width="361" height="61"/>
+                            <subviews>
+                                <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" translatesAutoresizingMaskIntoConstraints="NO" id="Crv-Bi-024">
+                                    <rect key="frame" x="14" y="13" width="18" height="18"/>
+                                    <imageReference key="image" image="sparkles" catalog="system"/>
+                                        <color key="tintColor" name="IndigoColour"/>
+                                    <constraints>
+                                        <constraint firstAttribute="width" constant="18" id="Crv-k28-a28"/>
+                                        <constraint firstAttribute="height" constant="18" id="Crv-k29-a29"/>
+                                    </constraints>
+                                </imageView>
+                                <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="2" translatesAutoresizingMaskIntoConstraints="NO" id="Crv-Bs-025">
+                                    <rect key="frame" x="42" y="12" width="279" height="37"/>
+                                    <subviews>
+                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="AI generated content is ready" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Crv-Btl-027">
+                                            <rect key="frame" x="0.0" y="0.0" width="279" height="18"/>
+                                            <fontDescription key="fontDescription" type="system" weight="medium" pointSize="14"/>
+                                            <color key="textColor" name="IndigoColour"/>
+                                            <nil key="highlightedColor"/>
+                                        </label>
+                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="AI can make mistakes. Please review the content carefully before using it." textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Crv-Bnl-028">
+                                            <rect key="frame" x="0.0" y="20" width="279" height="17"/>
+                                            <fontDescription key="fontDescription" type="system" pointSize="12"/>
+                                            <color key="textColor" systemColor="secondaryLabelColor"/>
+                                            <nil key="highlightedColor"/>
+                                        </label>
+                                    </subviews>
+                                </stackView>
+                                <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" translatesAutoresizingMaskIntoConstraints="NO" id="Crv-Bc-026">
+                                    <rect key="frame" x="331" y="14" width="16" height="16"/>
+                                    <imageReference key="image" image="checkmark" catalog="system"/>
+                                        <color key="tintColor" name="IndigoColour"/>
+                                    <constraints>
+                                        <constraint firstAttribute="width" constant="16" id="Crv-k30-a30"/>
+                                        <constraint firstAttribute="height" constant="16" id="Crv-k31-a31"/>
+                                    </constraints>
+                                </imageView>
+                            </subviews>
+                            <constraints>
+                                <constraint firstItem="Crv-Bi-024" firstAttribute="leading" secondItem="Crv-Bn-023" secondAttribute="leading" constant="14" id="Crv-k32-a32"/>
+                                <constraint firstItem="Crv-Bi-024" firstAttribute="top" secondItem="Crv-Bn-023" secondAttribute="top" constant="13" id="Crv-k33-a33"/>
+                                <constraint firstItem="Crv-Bs-025" firstAttribute="leading" secondItem="Crv-Bi-024" secondAttribute="trailing" constant="10" id="Crv-k34-a34"/>
+                                <constraint firstItem="Crv-Bs-025" firstAttribute="top" secondItem="Crv-Bn-023" secondAttribute="top" constant="12" id="Crv-k35-a35"/>
+                                <constraint firstAttribute="bottom" secondItem="Crv-Bs-025" secondAttribute="bottom" constant="12" id="Crv-k36-a36"/>
+                                <constraint firstItem="Crv-Bc-026" firstAttribute="leading" secondItem="Crv-Bs-025" secondAttribute="trailing" constant="10" id="Crv-k37-a37"/>
+                                <constraint firstAttribute="trailing" secondItem="Crv-Bc-026" secondAttribute="trailing" constant="14" id="Crv-k38-a38"/>
+                                <constraint firstItem="Crv-Bc-026" firstAttribute="top" secondItem="Crv-Bn-023" secondAttribute="top" constant="14" id="Crv-k39-a39"/>
+                            </constraints>
+                        </view>
+                    </subviews>
+                </stackView>
+            </subviews>
+            <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+            <constraints>
+                <constraint firstItem="Crv-Hs-021" firstAttribute="top" secondItem="Crv-Thv-020" secondAttribute="top" constant="19" id="Crv-k40-a40"/>
+                <constraint firstItem="Crv-Hs-021" firstAttribute="leading" secondItem="Crv-Thv-020" secondAttribute="leading" constant="16" id="Crv-k41-a41"/>
+                <constraint firstAttribute="trailing" secondItem="Crv-Hs-021" secondAttribute="trailing" constant="16" id="Crv-k42-a42"/>
+                <constraint firstAttribute="bottom" secondItem="Crv-Hs-021" secondAttribute="bottom" constant="14" id="Crv-k43-a43"/>
+            </constraints>
+            <point key="canvasLocation" x="600" y="20"/>
+        </view>
+        <view contentMode="scaleToFill" id="Crv-Tfv-040" userLabel="Table Footer View">
+            <rect key="frame" x="0.0" y="0.0" width="393" height="230"/>
+            <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+            <subviews>
+                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Crv-Nv-041">
+                    <rect key="frame" x="16" y="6" width="361" height="200"/>
+                    <subviews>
+                        <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="Crv-Ns-042">
+                            <rect key="frame" x="14" y="14" width="333" height="172"/>
+                            <subviews>
+                                <stackView opaque="NO" contentMode="scaleToFill" alignment="center" spacing="6" translatesAutoresizingMaskIntoConstraints="NO" id="Crv-Nh-043">
+                                    <rect key="frame" x="0.0" y="0.0" width="333" height="18"/>
+                                    <subviews>
+                                        <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" translatesAutoresizingMaskIntoConstraints="NO" id="Crv-Ni-044">
+                                            <rect key="frame" x="0.0" y="1" width="16" height="16"/>
+                                            <imageReference key="image" image="info.circle" catalog="system"/>
+                                        <color key="tintColor" red="0.227" green="0.227" blue="0.251" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                            <constraints>
+                                                <constraint firstAttribute="width" constant="16" id="Crv-k44-a44"/>
+                                                <constraint firstAttribute="height" constant="16" id="Crv-k45-a45"/>
+                                            </constraints>
+                                        </imageView>
+                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="249" verticalHuggingPriority="251" text="Before you finish" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Crv-Ntl-045">
+                                            <rect key="frame" x="22" y="0.0" width="311" height="18"/>
+                                            <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="13"/>
+                                            <nil key="textColor"/>
+                                            <nil key="highlightedColor"/>
+                                        </label>
+                                    </subviews>
+                                </stackView>
+                                <stackView opaque="NO" contentMode="scaleToFill" alignment="top" spacing="10" translatesAutoresizingMaskIntoConstraints="NO" id="Crv-Nr1-046">
+                                    <rect key="frame" x="0.0" y="30" width="333" height="65"/>
+                                    <subviews>
+                                        <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Crv-Riv-047">
+                                            <rect key="frame" x="0.0" y="0.0" width="28" height="28"/>
+                                            <subviews>
+                                                <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" translatesAutoresizingMaskIntoConstraints="NO" id="Crv-Rim-048">
+                                                    <rect key="frame" x="6.5" y="6.5" width="15" height="15"/>
+                                                    <imageReference key="image" image="sparkles" catalog="system"/>
+                                        <color key="tintColor" name="IndigoColour"/>
+                                                    <constraints>
+                                                        <constraint firstAttribute="width" constant="15" id="Crv-k46-a46"/>
+                                                        <constraint firstAttribute="height" constant="15" id="Crv-k47-a47"/>
+                                                    </constraints>
+                                                </imageView>
+                                            </subviews>
+                                            <constraints>
+                                                <constraint firstAttribute="width" constant="28" id="Crv-k48-a48"/>
+                                                <constraint firstAttribute="height" constant="28" id="Crv-k49-a49"/>
+                                                <constraint firstItem="Crv-Rim-048" firstAttribute="centerX" secondItem="Crv-Riv-047" secondAttribute="centerX" id="Crv-k50-a50"/>
+                                                <constraint firstItem="Crv-Rim-048" firstAttribute="centerY" secondItem="Crv-Riv-047" secondAttribute="centerY" id="Crv-k51-a51"/>
+                                            </constraints>
+                                        </view>
+                                        <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="2" translatesAutoresizingMaskIntoConstraints="NO" id="Crv-Rts-049">
+                                            <rect key="frame" x="38" y="0.0" width="295" height="65"/>
+                                            <subviews>
+                                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Regenerate with AI" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Crv-Rtl-051">
+                                                    <rect key="frame" x="0.0" y="0.0" width="295" height="18"/>
+                                                    <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="13"/>
+                                                    <color key="textColor" name="IndigoColour"/>
+                                                    <nil key="highlightedColor"/>
+                                                </label>
+                                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Creates a new resume with AI using the details and selections you edited here. The AI may reword some of your content." textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Crv-Rbl-052">
+                                                    <rect key="frame" x="0.0" y="20" width="295" height="45"/>
+                                                    <fontDescription key="fontDescription" type="system" pointSize="12"/>
+                                                    <color key="textColor" systemColor="secondaryLabelColor"/>
+                                                    <nil key="highlightedColor"/>
+                                                </label>
+                                            </subviews>
+                                        </stackView>
+                                    </subviews>
+                                </stackView>
+                                <stackView opaque="NO" contentMode="scaleToFill" alignment="top" spacing="10" translatesAutoresizingMaskIntoConstraints="NO" id="Crv-Nr2-055">
+                                    <rect key="frame" x="0.0" y="107" width="333" height="65"/>
+                                    <subviews>
+                                        <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Crv-Aiv-056">
+                                            <rect key="frame" x="0.0" y="0.0" width="28" height="28"/>
+                                            <subviews>
+                                                <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" translatesAutoresizingMaskIntoConstraints="NO" id="Crv-Aim-057">
+                                                    <rect key="frame" x="6.5" y="6.5" width="15" height="15"/>
+                                                    <imageReference key="image" image="rectangle.split.2x1" catalog="system"/>
+                                        <color key="tintColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                                    <constraints>
+                                                        <constraint firstAttribute="width" constant="15" id="Crv-k52-a52"/>
+                                                        <constraint firstAttribute="height" constant="15" id="Crv-k53-a53"/>
+                                                    </constraints>
+                                                </imageView>
+                                            </subviews>
+                                            <constraints>
+                                                <constraint firstAttribute="width" constant="28" id="Crv-k54-a54"/>
+                                                <constraint firstAttribute="height" constant="28" id="Crv-k55-a55"/>
+                                                <constraint firstItem="Crv-Aim-057" firstAttribute="centerX" secondItem="Crv-Aiv-056" secondAttribute="centerX" id="Crv-k56-a56"/>
+                                                <constraint firstItem="Crv-Aim-057" firstAttribute="centerY" secondItem="Crv-Aiv-056" secondAttribute="centerY" id="Crv-k57-a57"/>
+                                            </constraints>
+                                        </view>
+                                        <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="2" translatesAutoresizingMaskIntoConstraints="NO" id="Crv-Ats-058">
+                                            <rect key="frame" x="38" y="0.0" width="295" height="65"/>
+                                            <subviews>
+                                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Apply Changes to Template" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Crv-Atl-060">
+                                                    <rect key="frame" x="0.0" y="0.0" width="295" height="18"/>
+                                                    <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="13"/>
+                                                    <color key="textColor" name="IndigoColour"/>
+                                                    <nil key="highlightedColor"/>
+                                                </label>
+                                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Updates your existing resume template with these edits exactly as they are, without regenerating anything." textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Crv-Abl-061">
+                                                    <rect key="frame" x="0.0" y="20" width="295" height="45"/>
+                                                    <fontDescription key="fontDescription" type="system" pointSize="12"/>
+                                                    <color key="textColor" systemColor="secondaryLabelColor"/>
+                                                    <nil key="highlightedColor"/>
+                                                </label>
+                                            </subviews>
+                                        </stackView>
+                                    </subviews>
+                                </stackView>
+                            </subviews>
+                        </stackView>
+                    </subviews>
+                    <color key="backgroundColor" systemColor="systemGray6Color"/>
+                    <constraints>
+                        <constraint firstItem="Crv-Ns-042" firstAttribute="top" secondItem="Crv-Nv-041" secondAttribute="top" constant="14" id="Crv-k58-a58"/>
+                        <constraint firstItem="Crv-Ns-042" firstAttribute="leading" secondItem="Crv-Nv-041" secondAttribute="leading" constant="14" id="Crv-k59-a59"/>
+                        <constraint firstAttribute="trailing" secondItem="Crv-Ns-042" secondAttribute="trailing" constant="14" id="Crv-k60-a60"/>
+                        <constraint firstAttribute="bottom" secondItem="Crv-Ns-042" secondAttribute="bottom" constant="14" id="Crv-k61-a61"/>
+                    </constraints>
+                </view>
+            </subviews>
+            <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+            <constraints>
+                <constraint firstItem="Crv-Nv-041" firstAttribute="top" secondItem="Crv-Tfv-040" secondAttribute="top" constant="6" id="Crv-k62-a62"/>
+                <constraint firstItem="Crv-Nv-041" firstAttribute="leading" secondItem="Crv-Tfv-040" secondAttribute="leading" constant="16" id="Crv-k63-a63"/>
+                <constraint firstAttribute="trailing" secondItem="Crv-Nv-041" secondAttribute="trailing" constant="16" id="Crv-k64-a64"/>
+                <constraint firstAttribute="bottom" secondItem="Crv-Nv-041" secondAttribute="bottom" constant="24" id="Crv-k65-a65"/>
+            </constraints>
+            <point key="canvasLocation" x="600" y="300"/>
+        </view>
+    </objects>
+    <resources>
+        <image name="arrow.left" catalog="system" width="128" height="95"/>
+        <image name="checkmark" catalog="system" width="128" height="114"/>
+        <image name="info.circle" catalog="system" width="128" height="123"/>
+        <image name="rectangle.split.2x1" catalog="system" width="128" height="93"/>
+        <image name="sparkles" catalog="system" width="108" height="128"/>
+        <namedColor name="IndigoColour">
+            <color red="0.30980392156862746" green="0.27450980392156865" blue="0.89803921568627454" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </namedColor>
+        <systemColor name="secondaryLabelColor">
+            <color red="0.23529411764705882" green="0.23529411764705882" blue="0.2627450980392157" alpha="0.59999999999999998" colorSpace="custom" customColorSpace="sRGB"/>
+        </systemColor>
+        <systemColor name="systemBackgroundColor">
+            <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+        </systemColor>
+        <systemColor name="systemGray6Color">
+            <color red="0.94901960784313721" green="0.94901960784313721" blue="0.96862745098039216" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </systemColor>
+    </resources>
+</document>

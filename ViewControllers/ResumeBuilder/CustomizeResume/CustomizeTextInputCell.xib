@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="23504" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="retina6_12" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="23506"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="System colors in document resources" minToolsVersion="11.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner"/>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <tableViewCell opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" selectionStyle="none" indentationWidth="10" reuseIdentifier="CustomizeTextInputCell" rowHeight="160" id="Cti-Ce-001" customClass="CustomizeTextInputCell" customModule="Gradit" customModuleProvider="target">
+            <rect key="frame" x="0.0" y="0.0" width="393" height="160"/>
+            <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+            <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" tableViewCell="Cti-Ce-001" id="Cti-Cv-002">
+                <rect key="frame" x="0.0" y="0.0" width="393" height="160"/>
+                <autoresizingMask key="autoresizingMask"/>
+                <subviews>
+                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Cti-Cd-003" customClass="ResumeCardView" customModule="Gradit" customModuleProvider="target">
+                        <rect key="frame" x="16" y="0.0" width="361" height="160"/>
+                        <subviews>
+                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="6" translatesAutoresizingMaskIntoConstraints="NO" id="Cti-Ms-004">
+                                <rect key="frame" x="14" y="14" width="333" height="132"/>
+                                <subviews>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Summary" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Cti-Tl-005">
+                                        <rect key="frame" x="0.0" y="0.0" width="333" height="18"/>
+                                        <fontDescription key="fontDescription" type="system" weight="medium" pointSize="13"/>
+                                        <nil key="textColor"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
+                                    <textField opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="Cti-Tf-006">
+                                        <rect key="frame" x="0.0" y="24" width="333" height="44"/>
+                                        <constraints>
+                                            <constraint firstAttribute="height" constant="44" id="Cti-k01-a01"/>
+                                        </constraints>
+                                        <fontDescription key="fontDescription" type="system" pointSize="15"/>
+                                        <textInputTraits key="textInputTraits" autocapitalizationType="words"/>
+                                    </textField>
+                                    <textView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" scrollEnabled="NO" textAlignment="natural" translatesAutoresizingMaskIntoConstraints="NO" id="Cti-Tv-007">
+                                        <rect key="frame" x="0.0" y="74" width="333" height="40"/>
+                                        <constraints>
+                                            <constraint firstAttribute="height" relation="greaterThanOrEqual" constant="100" id="Cti-k02-a02"/>
+                                        </constraints>
+                                        <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                                        <textInputTraits key="textInputTraits" autocapitalizationType="sentences"/>
+                                    </textView>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Help" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Cti-Hl-008">
+                                        <rect key="frame" x="0.0" y="120" width="333" height="12"/>
+                                        <fontDescription key="fontDescription" type="system" pointSize="12"/>
+                                        <nil key="textColor"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
+                                </subviews>
+                            </stackView>
+                        </subviews>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="Cti-Ms-004" firstAttribute="top" secondItem="Cti-Cd-003" secondAttribute="top" constant="14" id="Cti-k03-a03"/>
+                            <constraint firstItem="Cti-Ms-004" firstAttribute="leading" secondItem="Cti-Cd-003" secondAttribute="leading" constant="14" id="Cti-k04-a04"/>
+                            <constraint firstAttribute="trailing" secondItem="Cti-Ms-004" secondAttribute="trailing" constant="14" id="Cti-k05-a05"/>
+                            <constraint firstAttribute="bottom" secondItem="Cti-Ms-004" secondAttribute="bottom" constant="14" id="Cti-k06-a06"/>
+                        </constraints>
+                    </view>
+                </subviews>
+                <constraints>
+                    <constraint firstItem="Cti-Cd-003" firstAttribute="top" secondItem="Cti-Cv-002" secondAttribute="top" id="Cti-k07-a07"/>
+                    <constraint firstAttribute="bottom" secondItem="Cti-Cd-003" secondAttribute="bottom" id="Cti-k08-a08"/>
+                    <constraint firstItem="Cti-Cd-003" firstAttribute="leading" secondItem="Cti-Cv-002" secondAttribute="leading" constant="16" id="Cti-k09-a09"/>
+                    <constraint firstAttribute="trailing" secondItem="Cti-Cd-003" secondAttribute="trailing" constant="16" id="Cti-k10-a10"/>
+                </constraints>
+            </tableViewCellContentView>
+            <viewLayoutGuide key="safeArea" id="Cti-Sa-009"/>
+            <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+            <connections>
+                <outlet property="CardView" destination="Cti-Cd-003" id="Cti-o01-b01"/>
+                <outlet property="HelpLbl" destination="Cti-Hl-008" id="Cti-o02-b02"/>
+                <outlet property="InputTF" destination="Cti-Tf-006" id="Cti-o03-b03"/>
+                <outlet property="InputTV" destination="Cti-Tv-007" id="Cti-o04-b04"/>
+                <outlet property="TitleLbl" destination="Cti-Tl-005" id="Cti-o05-b05"/>
+            </connections>
+            <point key="canvasLocation" x="139" y="20"/>
+        </tableViewCell>
+    </objects>
+    <resources>
+        <systemColor name="systemBackgroundColor">
+            <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+        </systemColor>
+    </resources>
+</document>

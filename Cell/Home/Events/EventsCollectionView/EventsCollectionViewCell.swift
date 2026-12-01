@@ -13,7 +13,7 @@ class EventsCollectionViewCell: UICollectionViewCell {
     @IBOutlet weak var fullView: UIViewX!
     
     @IBOutlet weak var eventTopic: UILabel!
-    
+    @IBOutlet weak var venueLabel: UILabel!
     @IBOutlet weak var timeLabel: UILabel!
     @IBOutlet weak var dateLabel: UILabel!
     

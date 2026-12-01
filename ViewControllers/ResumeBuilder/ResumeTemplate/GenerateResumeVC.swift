@@ -30,6 +30,7 @@ class GenerateResumeVC: UIViewController {
     var selectedEducation: [EducationalDetail] = []
     var selectedSkills: [String] = []
     var address = ""
+    var includeProfilePhoto = true
     
     // MARK: - Row structure
     struct ResumeRow {
@@ -60,6 +61,7 @@ class GenerateResumeVC: UIViewController {
         NextBtn.layer.cornerRadius = 10
         
         tableview.register(UINib(nibName: "SelectionTvcell", bundle: nil), forCellReuseIdentifier: "SelectionTvcell")
+        tableview.register(ProfilePhotoTvcell.self, forCellReuseIdentifier: ProfilePhotoTvcell.identifier)
         tableview.delegate = self
         tableview.dataSource = self
         
@@ -92,6 +94,7 @@ class GenerateResumeVC: UIViewController {
     
     func GetContext() {
         context.name = ProfileDetails?.memberName
+        context.profile = (includeProfilePhoto && hasProfilePhoto) ? ProfileDetails?.memberImagePath : nil
         context.email = ProfileDetails?.memberstudentEmail
         context.phone = ProfileDetails?.memberPhoneNumber
         context.address = address
@@ -235,6 +238,25 @@ class GenerateResumeVC: UIViewController {
         }
     }
     
+    // MARK: - Profile photo
+    var hasProfilePhoto: Bool {
+        !(ProfileDetails?.memberImagePath?.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ?? true)
+    }
+    
+    /// Opens the profile edit page so the user can upload a photo, then refreshes the photo row.
+    func openProfilePhotoUpload() {
+        let vc = ProfileEditVc(nibName: nil, bundle: nil)
+        vc.ProfileDetails = ProfileDetails
+        vc.onProfileUpdated = { [weak self] imagePath in
+            guard let self = self else { return }
+            self.ProfileDetails?.memberImagePath = imagePath
+            self.includeProfilePhoto = true
+            self.tableview.reloadSections(IndexSet(integer: 0), with: .automatic)
+        }
+        vc.modalPresentationStyle = .fullScreen
+        present(vc, animated: true)
+    }
+    
     // MARK: - Helpers for selection tracking
     func getSelectedItems(for type: RowType) -> [String] {
         switch type {
@@ -273,11 +295,28 @@ class GenerateResumeVC: UIViewController {
 
 extension GenerateResumeVC: UITableViewDelegate, UITableViewDataSource {
     
+    // Section 0: Personal information (profile photo), Section 1: resume rows
+    func numberOfSections(in tableView: UITableView) -> Int {
+        return 2
+    }
+    
     func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
-        return rows.count
+        return section == 0 ? 1 : rows.count
     }
     
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
+        if indexPath.section == 0 {
+            let cell = tableView.dequeueReusableCell(withIdentifier: ProfilePhotoTvcell.identifier, for: indexPath) as! ProfilePhotoTvcell
+            cell.configure(imagePath: ProfileDetails?.memberImagePath, isSelected: includeProfilePhoto)
+            cell.onSelectionChanged = { [weak self] isSelected in
+                self?.includeProfilePhoto = isSelected
+            }
+            cell.onUploadTapped = { [weak self] in
+                self?.openProfilePhotoUpload()
+            }
+            return cell
+        }
+        
         let row = rows[indexPath.row]
         let cell = tableView.dequeueReusableCell(withIdentifier: "SelectionTvcell", for: indexPath) as! SelectionTvcell
         

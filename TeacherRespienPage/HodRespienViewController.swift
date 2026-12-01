@@ -95,8 +95,10 @@ class HodRespienViewController: UIViewController, UITableViewDataSource, UITable
 
     var assigmentDate: String!
 
-    var EventTime: String!
-
+    var EventStartTime : String!
+    var EventEndTime : String!
+    var EventVenueId : String!
+    
     var str: [String] = []
 
     var strName: [String] = []
@@ -1003,7 +1005,9 @@ class HodRespienViewController: UIViewController, UITableViewDataSource, UITable
                 vc.assigmentForwardHeaderId = assigmentHeaderId
                 vc.videoUrl = videoURL
                 vc.iframeVideo = videoIframe
-                vc.EventTime = EventTime
+                vc.EventStartTime = EventStartTime
+                vc.EventEndTime = EventEndTime
+                vc.EventVenueId = EventVenueId
                 vc.awsArry = awsArry
                 vc.assigmentDate = assigmentDate
                 vc.AssigmentFileType = AssigmentFileType
@@ -1056,7 +1060,9 @@ class HodRespienViewController: UIViewController, UITableViewDataSource, UITable
                     vc.voiceDuration = voiceDuration
                     vc.strs = str
                     vc.strName = strName
-                    vc.EventTime = EventTime
+                    vc.EventStartTime = EventStartTime
+                    vc.EventEndTime = EventEndTime
+                    vc.EventVenueId = EventVenueId
                     vc.awsArry = awsArry
                     vc.assigmentDate = assigmentDate
                     vc.AssigmentFileType = AssigmentFileType
@@ -1113,7 +1119,9 @@ class HodRespienViewController: UIViewController, UITableViewDataSource, UITable
                     vc.strs = str
                     vc.strName = strName
                     vc.voiceDuration = voiceDuration
-                    vc.EventTime = EventTime
+                    vc.EventStartTime = EventStartTime
+                    vc.EventEndTime = EventEndTime
+                    vc.EventVenueId = EventVenueId
                     vc.awsArry = awsArry
                     vc.assigmentDate = assigmentDate
                     vc.AssigmentFileType = AssigmentFileType
@@ -1637,7 +1645,9 @@ class HodRespienViewController: UIViewController, UITableViewDataSource, UITable
         particular.eventbody = discreptionss
         particular.eventdate = DateLabels
         particular.eventvenue = venumtextField
-        particular.eventtime = EventTime
+        particular.starttime = EventStartTime
+        particular.endtime = EventEndTime
+        particular.venueid = EventVenueId
         particular.eventtopic = titlesTextField
 
         particular.processtype = "add"

@@ -184,7 +184,10 @@ var venumtextField : String!
 
 var assigmentDate : String!
 
-var EventTime : String!
+var EventStartTime : String!
+var EventEndTime : String!
+var EventVenueId : String!
+    
 var resiverType = ""
 
 var strs : [String] = []
@@ -3045,7 +3048,9 @@ func tableView(_ tableView: UITableView, heightForRowAt indexPath: IndexPath) ->
             vc.videoIframe = videoIframe
             print("Passing voiceUrl:", voiceUrl)
             vc.voiceUrl = voiceUrl
-            vc.EventTime = EventTime
+            vc.EventStartTime = EventStartTime
+            vc.EventEndTime = EventEndTime
+            vc.EventVenueId = EventVenueId
             vc.voiceDuration = voiceDuration
             vc.str = str
             vc.strName = strName
@@ -3081,7 +3086,9 @@ func tableView(_ tableView: UITableView, heightForRowAt indexPath: IndexPath) ->
             vc.videoURL = videoVimeoUrl
             vc.videoIframe = videoIframe
             vc.voiceUrl = voiceUrl
-            vc.EventTime = EventTime
+            vc.EventStartTime = EventStartTime
+            vc.EventEndTime = EventEndTime
+            vc.EventVenueId = EventVenueId
             vc.voiceDuration = voiceDuration
             vc.str = str
             vc.strName = strName
@@ -3122,7 +3129,9 @@ func tableView(_ tableView: UITableView, heightForRowAt indexPath: IndexPath) ->
             vc.str = str
             vc.strName = strName
             vc.voiceDuration = voiceDuration
-            vc.EventTime = EventTime
+            vc.EventStartTime = EventStartTime
+            vc.EventEndTime = EventEndTime
+            vc.EventVenueId = EventVenueId
             vc.voiceReplyType = voiceReplyType
             
             vc.modalPresentationStyle = .fullScreen
@@ -3753,7 +3762,9 @@ func CommunicationEntierSms(){
         particular.eventbody = discreptionss
         particular.eventdate = DateLabels
         particular.eventvenue = VenuTestField
-        particular.eventtime = EventTime
+        particular.starttime = EventStartTime
+        particular.endtime = EventEndTime
+        particular.venueid = EventVenueId
         particular.eventtopic = titlesTextField
         
         if resivre == "13"{
@@ -3774,7 +3785,7 @@ func CommunicationEntierSms(){
         }
         
         particular.isstaff = staffCheckBoxView.isChecked
-        particular.isstudent = staffCheckBoxView.isChecked
+        particular.isstudent = studentCheckBoxView.isChecked
         particular.receiveridlist = collegeId
         
         print("yearAndSectionModalStr", particular)
@@ -4530,7 +4541,9 @@ func SendSmsToParticular() {
         particular.eventbody = discreptionss
         particular.eventdate = DateLabels
         particular.eventvenue = VenuTestField
-        particular.eventtime = EventTime
+        particular.starttime = EventStartTime
+        particular.endtime = EventEndTime
+        particular.venueid = EventVenueId
         particular.eventtopic = titlesTextField
         
         particular.processtype = "add"

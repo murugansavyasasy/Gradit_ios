@@ -48,6 +48,11 @@ struct ResumeRequest: Codable {
 struct ResumeContext: Codable {
     
     var name: String?
+    /// Request to generate-content: profile photo URL.
+    /// Response from generate-content: AI written professional summary (photo moves to `profileImage`).
+    var profile: String?
+    var profileImage: String?
+    var role: String?
     var email: String?
     var phone: String?
     var address: String?
@@ -157,4 +162,20 @@ struct ResumeUploadRequest: Codable {
 
 struct ResumeDeleteReq: Codable {
     let resumeUrl: String?
+}
+
+// MARK: - resume/generate-content
+
+struct GenerateContentRequest: Codable {
+    var context: ResumeContext?
+}
+
+struct GenerateContentResponse: Codable {
+    var status: Bool?
+    var message: String?
+    var data: GenerateContentData?
+}
+
+struct GenerateContentData: Codable {
+    var context: ResumeContext?
 }

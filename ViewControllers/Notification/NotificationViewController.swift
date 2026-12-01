@@ -433,6 +433,7 @@ func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
         else if priority == "p1"{
             
             let vc = SenderEventHomePageViewController(nibName: nil, bundle: nil)
+            vc.applyEventMenuAccess()
             
             vc.view.backgroundColor = UIColor(named: "Principal" )
             vc.eventSegmentName.backgroundColor = UIColor(named: "UnSelector")
@@ -452,6 +453,7 @@ func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
         else if priority == "p2" || priority == "p3" {
             
             let vc = SenderEventHomePageViewController(nibName: nil, bundle: nil)
+            vc.applyEventMenuAccess()
             vc.view.backgroundColor = UIColor(named: "Teaching Staff" )
             vc.eventSegmentName.backgroundColor = UIColor(named: "HodUnSelector")
             vc.eventSegmentName.selectedSegmentTintColor = UIColor(named: "HodSelector")
@@ -474,6 +476,7 @@ func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
             
             
             let vc = SenderEventHomePageViewController(nibName: nil, bundle: nil)
+            vc.applyEventMenuAccess()
             vc.view.backgroundColor = UIColor(named: "univercityColorCod" )
             vc.eventSegmentName.backgroundColor = UIColor(named: "HodUnSelector")
             vc.eventSegmentName.selectedSegmentTintColor = UIColor(named: "HodSelector")

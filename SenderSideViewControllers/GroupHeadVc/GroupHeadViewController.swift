@@ -151,7 +151,9 @@ class GroupHeadViewController: UIViewController,UITableViewDelegate,UITableViewD
     
     var assigmentDate : String!
     
-    var EventTime : String!
+    var EventStartTime : String!
+    var EventEndTime : String!
+    var EventVenueId : String!
     
     var str : [String] = []
     
@@ -3634,7 +3636,9 @@ class GroupHeadViewController: UIViewController,UITableViewDelegate,UITableViewD
         particular.eventbody = discreptionss
         particular.eventdate = DateLabels
         particular.eventvenue = venumtextField
-        particular.eventtime = EventTime
+        particular.venueid = EventVenueId
+        particular.starttime = EventStartTime
+        particular.endtime = EventEndTime
         particular.eventtopic = titlesTextField
         
         particular.processtype = "add"

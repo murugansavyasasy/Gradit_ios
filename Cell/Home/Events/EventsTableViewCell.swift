@@ -71,9 +71,10 @@ class EventsTableViewCell: UITableViewCell, UICollectionViewDelegate, UICollecti
         EventsCollectionViewCell
        
         let circular : UpcomingEventsDashType = EventData[indexPath.row]
-        cell.dateLabel.text = circular.eventdate?.dateFormater()
-        cell.timeLabel.text = circular.eventtime?.dateFormater(input: "HH:mm:ss",output: "hh:mm a")
+        cell.dateLabel.text = circular.eventdate
+        cell.timeLabel.text = circular.eventtime
         cell.eventTopic.text = circular.eventtopic
+        cell.venueLabel.text = circular.venue
         
         let  viewClick = UITapGestureRecognizer(target: self, action: #selector(EventViewVc))
         cell.fullView.addGestureRecognizer(viewClick)
@@ -109,6 +110,7 @@ class EventsTableViewCell: UITableViewCell, UICollectionViewDelegate, UICollecti
         }else if priority == "p1" {
             
             let vc = SenderEventHomePageViewController(nibName: nil, bundle: nil)
+            vc.applyEventMenuAccess()
             let currentController = self.getViewController()
             vc.str = str
             vc.strName = strName
@@ -123,6 +125,7 @@ class EventsTableViewCell: UITableViewCell, UICollectionViewDelegate, UICollecti
         }else if priority == "p3" ||  priority == "p2"  {
             
             let vc = SenderEventHomePageViewController(nibName: nil, bundle: nil)
+            vc.applyEventMenuAccess()
             let currentController = self.getViewController()
             vc.str = str
             vc.strName = strName
@@ -146,6 +149,7 @@ class EventsTableViewCell: UITableViewCell, UICollectionViewDelegate, UICollecti
             currentController?.present(vc, animated: true, completion: nil)
         } else if priority == "p6"{
             let vc =  SenderEventHomePageViewController(nibName: nil, bundle: nil)
+            vc.applyEventMenuAccess()
             let currentController = self.getViewController()
             vc.str = str
             vc.strName = strName

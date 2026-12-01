@@ -1,5 +1,5 @@
 //
-//  MenuPageCVCell.swift
+//  MenuTVCell+Navigation.swift
 //  Vs_GradItCollege
 //
 //  Created by Lakshmanan on 06/08/26.
@@ -7,19 +7,13 @@
 
 import UIKit
 
+/// Icon mapping, colors and tap routing for the home menu grid.
 @available(iOS 16.0, *)
-class MenuPageCVCell: UICollectionViewCell, UICollectionViewDelegate, UICollectionViewDataSource,UICollectionViewDelegateFlowLayout {
+extension MenuTVCell {
 
-    @IBOutlet weak var cv: UICollectionView!
-    
-    var menuList: [menuApiDataDetails] = []
-    var NoticeBoardId = "1"
-    var videoId = "2"
-    var EventId = "3"
-    var communicationId = "4"
-    var imagePdfId = "5"
-    var Assigment = "6"
-    let menuIconMapping: [String: String] = [
+    static let Assigment = "6"
+
+    static let menuIconMapping: [String: String] = [
         
         // MARK: - Common Menus
         
@@ -77,24 +71,6 @@ class MenuPageCVCell: UICollectionViewCell, UICollectionViewDelegate, UICollecti
         "placement_training": "person.2.badge.gearshape.fill"
     ]
     
-    private var priority: String? = UserDefaults.standard.string(forKey: DefaultsKeys.priority)
-    
-    override func awakeFromNib() {
-        super.awakeFromNib()
-        
-        self.priority = UserDefaults.standard.string(forKey: DefaultsKeys.priority)
-        
-        cv.register(UINib(nibName: "MenuCVCell", bundle: nil), forCellWithReuseIdentifier: "MenuCVCell")
-        cv.delegate = self
-        cv.dataSource = self
-    }
-    
-    func configure(with data: [menuApiDataDetails]) {
-        
-        self.menuList = data
-        cv.reloadData()
-    }
-    
     func colorForPriority() -> UIColor? {
         switch priority {
         case "p1":
@@ -112,41 +88,8 @@ class MenuPageCVCell: UICollectionViewCell, UICollectionViewDelegate, UICollecti
         }
     }
     
-    func collectionView(_ collectionView: UICollectionView, numberOfItemsInSection section: Int) -> Int {
-        menuList.count
-    }
-    
-    func collectionView(_ collectionView: UICollectionView, cellForItemAt indexPath: IndexPath) -> UICollectionViewCell {
-        
-        guard let cell = cv.dequeueReusableCell(withReuseIdentifier: "MenuCVCell", for: indexPath) as? MenuCVCell else{
-            return UICollectionViewCell()
-        }
-        
-        let menu = menuList[indexPath.item]
-        
-        cell.menuNameLbl.text = menu.menu_name
-        
-        if let iconName = menuIconMapping[menu.menu_slug] {
-            cell.iconImageview.image = UIImage(systemName: iconName)
-        }else{
-            cell.iconImageview.image = UIImage(named: String(menu.menu_slug))
-        }
-        
-        cell.iconImageview.tintColor = colorForPriority()
-        
-        return cell
-    }
-    
-    
-    
-    func collectionView(_ collectionView: UICollectionView, layout collectionViewLayout: UICollectionViewLayout, sizeForItemAt indexPath: IndexPath) -> CGSize {
-        
-        let width = cv.frame.width/4
-        
-        return CGSize(width: width, height: 110)
-    }
-
-    func collectionView(_ collectionView: UICollectionView, didSelectItemAt indexPath: IndexPath) {
+    /// Opens the screen for the menu at the given index of the full (reordered) menu list.
+    func openMenu(at indexPath: IndexPath) {
                 let currentController = self.getCurrentViewController()
                 guard indexPath.item < menuList.count else { return }
                 let menu = menuList[indexPath.item]
@@ -173,6 +116,9 @@ class MenuPageCVCell: UICollectionViewCell, UICollectionViewDelegate, UICollecti
                         present(vc)
                     } else if slug == "resume_builder" {
                         let vc = ResumeVC(nibName: nil, bundle: nil)
+                        present(vc)
+                    } else if slug == "placement" {
+                        let vc = PlacementMenuViewController(nibName: nil, bundle: nil)
                         present(vc)
                     } else if slug == "placement_events" {
                         let vc = PlacementEventsVC(nibName: nil, bundle: nil)
@@ -360,7 +306,7 @@ class MenuPageCVCell: UICollectionViewCell, UICollectionViewDelegate, UICollecti
                         let vc = SenderAssigmentHomePageViewController(nibName: nil, bundle: nil)
                         vc.is_read_enabled = read
                         vc.is_write_enabled = write
-                        vc.assigmentMenuId = Assigment
+                        vc.assigmentMenuId = Self.Assigment
                         vc.str = str
                         vc.strName = strName
                         vc.view.backgroundColor = UIColor(named: "Principal")
@@ -391,6 +337,9 @@ class MenuPageCVCell: UICollectionViewCell, UICollectionViewDelegate, UICollecti
                         let vc = SenderEventHomePageViewController(nibName: nil, bundle: nil)
                         vc.is_read_enabled = read
                         vc.is_write_enabled = write
+                        vc.approval_required = menu.approval_required
+                        vc.isapprove = menu.isapprove
+                        vc.isrequest = menu.isrequest
                         vc.str = str
                         vc.strName = strName
                         vc.view.backgroundColor = UIColor(named: "Principal")
@@ -512,6 +461,9 @@ class MenuPageCVCell: UICollectionViewCell, UICollectionViewDelegate, UICollecti
                         let vc = SenderEventHomePageViewController(nibName: nil, bundle: nil)
                         vc.is_read_enabled = read
                         vc.is_write_enabled = write
+                        vc.approval_required = menu.approval_required
+                        vc.isapprove = menu.isapprove
+                        vc.isrequest = menu.isrequest
                         vc.str = str
                         vc.strName = strName
                         vc.view.backgroundColor = UIColor(named: "Teaching Staff")
@@ -634,6 +586,9 @@ class MenuPageCVCell: UICollectionViewCell, UICollectionViewDelegate, UICollecti
                         let vc = SenderEventHomePageViewController(nibName: nil, bundle: nil)
                         vc.is_read_enabled = read
                         vc.is_write_enabled = write
+                        vc.approval_required = menu.approval_required
+                        vc.isapprove = menu.isapprove
+                        vc.isrequest = menu.isrequest
                         vc.str = str
                         vc.strName = strName
                         vc.view.backgroundColor = UIColor(named: "univercityColorCod")
@@ -892,6 +847,9 @@ class MenuPageCVCell: UICollectionViewCell, UICollectionViewDelegate, UICollecti
                         vc.strName = strName
                         vc.is_read_enabled = read
                         vc.is_write_enabled = write
+                        vc.approval_required = menu.approval_required
+                        vc.isapprove = menu.isapprove
+                        vc.isrequest = menu.isrequest
                         vc.view.backgroundColor = UIColor(named: "Teaching Staff")
                         vc.eventSegmentName.backgroundColor = UIColor(named: "HodUnSelector")
                         vc.eventSegmentName.selectedSegmentTintColor = UIColor(named: "HodSelector")
@@ -942,5 +900,4 @@ class MenuPageCVCell: UICollectionViewCell, UICollectionViewDelegate, UICollecti
                 }
                 return nil
             }
-
 }

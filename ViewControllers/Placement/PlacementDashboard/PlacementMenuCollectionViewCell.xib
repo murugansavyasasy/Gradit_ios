@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="25408" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="retina6_12" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="25407"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner"/>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <collectionViewCell opaque="NO" multipleTouchEnabled="YES" contentMode="center" reuseIdentifier="PlacementMenuCollectionViewCell" id="Pmc-Cl-001" customClass="PlacementMenuCollectionViewCell" customModule="Gradit" customModuleProvider="target">
+            <rect key="frame" x="0.0" y="0.0" width="170" height="230"/>
+            <autoresizingMask key="autoresizingMask"/>
+            <view key="contentView" opaque="NO" multipleTouchEnabled="YES" contentMode="center">
+                <rect key="frame" x="0.0" y="0.0" width="170" height="230"/>
+                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                <subviews>
+                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Pmc-Cd-001" userLabel="Card View">
+                        <rect key="frame" x="0.0" y="0.0" width="170" height="230"/>
+                        <subviews>
+                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Pmc-Ic-001" userLabel="Icon Circle">
+                                <rect key="frame" x="20" y="20" width="60" height="60"/>
+                                <subviews>
+                                    <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="center" horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="Pmc-Ii-001" userLabel="Icon">
+                                        <rect key="frame" x="16" y="16" width="28" height="28"/>
+                                        <constraints>
+                                            <constraint firstAttribute="width" constant="28" id="Pmc-C01-001"/>
+                                            <constraint firstAttribute="height" constant="28" id="Pmc-C02-001"/>
+                                        </constraints>
+                                    </imageView>
+                                </subviews>
+                                <constraints>
+                                    <constraint firstAttribute="width" constant="60" id="Pmc-C03-001"/>
+                                    <constraint firstAttribute="height" constant="60" id="Pmc-C04-001"/>
+                                    <constraint firstItem="Pmc-Ii-001" firstAttribute="centerX" secondItem="Pmc-Ic-001" secondAttribute="centerX" id="Pmc-C05-001"/>
+                                    <constraint firstItem="Pmc-Ii-001" firstAttribute="centerY" secondItem="Pmc-Ic-001" secondAttribute="centerY" id="Pmc-C06-001"/>
+                                </constraints>
+                            </view>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Name" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Pmc-Nl-001" userLabel="Name Label">
+                                <rect key="frame" x="20" y="96" width="134" height="20.333333333333329"/>
+                                <fontDescription key="fontDescription" type="boldSystem" pointSize="17"/>
+                                <nil key="textColor"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Description" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Pmc-Dl-001" userLabel="Description Label">
+                                <rect key="frame" x="20" y="126.33333333333333" width="134" height="16.666666666666671"/>
+                                <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                                <nil key="textColor"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="center" horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="Pmc-Ai-001" userLabel="Arrow">
+                                <rect key="frame" x="128" y="188" width="22" height="22"/>
+                                <constraints>
+                                    <constraint firstAttribute="width" constant="22" id="Pmc-C07-001"/>
+                                    <constraint firstAttribute="height" constant="22" id="Pmc-C08-001"/>
+                                </constraints>
+                            </imageView>
+                        </subviews>
+                        <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                        <constraints>
+                            <constraint firstItem="Pmc-Ic-001" firstAttribute="top" secondItem="Pmc-Cd-001" secondAttribute="top" constant="20" id="Pmc-C09-001"/>
+                            <constraint firstItem="Pmc-Ic-001" firstAttribute="leading" secondItem="Pmc-Cd-001" secondAttribute="leading" constant="20" id="Pmc-C10-001"/>
+                            <constraint firstItem="Pmc-Nl-001" firstAttribute="top" secondItem="Pmc-Ic-001" secondAttribute="bottom" constant="16" id="Pmc-C11-001"/>
+                            <constraint firstItem="Pmc-Nl-001" firstAttribute="leading" secondItem="Pmc-Cd-001" secondAttribute="leading" constant="20" id="Pmc-C12-001"/>
+                            <constraint firstAttribute="trailing" secondItem="Pmc-Nl-001" secondAttribute="trailing" constant="16" id="Pmc-C13-001"/>
+                            <constraint firstItem="Pmc-Dl-001" firstAttribute="top" secondItem="Pmc-Nl-001" secondAttribute="bottom" constant="10" id="Pmc-C14-001"/>
+                            <constraint firstItem="Pmc-Dl-001" firstAttribute="leading" secondItem="Pmc-Cd-001" secondAttribute="leading" constant="20" id="Pmc-C15-001"/>
+                            <constraint firstAttribute="trailing" secondItem="Pmc-Dl-001" secondAttribute="trailing" constant="16" id="Pmc-C16-001"/>
+                            <constraint firstItem="Pmc-Ai-001" firstAttribute="top" relation="greaterThanOrEqual" secondItem="Pmc-Dl-001" secondAttribute="bottom" constant="12" id="Pmc-C17-001"/>
+                            <constraint firstAttribute="trailing" secondItem="Pmc-Ai-001" secondAttribute="trailing" constant="20" id="Pmc-C18-001"/>
+                            <constraint firstAttribute="bottom" secondItem="Pmc-Ai-001" secondAttribute="bottom" constant="20" id="Pmc-C19-001"/>
+                        </constraints>
+                    </view>
+                </subviews>
+            </view>
+            <viewLayoutGuide key="safeArea" id="Pmc-Sa-001"/>
+            <constraints>
+                <constraint firstItem="Pmc-Cd-001" firstAttribute="top" secondItem="Pmc-Cl-001" secondAttribute="top" id="Pmc-C20-001"/>
+                <constraint firstItem="Pmc-Cd-001" firstAttribute="leading" secondItem="Pmc-Cl-001" secondAttribute="leading" id="Pmc-C21-001"/>
+                <constraint firstAttribute="trailing" secondItem="Pmc-Cd-001" secondAttribute="trailing" id="Pmc-C22-001"/>
+                <constraint firstAttribute="bottom" secondItem="Pmc-Cd-001" secondAttribute="bottom" id="Pmc-C23-001"/>
+            </constraints>
+            <size key="customSize" width="170" height="230"/>
+            <connections>
+                <outlet property="arrowImageView" destination="Pmc-Ai-001" id="Pmc-O01-001"/>
+                <outlet property="cardView" destination="Pmc-Cd-001" id="Pmc-O02-001"/>
+                <outlet property="descriptionLabel" destination="Pmc-Dl-001" id="Pmc-O03-001"/>
+                <outlet property="iconCircleView" destination="Pmc-Ic-001" id="Pmc-O04-001"/>
+                <outlet property="iconImageView" destination="Pmc-Ii-001" id="Pmc-O05-001"/>
+                <outlet property="nameLabel" destination="Pmc-Nl-001" id="Pmc-O06-001"/>
+            </connections>
+            <point key="canvasLocation" x="0.0" y="0.0"/>
+        </collectionViewCell>
+    </objects>
+</document>

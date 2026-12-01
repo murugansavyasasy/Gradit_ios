@@ -64,6 +64,8 @@ class ProfileEditVc: UIViewController, UINavigationControllerDelegate, UIImagePi
     var isEdited = false
     let defaults = UserDefaults.standard
     var memberId : String?
+    /// Called after the profile is saved successfully, with the latest image path.
+    var onProfileUpdated: ((String?) -> Void)?
     
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -355,6 +357,7 @@ class ProfileEditVc: UIViewController, UINavigationControllerDelegate, UIImagePi
                             )
 
                             alert.addAction(UIAlertAction(title: "Ok", style: .default) { _ in
+                                self.onProfileUpdated?(self.AwsIamgePath)
                                 self.dismiss(animated: true)
                             })
 
