@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="25408" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="retina6_1" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="25407"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner"/>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <tableViewCell contentMode="scaleToFill" selectionStyle="none" indentationWidth="10" reuseIdentifier="EventVenueOptionTableViewCell" rowHeight="55" id="vop-cl-001" customClass="EventVenueOptionTableViewCell" customModule="Gradit" customModuleProvider="target">
+            <rect key="frame" x="0.0" y="0.0" width="350" height="55"/>
+            <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+            <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" tableViewCell="vop-cl-001" id="vop-cv-001">
+                <rect key="frame" x="0.0" y="0.0" width="350" height="55"/>
+                <autoresizingMask key="autoresizingMask"/>
+                <subviews>
+                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="vop-dt-001" userLabel="Status Dot">
+                        <rect key="frame" x="14" y="23.5" width="8" height="8"/>
+                        <color key="backgroundColor" red="0.062745098039215685" green="0.72549019607843135" blue="0.50588235294117645" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                        <constraints>
+                            <constraint firstAttribute="height" constant="8" id="vop-dh-001"/>
+                            <constraint firstAttribute="width" constant="8" id="vop-dw-001"/>
+                        </constraints>
+                    </view>
+                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="249" horizontalCompressionResistancePriority="749" text="Main Auditorium (Capacity 800)" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="vop-nm-001" userLabel="Venue Name">
+                        <rect key="frame" x="30" y="20.5" width="306" height="14.5"/>
+                        <fontDescription key="fontDescription" type="system" weight="medium" pointSize="12"/>
+                        <color key="textColor" red="0.20000000000000001" green="0.25490196078431371" blue="0.33333333333333331" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                        <nil key="highlightedColor"/>
+                    </label>
+                </subviews>
+                <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                <constraints>
+                    <constraint firstItem="vop-dt-001" firstAttribute="leading" secondItem="vop-cv-001" secondAttribute="leading" constant="14" id="vop-c01-001"/>
+                    <constraint firstItem="vop-dt-001" firstAttribute="centerY" secondItem="vop-cv-001" secondAttribute="centerY" id="vop-c02-001"/>
+                    <constraint firstItem="vop-nm-001" firstAttribute="leading" secondItem="vop-dt-001" secondAttribute="trailing" constant="8" id="vop-c03-001"/>
+                    <constraint firstItem="vop-nm-001" firstAttribute="centerY" secondItem="vop-cv-001" secondAttribute="centerY" id="vop-c04-001"/>
+                    <constraint firstAttribute="trailing" secondItem="vop-nm-001" secondAttribute="trailing" constant="14" id="vop-c08-001"/>
+                </constraints>
+            </tableViewCellContentView>
+            <connections>
+                <outlet property="statusDotView" destination="vop-dt-001" id="vop-o01-001"/>
+                <outlet property="venueNameLabel" destination="vop-nm-001" id="vop-o03-001"/>
+            </connections>
+            <point key="canvasLocation" x="-7.2463768115942031" y="6.3616071428571423"/>
+        </tableViewCell>
+    </objects>
+</document>

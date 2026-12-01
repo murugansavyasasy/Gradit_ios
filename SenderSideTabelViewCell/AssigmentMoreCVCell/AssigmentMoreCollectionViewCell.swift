@@ -20,6 +20,8 @@ class AssigmentMoreCollectionViewCell: UICollectionViewCell,UICollectionViewDele
     @IBOutlet weak var registerNoStack: UIStackView!
     @IBOutlet weak var nameStack: UIStackView!
     @IBOutlet weak var cvHeight: NSLayoutConstraint!
+    @IBOutlet weak var notEvaluatedStack: UIStackView!
+    @IBOutlet weak var deleteBtn: UIButton!
     
     var menuIdentifier = "MoreImageCCCollectionViewCell"
     var Filepath: [FilepathDataDetails] = [] {
@@ -32,6 +34,7 @@ class AssigmentMoreCollectionViewCell: UICollectionViewCell,UICollectionViewDele
     var stringss : [String] = []
     var assigmentMemberCount : [AssigmentmebCountData] = []
     var main : UIViewController!
+    var onDeleteTapped : (() -> Void)?
     
     override func awakeFromNib() {
         super.awakeFromNib()
@@ -93,6 +96,11 @@ class AssigmentMoreCollectionViewCell: UICollectionViewCell,UICollectionViewDele
             attrs.size = CGSize(width: targetWidth, height: ceil(size.height))
             return attrs
         }
+    
+    @IBAction func deleteAct(_ sender: Any) {
+        onDeleteTapped?()
+    }
+    
     
     func collectionView(_ collectionView: UICollectionView, numberOfItemsInSection section: Int) -> Int {
         

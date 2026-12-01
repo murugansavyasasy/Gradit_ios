@@ -57,7 +57,9 @@ class HodSelectResipenceViewController: UIViewController {
     
     var strName : [String] = []
     
-    var EventTime : String!
+    var EventStartTime : String!
+    var EventEndTime : String!
+    var EventVenueId : String!
     
     var awsArry : [String] = []
     var assigmentHeaderId : String!
@@ -413,7 +415,9 @@ class HodSelectResipenceViewController: UIViewController {
         vc.voiceURl = voiceUrl
         vc.str = str
         vc.strName = strName
-        vc.EventTime = EventTime
+        vc.EventStartTime = EventStartTime
+        vc.EventEndTime = EventEndTime
+        vc.EventVenueId = EventVenueId
         vc.photoArray = photoArray
         vc.pdfData = pdfData
         vc.is_read_enabled = is_read_enabled
@@ -461,8 +465,9 @@ class HodSelectResipenceViewController: UIViewController {
         vc.voiceDuration = voiceDuration
         vc.str = str
         vc.strName = strName
-        vc.EventTime = EventTime
-        
+        vc.EventStartTime = EventStartTime
+        vc.EventEndTime = EventEndTime
+        vc.EventVenueId = EventVenueId
         vc.assigmentDate = assigmentDate
         vc.AssigmentFileType = AssigmentFileType
         vc.pdfData = pdfData
@@ -647,7 +652,9 @@ class HodSelectResipenceViewController: UIViewController {
         particular.eventbody =  discreptionss
         particular.eventdate = eventDate
         particular.eventvenue = venumtextField
-        particular.eventtime = EventTime
+        particular.venueid = EventVenueId
+        particular.starttime = EventStartTime
+        particular.endtime = EventEndTime
         particular.eventtopic = titlesTextField
         particular.processtype = "add"
         particular.collegeid = collegeId

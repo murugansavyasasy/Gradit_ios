@@ -54,6 +54,8 @@ class NewHomescreenVC: UIViewController, CustomTabBarDelegate {
     var str : [String] = []
     var strName : [String] = []
     var MenuRefName :[menuApiDataDetails] = []
+    /// In-progress menu order while the user is editing the menu grid; `nil` when not editing.
+    var menuDraft: [menuApiDataDetails]?
     
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -64,11 +66,14 @@ class NewHomescreenVC: UIViewController, CustomTabBarDelegate {
         registerTableViewCells()
         getDeviceToken()
         loadDashboardAndMenu()
+        addMenuEditingEndTap()
     }
     
     override func viewWillDisappear(_ animated: Bool) {
         super.viewWillDisappear(animated)
         AudioPlayerManager.shared.stop()
+        // Fallback for any navigation that didn't already end menu edit mode.
+        endMenuEditing()
     }
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
@@ -297,12 +302,13 @@ class NewHomescreenVC: UIViewController, CustomTabBarDelegate {
                     MenuRefName.removeAll { menuApiDataDetails in
                         menuApiDataDetails.menu_slug == "home"
                     }
+                    // Apply the user's saved menu order, if any.
+                    MenuRefName = MenuOrderStore.apply(to: MenuRefName)
                     DefaultsKeys.MenuRefName = MenuRefName
+                    menuDraft = nil
                     
-                    for i in MenuRefName{
-                        str.append(i.menu_slug)
-                        strName.append(i.menu_name)
-                    }
+                    str = MenuRefName.map { $0.menu_slug }
+                    strName = MenuRefName.map { $0.menu_name }
                 }
                 
             case .failure(let failure):
@@ -337,6 +343,7 @@ class NewHomescreenVC: UIViewController, CustomTabBarDelegate {
     }
     
     func didTapSideMenu() {
+        endMenuEditing()
         sideMenuView.isHidden.toggle()
     }
     
@@ -451,7 +458,19 @@ extension NewHomescreenVC : UITableViewDelegate, UITableViewDataSource {
                 return UITableViewCell()
             }
             
-            cell.configure(with: MenuRefName)
+            cell.configure(with: MenuRefName, draft: menuDraft)
+            cell.onDraftChanged = { [weak self] draft in
+                self?.menuDraft = draft
+            }
+            cell.onSave = { [weak self] menus in
+                guard let self = self else { return }
+                self.menuDraft = nil
+                self.MenuRefName = menus
+                DefaultsKeys.MenuRefName = menus
+                self.str = menus.map { $0.menu_slug }
+                self.strName = menus.map { $0.menu_name }
+                MenuOrderStore.save(menus)
+            }
             return cell
             
         case "Emergency Notification":
@@ -461,6 +480,7 @@ extension NewHomescreenVC : UITableViewDelegate, UITableViewDataSource {
             }
             cell.configure(Data: dashBoardList.emerSubData)
             cell.onViewAll = { [weak self] in
+                self?.endMenuEditing()
                 self?.RecentNotificationVc()
             }
             return cell
@@ -628,10 +648,12 @@ extension NewHomescreenVC : UITableViewDelegate, UITableViewDataSource {
             return assignmentData.isEmpty ? 0 : 180
             
         case "MenuList":
-            return MenuRefName.count < 9 ? 250 : 370
+            // +40 for the header (title with Edit / Save / Cancel buttons).
+            return MenuRefName.count < 9 ? 290 : 410
             
         case "Emergency Notification":
-            return 290
+            // Without page dots (single notification) the page control is collapsed.
+            return dashBoardList.emerSubData.count <= 1 ? 264 : 290
             
         case "Attendance":
             return CGFloat(200 * attendanceData.count)
@@ -760,10 +782,16 @@ extension NewHomescreenVC : UITableViewDelegate, UITableViewDataSource {
         
         var is_read_enabled = ""
         var is_write_enabled = ""
+        var approval_required = false
+        var isapprove = false
+        var isrequest = false
         
         if let menu = DefaultsKeys.MenuRefName.first(where: { $0.menu_slug == "events" }) {
             is_read_enabled = String(menu.is_read_enabled)
             is_write_enabled = String(menu.is_write_enabled)
+            approval_required = menu.approval_required ?? false
+            isapprove = menu.isapprove ?? false
+            isrequest = menu.isrequest ?? false
         }
         
         switch priority {
@@ -782,6 +810,9 @@ extension NewHomescreenVC : UITableViewDelegate, UITableViewDataSource {
             vc.strName = strName
             vc.is_read_enabled = is_read_enabled
             vc.is_write_enabled = is_write_enabled
+            vc.approval_required = approval_required
+            vc.isapprove = isapprove
+            vc.isrequest = isrequest
             vc.view.backgroundColor = UIColor(named: "Principal")
             vc.eventSegmentName.backgroundColor = UIColor(named: "UnSelector")
             vc.eventSegmentName.selectedSegmentTintColor = UIColor(named: "Selector")
@@ -794,6 +825,9 @@ extension NewHomescreenVC : UITableViewDelegate, UITableViewDataSource {
             vc.strName = strName
             vc.is_read_enabled = is_read_enabled
             vc.is_write_enabled = is_write_enabled
+            vc.approval_required = approval_required
+            vc.isapprove = isapprove
+            vc.isrequest = isrequest
             vc.view.backgroundColor = UIColor(named: "Teaching Staff")
             vc.eventSegmentName.backgroundColor = UIColor(named: "HodUnSelector")
             vc.eventSegmentName.selectedSegmentTintColor = UIColor(named: "HodSelector")
@@ -806,6 +840,9 @@ extension NewHomescreenVC : UITableViewDelegate, UITableViewDataSource {
             vc.strName = strName
             vc.is_read_enabled = is_read_enabled
             vc.is_write_enabled = is_write_enabled
+            vc.approval_required = approval_required
+            vc.isapprove = isapprove
+            vc.isrequest = isrequest
             vc.view.backgroundColor = UIColor(named: "univercityColorCod")
             vc.eventSegmentName.backgroundColor = UIColor(named: "HodUnSelector")
             vc.eventSegmentName.selectedSegmentTintColor = UIColor(named: "HodSelector")
@@ -1263,5 +1300,48 @@ class BackButton: UIButton {
     
     @objc private func backTapped() {
         parentViewController?.dismiss(animated: true)
+    }
+}
+
+
+// MARK: - Menu edit mode
+
+extension NewHomescreenVC: UIGestureRecognizerDelegate {
+    
+    /// Ends menu edit mode (discarding unsaved changes) when the user taps anywhere in the table
+    /// outside the menu cell, e.g. another cell or its "View All". The tap still goes through.
+    func addMenuEditingEndTap() {
+        let tap = UITapGestureRecognizer(target: self, action: #selector(menuEditingEndTapped))
+        tap.cancelsTouchesInView = false
+        tap.delegate = self
+        tv.addGestureRecognizer(tap)
+    }
+    
+    @objc private func menuEditingEndTapped() {
+        endMenuEditing()
+    }
+    
+    /// Leaves menu edit mode without saving.
+    func endMenuEditing() {
+        guard menuDraft != nil else { return }
+        menuDraft = nil
+        for case let cell as MenuTVCell in tv.visibleCells {
+            cell.cancelEditing()
+        }
+    }
+    
+    func gestureRecognizer(_ gestureRecognizer: UIGestureRecognizer, shouldReceive touch: UITouch) -> Bool {
+        guard menuDraft != nil else { return false }
+        // Ignore taps inside the menu cell itself (Save, Cancel, the grid).
+        var view = touch.view
+        while let current = view {
+            if current is MenuTVCell { return false }
+            view = current.superview
+        }
+        return true
+    }
+    
+    func gestureRecognizer(_ gestureRecognizer: UIGestureRecognizer, shouldRecognizeSimultaneouslyWith otherGestureRecognizer: UIGestureRecognizer) -> Bool {
+        true
     }
 }

@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="23504" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="retina6_12" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="23506"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="System colors in document resources" minToolsVersion="11.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner"/>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <tableViewCell opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" selectionStyle="none" indentationWidth="10" reuseIdentifier="CustomizeChipsCell" rowHeight="100" id="Cch-Ce-001" customClass="CustomizeChipsCell" customModule="Gradit" customModuleProvider="target">
+            <rect key="frame" x="0.0" y="0.0" width="393" height="100"/>
+            <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+            <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" tableViewCell="Cch-Ce-001" id="Cch-Cv-002">
+                <rect key="frame" x="0.0" y="0.0" width="393" height="100"/>
+                <autoresizingMask key="autoresizingMask"/>
+                <subviews>
+                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Cch-Cd-003" customClass="ResumeCardView" customModule="Gradit" customModuleProvider="target">
+                        <rect key="frame" x="16" y="0.0" width="361" height="100"/>
+                        <subviews>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Technical skills" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Cch-Gl-004">
+                                <rect key="frame" x="14" y="14" width="333" height="18"/>
+                                <fontDescription key="fontDescription" type="system" weight="medium" pointSize="13"/>
+                                <nil key="textColor"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                            <collectionView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" scrollEnabled="NO" dataMode="none" translatesAutoresizingMaskIntoConstraints="NO" id="Cch-Cl-005">
+                                <rect key="frame" x="14" y="40" width="333" height="46"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="46" id="Cch-k01-a01"/>
+                                </constraints>
+                                <collectionViewFlowLayout key="collectionViewLayout" minimumLineSpacing="8" minimumInteritemSpacing="8" id="Cch-Fl-006">
+                                    <size key="itemSize" width="100" height="34"/>
+                                    <size key="headerReferenceSize" width="0.0" height="0.0"/>
+                                    <size key="footerReferenceSize" width="0.0" height="0.0"/>
+                                    <inset key="sectionInset" minX="0.0" minY="0.0" maxX="0.0" maxY="0.0"/>
+                                </collectionViewFlowLayout>
+                            </collectionView>
+                        </subviews>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="Cch-Gl-004" firstAttribute="top" secondItem="Cch-Cd-003" secondAttribute="top" constant="14" id="Cch-k02-a02"/>
+                            <constraint firstItem="Cch-Gl-004" firstAttribute="leading" secondItem="Cch-Cd-003" secondAttribute="leading" constant="14" id="Cch-k03-a03"/>
+                            <constraint firstAttribute="trailing" secondItem="Cch-Gl-004" secondAttribute="trailing" constant="14" id="Cch-k04-a04"/>
+                            <constraint firstItem="Cch-Cl-005" firstAttribute="top" secondItem="Cch-Gl-004" secondAttribute="bottom" constant="8" id="Cch-k05-a05"/>
+                            <constraint firstItem="Cch-Cl-005" firstAttribute="leading" secondItem="Cch-Cd-003" secondAttribute="leading" constant="14" id="Cch-k06-a06"/>
+                            <constraint firstAttribute="trailing" secondItem="Cch-Cl-005" secondAttribute="trailing" constant="14" id="Cch-k07-a07"/>
+                            <constraint firstAttribute="bottom" secondItem="Cch-Cl-005" secondAttribute="bottom" constant="14" id="Cch-k08-a08"/>
+                        </constraints>
+                    </view>
+                </subviews>
+                <constraints>
+                    <constraint firstItem="Cch-Cd-003" firstAttribute="top" secondItem="Cch-Cv-002" secondAttribute="top" id="Cch-k09-a09"/>
+                    <constraint firstAttribute="bottom" secondItem="Cch-Cd-003" secondAttribute="bottom" id="Cch-k10-a10"/>
+                    <constraint firstItem="Cch-Cd-003" firstAttribute="leading" secondItem="Cch-Cv-002" secondAttribute="leading" constant="16" id="Cch-k11-a11"/>
+                    <constraint firstAttribute="trailing" secondItem="Cch-Cd-003" secondAttribute="trailing" constant="16" id="Cch-k12-a12"/>
+                </constraints>
+            </tableViewCellContentView>
+            <viewLayoutGuide key="safeArea" id="Cch-Sa-007"/>
+            <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+            <connections>
+                <outlet property="CV" destination="Cch-Cl-005" id="Cch-o01-b01"/>
+                <outlet property="CardView" destination="Cch-Cd-003" id="Cch-o02-b02"/>
+                <outlet property="GroupLbl" destination="Cch-Gl-004" id="Cch-o03-b03"/>
+                <outlet property="bottomConstraint" destination="Cch-k08-a08" id="Cch-o04-b04"/>
+                <outlet property="cvHeight" destination="Cch-k01-a01" id="Cch-o05-b05"/>
+                <outlet property="topConstraint" destination="Cch-k02-a02" id="Cch-o06-b06"/>
+            </connections>
+            <point key="canvasLocation" x="139" y="20"/>
+        </tableViewCell>
+    </objects>
+    <resources>
+        <systemColor name="systemBackgroundColor">
+            <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+        </systemColor>
+    </resources>
+</document>

@@ -1,0 +1,254 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="23504" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="retina6_12" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="23506"/>
+        <capability name="Image references" minToolsVersion="12.0"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="System colors in document resources" minToolsVersion="11.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner"/>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <tableViewCell opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" selectionStyle="none" indentationWidth="10" reuseIdentifier="CustomizePersonalInfoCell" rowHeight="460" id="Cpi-Ce-001" customClass="CustomizePersonalInfoCell" customModule="Gradit" customModuleProvider="target">
+            <rect key="frame" x="0.0" y="0.0" width="393" height="460"/>
+            <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+            <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" tableViewCell="Cpi-Ce-001" id="Cpi-Cv-002">
+                <rect key="frame" x="0.0" y="0.0" width="393" height="460"/>
+                <autoresizingMask key="autoresizingMask"/>
+                <subviews>
+                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Cpi-Cd-003" customClass="ResumeCardView" customModule="Gradit" customModuleProvider="target">
+                        <rect key="frame" x="16" y="0.0" width="361" height="460"/>
+                        <subviews>
+                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="14" translatesAutoresizingMaskIntoConstraints="NO" id="Cpi-Ms-004">
+                                <rect key="frame" x="14" y="14" width="333" height="432"/>
+                                <subviews>
+                                    <stackView opaque="NO" contentMode="scaleToFill" alignment="center" spacing="14" translatesAutoresizingMaskIntoConstraints="NO" id="Cpi-Pr-005">
+                                        <rect key="frame" x="0.0" y="0.0" width="333" height="86"/>
+                                        <subviews>
+                                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Cpi-Av-006">
+                                                <rect key="frame" x="0.0" y="7" width="72" height="72"/>
+                                                <subviews>
+                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="PV" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Cpi-In-007">
+                                                        <rect key="frame" x="0.0" y="0.0" width="72" height="72"/>
+                                                        <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="24"/>
+                                                        <nil key="textColor"/>
+                                                        <nil key="highlightedColor"/>
+                                                    </label>
+                                                    <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFill" translatesAutoresizingMaskIntoConstraints="NO" id="Cpi-Pi-008">
+                                                        <rect key="frame" x="0.0" y="0.0" width="72" height="72"/>
+                                                    </imageView>
+                                                    <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" translatesAutoresizingMaskIntoConstraints="NO" id="Cpi-Ea-009">
+                                                        <rect key="frame" x="23" y="23" width="26" height="26"/>
+                                                        <imageReference key="image" image="person" catalog="system"/>
+                                                        <constraints>
+                                                            <constraint firstAttribute="width" constant="26" id="Cpi-k01-a01"/>
+                                                            <constraint firstAttribute="height" constant="26" id="Cpi-k02-a02"/>
+                                                        </constraints>
+                                                    </imageView>
+                                                </subviews>
+                                                <constraints>
+                                                    <constraint firstAttribute="width" constant="72" id="Cpi-k03-a03"/>
+                                                    <constraint firstAttribute="height" constant="72" id="Cpi-k04-a04"/>
+                                                    <constraint firstItem="Cpi-In-007" firstAttribute="top" secondItem="Cpi-Av-006" secondAttribute="top" id="Cpi-k05-a05"/>
+                                                    <constraint firstItem="Cpi-In-007" firstAttribute="leading" secondItem="Cpi-Av-006" secondAttribute="leading" id="Cpi-k06-a06"/>
+                                                    <constraint firstAttribute="trailing" secondItem="Cpi-In-007" secondAttribute="trailing" id="Cpi-k07-a07"/>
+                                                    <constraint firstAttribute="bottom" secondItem="Cpi-In-007" secondAttribute="bottom" id="Cpi-k08-a08"/>
+                                                    <constraint firstItem="Cpi-Pi-008" firstAttribute="top" secondItem="Cpi-Av-006" secondAttribute="top" id="Cpi-k09-a09"/>
+                                                    <constraint firstItem="Cpi-Pi-008" firstAttribute="leading" secondItem="Cpi-Av-006" secondAttribute="leading" id="Cpi-k10-a10"/>
+                                                    <constraint firstAttribute="trailing" secondItem="Cpi-Pi-008" secondAttribute="trailing" id="Cpi-k11-a11"/>
+                                                    <constraint firstAttribute="bottom" secondItem="Cpi-Pi-008" secondAttribute="bottom" id="Cpi-k12-a12"/>
+                                                    <constraint firstItem="Cpi-Ea-009" firstAttribute="centerX" secondItem="Cpi-Av-006" secondAttribute="centerX" id="Cpi-k13-a13"/>
+                                                    <constraint firstItem="Cpi-Ea-009" firstAttribute="centerY" secondItem="Cpi-Av-006" secondAttribute="centerY" id="Cpi-k14-a14"/>
+                                                </constraints>
+                                            </view>
+                                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Cpi-Pp-010">
+                                                <rect key="frame" x="86" y="0.0" width="247" height="86"/>
+                                                <subviews>
+                                                    <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="Cpi-Ps-011">
+                                                        <rect key="frame" x="12" y="12" width="223" height="62"/>
+                                                        <subviews>
+                                                            <stackView opaque="NO" contentMode="scaleToFill" alignment="center" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="Cpi-Sr-012">
+                                                                <rect key="frame" x="0.0" y="0.0" width="223" height="31"/>
+                                                                <subviews>
+                                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="249" verticalHuggingPriority="251" text="Include photo" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Cpi-Il-013">
+                                                                        <rect key="frame" x="0.0" y="5.5" width="166" height="20"/>
+                                                                        <fontDescription key="fontDescription" type="system" weight="medium" pointSize="14"/>
+                                                                        <nil key="textColor"/>
+                                                                        <nil key="highlightedColor"/>
+                                                                    </label>
+                                                                    <switch opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" contentHorizontalAlignment="center" contentVerticalAlignment="center" on="YES" translatesAutoresizingMaskIntoConstraints="NO" id="Cpi-Sw-014">
+                                                                        <rect key="frame" x="174" y="0.0" width="51" height="31"/>
+                                                                        <accessibility key="accessibilityConfiguration" label="Include photo"/>
+                                                                        <connections>
+                                                                            <action selector="PhotoSwitchAct:" destination="Cpi-Ce-001" eventType="valueChanged" id="Cpi-Ac-015"/>
+                                                                        </connections>
+                                                                    </switch>
+                                                                </subviews>
+                                                            </stackView>
+                                                            <stackView opaque="NO" contentMode="scaleToFill" alignment="center" spacing="5" translatesAutoresizingMaskIntoConstraints="NO" id="Cpi-St-016">
+                                                                <rect key="frame" x="0.0" y="39" width="223" height="16"/>
+                                                                <subviews>
+                                                                    <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" translatesAutoresizingMaskIntoConstraints="NO" id="Cpi-Si-017">
+                                                                        <rect key="frame" x="0.0" y="1.5" width="13" height="13"/>
+                                                                        <constraints>
+                                                                            <constraint firstAttribute="width" constant="13" id="Cpi-k15-a15"/>
+                                                                            <constraint firstAttribute="height" constant="13" id="Cpi-k16-a16"/>
+                                                                        </constraints>
+                                                                    </imageView>
+                                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="249" verticalHuggingPriority="251" text="Photo selected" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Cpi-Sl-018">
+                                                                        <rect key="frame" x="18" y="0.0" width="205" height="16"/>
+                                                                        <fontDescription key="fontDescription" type="system" pointSize="12"/>
+                                                                        <nil key="textColor"/>
+                                                                        <nil key="highlightedColor"/>
+                                                                    </label>
+                                                                </subviews>
+                                                            </stackView>
+                                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Upload a photo in your profile to include it." textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Cpi-Hl-019">
+                                                                <rect key="frame" x="0.0" y="63" width="223" height="0.0"/>
+                                                                <fontDescription key="fontDescription" type="system" pointSize="12"/>
+                                                                <nil key="textColor"/>
+                                                                <nil key="highlightedColor"/>
+                                                            </label>
+                                                        </subviews>
+                                                    </stackView>
+                                                </subviews>
+                                                <constraints>
+                                                    <constraint firstItem="Cpi-Ps-011" firstAttribute="top" secondItem="Cpi-Pp-010" secondAttribute="top" constant="12" id="Cpi-k17-a17"/>
+                                                    <constraint firstItem="Cpi-Ps-011" firstAttribute="leading" secondItem="Cpi-Pp-010" secondAttribute="leading" constant="12" id="Cpi-k18-a18"/>
+                                                    <constraint firstAttribute="trailing" secondItem="Cpi-Ps-011" secondAttribute="trailing" constant="12" id="Cpi-k19-a19"/>
+                                                    <constraint firstAttribute="bottom" secondItem="Cpi-Ps-011" secondAttribute="bottom" constant="12" id="Cpi-k20-a20"/>
+                                                </constraints>
+                                            </view>
+                                        </subviews>
+                                    </stackView>
+                                    <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="6" translatesAutoresizingMaskIntoConstraints="NO" id="Cpi-Nf-020">
+                                        <rect key="frame" x="0.0" y="100" width="333" height="68"/>
+                                        <subviews>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Full name" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Cpi-Nl-021">
+                                                <rect key="frame" x="0.0" y="0.0" width="333" height="18"/>
+                                                <fontDescription key="fontDescription" type="system" weight="medium" pointSize="13"/>
+                                                <nil key="textColor"/>
+                                                <nil key="highlightedColor"/>
+                                            </label>
+                                            <textField opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="Cpi-Nt-022">
+                                                <rect key="frame" x="0.0" y="24" width="333" height="44"/>
+                                                <constraints>
+                                                    <constraint firstAttribute="height" constant="44" id="Cpi-k21-a21"/>
+                                                </constraints>
+                                                <fontDescription key="fontDescription" type="system" pointSize="15"/>
+                                                <textInputTraits key="textInputTraits" autocapitalizationType="words" textContentType="name"/>
+                                            </textField>
+                                        </subviews>
+                                    </stackView>
+                                    <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="6" translatesAutoresizingMaskIntoConstraints="NO" id="Cpi-Ef-023">
+                                        <rect key="frame" x="0.0" y="182" width="333" height="68"/>
+                                        <subviews>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Email address" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Cpi-El-024">
+                                                <rect key="frame" x="0.0" y="0.0" width="333" height="18"/>
+                                                <fontDescription key="fontDescription" type="system" weight="medium" pointSize="13"/>
+                                                <nil key="textColor"/>
+                                                <nil key="highlightedColor"/>
+                                            </label>
+                                            <textField opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="Cpi-Et-025">
+                                                <rect key="frame" x="0.0" y="24" width="333" height="44"/>
+                                                <constraints>
+                                                    <constraint firstAttribute="height" constant="44" id="Cpi-k22-a22"/>
+                                                </constraints>
+                                                <fontDescription key="fontDescription" type="system" pointSize="15"/>
+                                                <textInputTraits key="textInputTraits" autocorrectionType="no" spellCheckingType="no" keyboardType="emailAddress" textContentType="email"/>
+                                            </textField>
+                                        </subviews>
+                                    </stackView>
+                                    <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="6" translatesAutoresizingMaskIntoConstraints="NO" id="Cpi-Pf-026">
+                                        <rect key="frame" x="0.0" y="264" width="333" height="68"/>
+                                        <subviews>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Phone number" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Cpi-Pl-027">
+                                                <rect key="frame" x="0.0" y="0.0" width="333" height="18"/>
+                                                <fontDescription key="fontDescription" type="system" weight="medium" pointSize="13"/>
+                                                <nil key="textColor"/>
+                                                <nil key="highlightedColor"/>
+                                            </label>
+                                            <textField opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="Cpi-Pt-028">
+                                                <rect key="frame" x="0.0" y="24" width="333" height="44"/>
+                                                <constraints>
+                                                    <constraint firstAttribute="height" constant="44" id="Cpi-k23-a23"/>
+                                                </constraints>
+                                                <fontDescription key="fontDescription" type="system" pointSize="15"/>
+                                                <textInputTraits key="textInputTraits" keyboardType="phonePad" textContentType="tel"/>
+                                            </textField>
+                                        </subviews>
+                                    </stackView>
+                                    <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="6" translatesAutoresizingMaskIntoConstraints="NO" id="Cpi-Af-029">
+                                        <rect key="frame" x="0.0" y="346" width="333" height="86"/>
+                                        <subviews>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Address" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Cpi-Al-030">
+                                                <rect key="frame" x="0.0" y="0.0" width="333" height="18"/>
+                                                <fontDescription key="fontDescription" type="system" weight="medium" pointSize="13"/>
+                                                <nil key="textColor"/>
+                                                <nil key="highlightedColor"/>
+                                            </label>
+                                            <textView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" scrollEnabled="NO" textAlignment="natural" translatesAutoresizingMaskIntoConstraints="NO" id="Cpi-At-031">
+                                                <rect key="frame" x="0.0" y="24" width="333" height="62"/>
+                                                <constraints>
+                                                    <constraint firstAttribute="height" relation="greaterThanOrEqual" constant="62" id="Cpi-k24-a24"/>
+                                                </constraints>
+                                                <fontDescription key="fontDescription" type="system" pointSize="15"/>
+                                                <textInputTraits key="textInputTraits" autocapitalizationType="sentences"/>
+                                            </textView>
+                                        </subviews>
+                                    </stackView>
+                                </subviews>
+                            </stackView>
+                        </subviews>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="Cpi-Ms-004" firstAttribute="top" secondItem="Cpi-Cd-003" secondAttribute="top" constant="14" id="Cpi-k25-a25"/>
+                            <constraint firstItem="Cpi-Ms-004" firstAttribute="leading" secondItem="Cpi-Cd-003" secondAttribute="leading" constant="14" id="Cpi-k26-a26"/>
+                            <constraint firstAttribute="trailing" secondItem="Cpi-Ms-004" secondAttribute="trailing" constant="14" id="Cpi-k27-a27"/>
+                            <constraint firstAttribute="bottom" secondItem="Cpi-Ms-004" secondAttribute="bottom" constant="14" id="Cpi-k28-a28"/>
+                        </constraints>
+                    </view>
+                </subviews>
+                <constraints>
+                    <constraint firstItem="Cpi-Cd-003" firstAttribute="top" secondItem="Cpi-Cv-002" secondAttribute="top" id="Cpi-k29-a29"/>
+                    <constraint firstAttribute="bottom" secondItem="Cpi-Cd-003" secondAttribute="bottom" id="Cpi-k30-a30"/>
+                    <constraint firstItem="Cpi-Cd-003" firstAttribute="leading" secondItem="Cpi-Cv-002" secondAttribute="leading" constant="16" id="Cpi-k31-a31"/>
+                    <constraint firstAttribute="trailing" secondItem="Cpi-Cd-003" secondAttribute="trailing" constant="16" id="Cpi-k32-a32"/>
+                </constraints>
+            </tableViewCellContentView>
+            <viewLayoutGuide key="safeArea" id="Cpi-Sa-032"/>
+            <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+            <connections>
+                <outlet property="AddressTV" destination="Cpi-At-031" id="Cpi-o01-b01"/>
+                <outlet property="AddressTitleLbl" destination="Cpi-Al-030" id="Cpi-o02-b02"/>
+                <outlet property="AvatarView" destination="Cpi-Av-006" id="Cpi-o03-b03"/>
+                <outlet property="CardView" destination="Cpi-Cd-003" id="Cpi-o04-b04"/>
+                <outlet property="EmailTF" destination="Cpi-Et-025" id="Cpi-o05-b05"/>
+                <outlet property="EmailTitleLbl" destination="Cpi-El-024" id="Cpi-o06-b06"/>
+                <outlet property="EmptyAvatarImg" destination="Cpi-Ea-009" id="Cpi-o07-b07"/>
+                <outlet property="HintLbl" destination="Cpi-Hl-019" id="Cpi-o08-b08"/>
+                <outlet property="IncludePhotoLbl" destination="Cpi-Il-013" id="Cpi-o09-b09"/>
+                <outlet property="InitialsLbl" destination="Cpi-In-007" id="Cpi-o10-b10"/>
+                <outlet property="NameTF" destination="Cpi-Nt-022" id="Cpi-o11-b11"/>
+                <outlet property="NameTitleLbl" destination="Cpi-Nl-021" id="Cpi-o12-b12"/>
+                <outlet property="PhoneTF" destination="Cpi-Pt-028" id="Cpi-o13-b13"/>
+                <outlet property="PhoneTitleLbl" destination="Cpi-Pl-027" id="Cpi-o14-b14"/>
+                <outlet property="PhotoPanel" destination="Cpi-Pp-010" id="Cpi-o15-b15"/>
+                <outlet property="PhotoSwitch" destination="Cpi-Sw-014" id="Cpi-o16-b16"/>
+                <outlet property="ProfileImg" destination="Cpi-Pi-008" id="Cpi-o17-b17"/>
+                <outlet property="StatusIcon" destination="Cpi-Si-017" id="Cpi-o18-b18"/>
+                <outlet property="StatusLbl" destination="Cpi-Sl-018" id="Cpi-o19-b19"/>
+            </connections>
+            <point key="canvasLocation" x="139" y="20"/>
+        </tableViewCell>
+    </objects>
+    <resources>
+        <image name="person" catalog="system" width="128" height="121"/>
+        <systemColor name="systemBackgroundColor">
+            <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+        </systemColor>
+    </resources>
+</document>

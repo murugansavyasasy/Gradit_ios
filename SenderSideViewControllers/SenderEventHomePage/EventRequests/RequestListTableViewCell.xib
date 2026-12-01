@@ -1,0 +1,431 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="25408" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="retina6_1" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="25407"/>
+        <capability name="System colors in document resources" minToolsVersion="11.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner"/>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <tableViewCell contentMode="scaleToFill" selectionStyle="none" indentationWidth="10" reuseIdentifier="RequestListTableViewCell" rowHeight="420" id="rlc-cl-001" customClass="RequestListTableViewCell" customModule="Gradit" customModuleProvider="target">
+            <rect key="frame" x="0.0" y="0.0" width="414" height="420"/>
+            <autoresizingMask key="autoresizingMask"/>
+            <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" tableViewCell="rlc-cl-001" id="rlc-cv-001">
+                <rect key="frame" x="0.0" y="0.0" width="414" height="420"/>
+                <autoresizingMask key="autoresizingMask"/>
+                <subviews>
+                    <view clipsSubviews="YES" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="rlc-cd-001" userLabel="Card View">
+                        <rect key="frame" x="16" y="6" width="382" height="408"/>
+                        <subviews>
+                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="rlc-sp-001" userLabel="Status Strip">
+                                <rect key="frame" x="0.0" y="0.0" width="4" height="408"/>
+                                <color key="backgroundColor" systemColor="systemRedColor"/>
+                                <constraints>
+                                    <constraint firstAttribute="width" constant="4" id="rlc-c01-001"/>
+                                </constraints>
+                            </view>
+                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="10" translatesAutoresizingMaskIntoConstraints="NO" id="rlc-ms-001" userLabel="Main Stack">
+                                <rect key="frame" x="20" y="16" width="346" height="378"/>
+                                <subviews>
+                                    <stackView opaque="NO" contentMode="scaleToFill" alignment="top" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="rlc-hs-001" userLabel="Header Stack">
+                                        <rect key="frame" x="0.0" y="0.0" width="346" height="28"/>
+                                        <subviews>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="249" verticalHuggingPriority="251" horizontalCompressionResistancePriority="749" text="Request title" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="rlc-tl-001" userLabel="Title Label">
+                                                <rect key="frame" x="0.0" y="0.0" width="310" height="20.5"/>
+                                                <fontDescription key="fontDescription" type="boldSystem" pointSize="17"/>
+                                                <color key="textColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                                <nil key="highlightedColor"/>
+                                            </label>
+                                            <button opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="251" horizontalCompressionResistancePriority="751" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="rlc-mb-001" userLabel="More Button">
+                                                <rect key="frame" x="318" y="0.0" width="28" height="28"/>
+                                                <constraints>
+                                                    <constraint firstAttribute="width" constant="28" id="rlc-c02-001"/>
+                                                    <constraint firstAttribute="height" constant="28" id="rlc-c03-001"/>
+                                                </constraints>
+                                                <state key="normal">
+                                                    <color key="titleColor" systemColor="tintColor"/>
+                                                </state>
+                                            </button>
+                                        </subviews>
+                                    </stackView>
+                                    <view contentMode="scaleToFill" ambiguous="YES" translatesAutoresizingMaskIntoConstraints="NO" id="rlc-br-001" userLabel="Badge Row">
+                                        <rect key="frame" x="0.0" y="38" width="346" height="24"/>
+                                        <subviews>
+                                            <view contentMode="scaleToFill" ambiguous="YES" translatesAutoresizingMaskIntoConstraints="NO" id="rlc-bv-001" userLabel="Status Badge">
+                                                <rect key="frame" x="0.0" y="0.0" width="163" height="24"/>
+                                                <subviews>
+                                                    <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" ambiguous="YES" translatesAutoresizingMaskIntoConstraints="NO" id="rlc-bi-001" userLabel="Badge Icon">
+                                                        <rect key="frame" x="8" y="5.5" width="13" height="13"/>
+                                                        <constraints>
+                                                            <constraint firstAttribute="width" constant="13" id="rlc-c04-001"/>
+                                                            <constraint firstAttribute="height" constant="13" id="rlc-c05-001"/>
+                                                        </constraints>
+                                                    </imageView>
+                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" ambiguous="YES" text="Waiting for approval" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="rlc-bl-001" userLabel="Badge Label">
+                                                        <rect key="frame" x="26" y="4" width="127" height="16"/>
+                                                        <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="13"/>
+                                                        <color key="textColor" white="0.29999999999999999" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                                        <nil key="highlightedColor"/>
+                                                    </label>
+                                                </subviews>
+                                                <constraints>
+                                                    <constraint firstItem="rlc-bi-001" firstAttribute="leading" secondItem="rlc-bv-001" secondAttribute="leading" constant="8" id="rlc-c06-001"/>
+                                                    <constraint firstItem="rlc-bi-001" firstAttribute="centerY" secondItem="rlc-bv-001" secondAttribute="centerY" id="rlc-c07-001"/>
+                                                    <constraint firstItem="rlc-bl-001" firstAttribute="leading" secondItem="rlc-bi-001" secondAttribute="trailing" constant="5" id="rlc-c08-001"/>
+                                                    <constraint firstAttribute="trailing" secondItem="rlc-bl-001" secondAttribute="trailing" constant="10" id="rlc-c09-001"/>
+                                                    <constraint firstItem="rlc-bl-001" firstAttribute="top" secondItem="rlc-bv-001" secondAttribute="top" constant="4" id="rlc-c10-001"/>
+                                                    <constraint firstAttribute="bottom" secondItem="rlc-bl-001" secondAttribute="bottom" constant="4" id="rlc-c11-001"/>
+                                                </constraints>
+                                            </view>
+                                        </subviews>
+                                        <constraints>
+                                            <constraint firstItem="rlc-bv-001" firstAttribute="leading" secondItem="rlc-br-001" secondAttribute="leading" id="rlc-c12-001"/>
+                                            <constraint firstItem="rlc-bv-001" firstAttribute="top" secondItem="rlc-br-001" secondAttribute="top" id="rlc-c13-001"/>
+                                            <constraint firstAttribute="bottom" secondItem="rlc-bv-001" secondAttribute="bottom" id="rlc-c14-001"/>
+                                            <constraint firstAttribute="trailing" relation="greaterThanOrEqual" secondItem="rlc-bv-001" secondAttribute="trailing" id="rlc-c15-001"/>
+                                        </constraints>
+                                    </view>
+                                    <stackView opaque="NO" contentMode="scaleToFill" ambiguous="YES" distribution="fillEqually" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="rlc-dt-001" userLabel="Date Time Stack">
+                                        <rect key="frame" x="0.0" y="72" width="346" height="16"/>
+                                        <subviews>
+                                            <stackView opaque="NO" contentMode="scaleToFill" alignment="center" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="rlc-ds-001" userLabel="Date Stack">
+                                                <rect key="frame" x="0.0" y="0.0" width="167" height="16"/>
+                                                <subviews>
+                                                    <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="rlc-di-001" userLabel="Date Icon">
+                                                        <rect key="frame" x="0.0" y="0.0" width="16" height="16"/>
+                                                        <constraints>
+                                                            <constraint firstAttribute="width" constant="16" id="rlc-c16-001"/>
+                                                            <constraint firstAttribute="height" constant="16" id="rlc-c17-001"/>
+                                                        </constraints>
+                                                    </imageView>
+                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="249" verticalHuggingPriority="251" text="Wed, 18 Nov 2026" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" minimumScaleFactor="0.80000000000000004" translatesAutoresizingMaskIntoConstraints="NO" id="rlc-dl-001" userLabel="Date Label">
+                                                        <rect key="frame" x="24" y="0.0" width="143" height="16"/>
+                                                        <fontDescription key="fontDescription" type="system" weight="medium" pointSize="14"/>
+                                                        <color key="textColor" white="0.20000000000000001" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                                        <nil key="highlightedColor"/>
+                                                    </label>
+                                                </subviews>
+                                            </stackView>
+                                            <stackView opaque="NO" contentMode="scaleToFill" alignment="center" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="rlc-ts-001" userLabel="Time Stack">
+                                                <rect key="frame" x="179" y="0.0" width="167" height="16"/>
+                                                <subviews>
+                                                    <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="rlc-ti-001" userLabel="Time Icon">
+                                                        <rect key="frame" x="0.0" y="0.0" width="16" height="16"/>
+                                                        <constraints>
+                                                            <constraint firstAttribute="width" constant="16" id="rlc-c18-001"/>
+                                                            <constraint firstAttribute="height" constant="16" id="rlc-c19-001"/>
+                                                        </constraints>
+                                                    </imageView>
+                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="249" verticalHuggingPriority="251" text="2:00 PM - 4:00 PM" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" minimumScaleFactor="0.80000000000000004" translatesAutoresizingMaskIntoConstraints="NO" id="rlc-tm-001" userLabel="Time Label">
+                                                        <rect key="frame" x="24" y="0.0" width="143" height="16"/>
+                                                        <fontDescription key="fontDescription" type="system" weight="medium" pointSize="14"/>
+                                                        <color key="textColor" white="0.20000000000000001" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                                        <nil key="highlightedColor"/>
+                                                    </label>
+                                                </subviews>
+                                            </stackView>
+                                        </subviews>
+                                    </stackView>
+                                    <stackView opaque="NO" contentMode="scaleToFill" ambiguous="YES" alignment="center" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="rlc-vs-001" userLabel="Venue Stack">
+                                        <rect key="frame" x="0.0" y="98" width="346" height="16"/>
+                                        <subviews>
+                                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="rlc-pi-001" userLabel="Pin Icon">
+                                                <rect key="frame" x="0.0" y="0.0" width="16" height="16"/>
+                                                <constraints>
+                                                    <constraint firstAttribute="width" constant="16" id="rlc-c20-001"/>
+                                                    <constraint firstAttribute="height" constant="16" id="rlc-c21-001"/>
+                                                </constraints>
+                                            </imageView>
+                                            <view contentMode="scaleToFill" horizontalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="rlc-vd-001" userLabel="Venue Color Dot">
+                                                <rect key="frame" x="24" y="3" width="10" height="10"/>
+                                                <color key="backgroundColor" red="0.85999999999999999" green="0.14999999999999999" blue="0.14999999999999999" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                                <constraints>
+                                                    <constraint firstAttribute="width" constant="10" id="rlc-c22-001"/>
+                                                    <constraint firstAttribute="height" constant="10" id="rlc-c23-001"/>
+                                                </constraints>
+                                            </view>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="249" verticalHuggingPriority="251" horizontalCompressionResistancePriority="749" text="Seminar Hall, Ramanujam Block" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="rlc-vl-001" userLabel="Venue Label">
+                                                <rect key="frame" x="42" y="0.0" width="304" height="16"/>
+                                                <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                                                <color key="textColor" white="0.20000000000000001" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                                <nil key="highlightedColor"/>
+                                            </label>
+                                        </subviews>
+                                    </stackView>
+                                    <stackView opaque="NO" contentMode="scaleToFill" ambiguous="YES" axis="vertical" alignment="top" spacing="4" translatesAutoresizingMaskIntoConstraints="NO" id="rlc-de-001" userLabel="Description Stack">
+                                        <rect key="frame" x="0.0" y="124" width="346" height="4"/>
+                                        <subviews>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" verticalHuggingPriority="251" ambiguous="YES" text="Description" lineBreakMode="tailTruncation" numberOfLines="2" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="rlc-dc-001" userLabel="Description Label">
+                                                <rect key="frame" x="0.0" y="0.0" width="74" height="0.0"/>
+                                                <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                                                <color key="textColor" white="0.40000000000000002" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                                <nil key="highlightedColor"/>
+                                            </label>
+                                            <button opaque="NO" contentMode="scaleToFill" ambiguous="YES" contentHorizontalAlignment="leading" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="rlc-rm-001" userLabel="Read More Button">
+                                                <rect key="frame" x="0.0" y="4" width="74" height="0.0"/>
+                                                <fontDescription key="fontDescription" type="boldSystem" pointSize="14"/>
+                                                <state key="normal" title="Read more"/>
+                                                <connections>
+                                                    <action selector="readMoreTapped:" destination="rlc-cl-001" eventType="touchUpInside" id="rlc-a01-001"/>
+                                                </connections>
+                                            </button>
+                                        </subviews>
+                                    </stackView>
+                                    <view contentMode="scaleToFill" ambiguous="YES" translatesAutoresizingMaskIntoConstraints="NO" id="rlc-si-001" userLabel="Status Info View">
+                                        <rect key="frame" x="0.0" y="138" width="346" height="119"/>
+                                        <subviews>
+                                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" translatesAutoresizingMaskIntoConstraints="NO" id="rlc-sc-001" userLabel="Status Info Icon">
+                                                <rect key="frame" x="14" y="13" width="18" height="18"/>
+                                                <constraints>
+                                                    <constraint firstAttribute="width" constant="18" id="rlc-c24-001"/>
+                                                    <constraint firstAttribute="height" constant="18" id="rlc-c25-001"/>
+                                                </constraints>
+                                            </imageView>
+                                            <stackView opaque="NO" contentMode="scaleToFill" ambiguous="YES" axis="vertical" spacing="6" translatesAutoresizingMaskIntoConstraints="NO" id="rlc-is-001" userLabel="Info Stack">
+                                                <rect key="frame" x="42" y="12" width="290" height="95"/>
+                                                <subviews>
+                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" verticalHuggingPriority="251" ambiguous="YES" text="Event message" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="rlc-ml-001" userLabel="Message Label">
+                                                        <rect key="frame" x="0.0" y="0.0" width="290" height="17"/>
+                                                        <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="14"/>
+                                                        <nil key="textColor"/>
+                                                        <nil key="highlightedColor"/>
+                                                    </label>
+                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" verticalHuggingPriority="251" ambiguous="YES" text="Decision" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="rlc-dn-001" userLabel="Decision Label">
+                                                        <rect key="frame" x="0.0" y="23" width="290" height="14"/>
+                                                        <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                                                        <color key="textColor" white="0.20000000000000001" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                                        <nil key="highlightedColor"/>
+                                                    </label>
+                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" verticalHuggingPriority="251" ambiguous="YES" text="Conflict" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="rlc-cf-001" userLabel="Conflict Label">
+                                                        <rect key="frame" x="0.0" y="43" width="290" height="0.0"/>
+                                                        <fontDescription key="fontDescription" type="system" weight="medium" pointSize="13"/>
+                                                        <color key="textColor" red="0.84999999999999998" green="0.46999999999999997" blue="0.02" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                                        <nil key="highlightedColor"/>
+                                                    </label>
+                                                    <stackView opaque="NO" contentMode="scaleToFill" ambiguous="YES" axis="vertical" spacing="6" translatesAutoresizingMaskIntoConstraints="NO" id="rlc-rs-001" userLabel="Reason Stack">
+                                                        <rect key="frame" x="0.0" y="49" width="290" height="46"/>
+                                                        <subviews>
+                                                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="rlc-rp-001" userLabel="Reason Separator">
+                                                                <rect key="frame" x="0.0" y="0.0" width="290" height="1"/>
+                                                                <color key="backgroundColor" white="0.84999999999999998" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                                                <constraints>
+                                                                    <constraint firstAttribute="height" constant="1" id="rlc-c26-001"/>
+                                                                </constraints>
+                                                            </view>
+                                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" verticalHuggingPriority="251" ambiguous="YES" text="Reason" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="rlc-rt-001" userLabel="Reason Title Label">
+                                                                <rect key="frame" x="0.0" y="7" width="290" height="0.0"/>
+                                                                <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="13"/>
+                                                                <color key="textColor" white="0.20000000000000001" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                                                <nil key="highlightedColor"/>
+                                                            </label>
+                                                            <view contentMode="scaleToFill" ambiguous="YES" translatesAutoresizingMaskIntoConstraints="NO" id="rlc-rx-001" userLabel="Reason Box">
+                                                                <rect key="frame" x="0.0" y="13" width="290" height="33"/>
+                                                                <subviews>
+                                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" verticalHuggingPriority="251" ambiguous="YES" text="Remarks" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="rlc-rl-001" userLabel="Reason Label">
+                                                                        <rect key="frame" x="10" y="8" width="270" height="31"/>
+                                                                        <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                                                                        <color key="textColor" white="0.20000000000000001" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                                                        <nil key="highlightedColor"/>
+                                                                    </label>
+                                                                </subviews>
+                                                                <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                                                <constraints>
+                                                                    <constraint firstItem="rlc-rl-001" firstAttribute="top" secondItem="rlc-rx-001" secondAttribute="top" constant="8" id="rlc-c27-001"/>
+                                                                    <constraint firstAttribute="bottom" secondItem="rlc-rl-001" secondAttribute="bottom" constant="8" id="rlc-c28-001"/>
+                                                                    <constraint firstItem="rlc-rl-001" firstAttribute="leading" secondItem="rlc-rx-001" secondAttribute="leading" constant="10" id="rlc-c29-001"/>
+                                                                    <constraint firstAttribute="trailing" secondItem="rlc-rl-001" secondAttribute="trailing" constant="10" id="rlc-c30-001"/>
+                                                                </constraints>
+                                                            </view>
+                                                        </subviews>
+                                                    </stackView>
+                                                </subviews>
+                                            </stackView>
+                                        </subviews>
+                                        <constraints>
+                                            <constraint firstItem="rlc-sc-001" firstAttribute="leading" secondItem="rlc-si-001" secondAttribute="leading" constant="14" id="rlc-c31-001"/>
+                                            <constraint firstItem="rlc-sc-001" firstAttribute="top" secondItem="rlc-si-001" secondAttribute="top" constant="13" id="rlc-c32-001"/>
+                                            <constraint firstItem="rlc-is-001" firstAttribute="leading" secondItem="rlc-sc-001" secondAttribute="trailing" constant="10" id="rlc-c33-001"/>
+                                            <constraint firstItem="rlc-is-001" firstAttribute="top" secondItem="rlc-si-001" secondAttribute="top" constant="12" id="rlc-c34-001"/>
+                                            <constraint firstAttribute="trailing" secondItem="rlc-is-001" secondAttribute="trailing" constant="14" id="rlc-c35-001"/>
+                                            <constraint firstAttribute="bottom" secondItem="rlc-is-001" secondAttribute="bottom" constant="12" id="rlc-c36-001"/>
+                                            <constraint firstAttribute="bottom" relation="greaterThanOrEqual" secondItem="rlc-sc-001" secondAttribute="bottom" constant="12" id="rlc-c37-001"/>
+                                        </constraints>
+                                    </view>
+                                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="rlc-rv-001" userLabel="Requester View">
+                                        <rect key="frame" x="0.0" y="267" width="346" height="45"/>
+                                        <subviews>
+                                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="rlc-rvs-001" userLabel="Requester Separator">
+                                                <rect key="frame" x="0.0" y="0.0" width="346" height="1"/>
+                                                <color key="backgroundColor" red="0.88627450980392153" green="0.90980392156862744" blue="0.94117647058823528" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                                <constraints>
+                                                    <constraint firstAttribute="height" constant="1" id="rlc-c50-001"/>
+                                                </constraints>
+                                            </view>
+                                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="rlc-av-001" userLabel="Requester Avatar">
+                                                <rect key="frame" x="0.0" y="13" width="32" height="32"/>
+                                                <subviews>
+                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="SS" textAlignment="center" lineBreakMode="clip" baselineAdjustment="alignBaselines" minimumScaleFactor="0.69999999999999996" translatesAutoresizingMaskIntoConstraints="NO" id="rlc-ai-001" userLabel="Requester Initials">
+                                                        <rect key="frame" x="4" y="9" width="24" height="14.5"/>
+                                                        <fontDescription key="fontDescription" type="boldSystem" pointSize="12"/>
+                                                        <color key="textColor" red="0.054901960784313725" green="0.41568627450980394" blue="0.52549019607843139" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                                        <nil key="highlightedColor"/>
+                                                    </label>
+                                                </subviews>
+                                                <color key="backgroundColor" red="0.90196078431372551" green="0.95686274509803926" blue="0.96862745098039216" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                                <constraints>
+                                                    <constraint firstAttribute="width" constant="32" id="rlc-c51-001"/>
+                                                    <constraint firstAttribute="height" constant="32" id="rlc-c52-001"/>
+                                                    <constraint firstItem="rlc-ai-001" firstAttribute="centerX" secondItem="rlc-av-001" secondAttribute="centerX" id="rlc-c53-001"/>
+                                                    <constraint firstItem="rlc-ai-001" firstAttribute="centerY" secondItem="rlc-av-001" secondAttribute="centerY" id="rlc-c54-001"/>
+                                                    <constraint firstItem="rlc-ai-001" firstAttribute="leading" secondItem="rlc-av-001" secondAttribute="leading" constant="4" id="rlc-c55-001"/>
+                                                    <constraint firstAttribute="trailing" secondItem="rlc-ai-001" secondAttribute="trailing" constant="4" id="rlc-c56-001"/>
+                                                </constraints>
+                                            </view>
+                                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="1" translatesAutoresizingMaskIntoConstraints="NO" id="rlc-rk-001" userLabel="Requester Text Stack">
+                                                <rect key="frame" x="42" y="13" width="304" height="32"/>
+                                                <subviews>
+                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" verticalHuggingPriority="251" ambiguous="YES" text="Requested by" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="rlc-rn-001" userLabel="Requester Name">
+                                                        <rect key="frame" x="0.0" y="0.0" width="304" height="17"/>
+                                                        <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="14"/>
+                                                        <color key="textColor" white="0.10000000000000001" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                                        <nil key="highlightedColor"/>
+                                                    </label>
+                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" verticalHuggingPriority="251" ambiguous="YES" text="Department" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="rlc-rd-001" userLabel="Requester Department">
+                                                        <rect key="frame" x="0.0" y="18" width="304" height="14"/>
+                                                        <fontDescription key="fontDescription" type="system" pointSize="13"/>
+                                                        <color key="textColor" white="0.45000000000000001" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                                        <nil key="highlightedColor"/>
+                                                    </label>
+                                                </subviews>
+                                            </stackView>
+                                        </subviews>
+                                        <constraints>
+                                            <constraint firstItem="rlc-rvs-001" firstAttribute="top" secondItem="rlc-rv-001" secondAttribute="top" id="rlc-c57-001"/>
+                                            <constraint firstItem="rlc-rvs-001" firstAttribute="leading" secondItem="rlc-rv-001" secondAttribute="leading" id="rlc-c58-001"/>
+                                            <constraint firstAttribute="trailing" secondItem="rlc-rvs-001" secondAttribute="trailing" id="rlc-c59-001"/>
+                                            <constraint firstItem="rlc-av-001" firstAttribute="top" secondItem="rlc-rvs-001" secondAttribute="bottom" constant="12" id="rlc-c60-001"/>
+                                            <constraint firstItem="rlc-av-001" firstAttribute="leading" secondItem="rlc-rv-001" secondAttribute="leading" id="rlc-c61-001"/>
+                                            <constraint firstAttribute="bottom" secondItem="rlc-av-001" secondAttribute="bottom" id="rlc-c62-001"/>
+                                            <constraint firstItem="rlc-rk-001" firstAttribute="leading" secondItem="rlc-av-001" secondAttribute="trailing" constant="10" id="rlc-c63-001"/>
+                                            <constraint firstAttribute="trailing" secondItem="rlc-rk-001" secondAttribute="trailing" id="rlc-c64-001"/>
+                                            <constraint firstItem="rlc-rk-001" firstAttribute="centerY" secondItem="rlc-av-001" secondAttribute="centerY" id="rlc-c65-001"/>
+                                            <constraint firstItem="rlc-rk-001" firstAttribute="top" relation="greaterThanOrEqual" secondItem="rlc-rvs-001" secondAttribute="bottom" constant="8" id="rlc-c66-001"/>
+                                            <constraint firstAttribute="bottom" relation="greaterThanOrEqual" secondItem="rlc-rk-001" secondAttribute="bottom" id="rlc-c67-001"/>
+                                        </constraints>
+                                    </view>
+                                    <stackView opaque="NO" contentMode="scaleToFill" distribution="fillEqually" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="rlc-as-001" userLabel="Review Actions Stack">
+                                        <rect key="frame" x="0.0" y="322" width="346" height="46"/>
+                                        <subviews>
+                                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="rlc-rj-001" userLabel="Reject Button">
+                                                <rect key="frame" x="0.0" y="0.0" width="167" height="46"/>
+                                                <state key="normal" title="Reject"/>
+                                                <connections>
+                                                    <action selector="rejectTapped:" destination="rlc-cl-001" eventType="touchUpInside" id="rlc-a02-001"/>
+                                                </connections>
+                                            </button>
+                                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="rlc-ap-001" userLabel="Approve Button">
+                                                <rect key="frame" x="179" y="0.0" width="167" height="46"/>
+                                                <state key="normal" title="Approve"/>
+                                                <connections>
+                                                    <action selector="approveTapped:" destination="rlc-cl-001" eventType="touchUpInside" id="rlc-a03-001"/>
+                                                </connections>
+                                            </button>
+                                        </subviews>
+                                        <constraints>
+                                            <constraint firstAttribute="height" constant="46" id="rlc-c68-001"/>
+                                        </constraints>
+                                    </stackView>
+                                    <stackView opaque="NO" contentMode="scaleToFill" alignment="center" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="rlc-fs-001" userLabel="Footer Stack">
+                                        <rect key="frame" x="0.0" y="378" width="346" height="0.0"/>
+                                        <subviews>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="249" verticalHuggingPriority="251" horizontalCompressionResistancePriority="749" text="Requested on" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" minimumScaleFactor="0.80000000000000004" translatesAutoresizingMaskIntoConstraints="NO" id="rlc-rq-001" userLabel="Requested On Label">
+                                                <rect key="frame" x="0.0" y="0.0" width="315.5" height="0.0"/>
+                                                <fontDescription key="fontDescription" type="system" pointSize="13"/>
+                                                <color key="textColor" white="0.45000000000000001" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                                <nil key="highlightedColor"/>
+                                            </label>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" horizontalCompressionResistancePriority="751" text="#14" textAlignment="right" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="rlc-bk-001" userLabel="Booking Id Label">
+                                                <rect key="frame" x="323.5" y="0.0" width="22.5" height="0.0"/>
+                                                <fontDescription key="fontDescription" type="system" pointSize="13"/>
+                                                <color key="textColor" white="0.45000000000000001" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                                <nil key="highlightedColor"/>
+                                            </label>
+                                        </subviews>
+                                    </stackView>
+                                </subviews>
+                            </stackView>
+                        </subviews>
+                        <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                        <constraints>
+                            <constraint firstItem="rlc-sp-001" firstAttribute="leading" secondItem="rlc-cd-001" secondAttribute="leading" id="rlc-c38-001"/>
+                            <constraint firstItem="rlc-sp-001" firstAttribute="top" secondItem="rlc-cd-001" secondAttribute="top" id="rlc-c39-001"/>
+                            <constraint firstAttribute="bottom" secondItem="rlc-sp-001" secondAttribute="bottom" id="rlc-c40-001"/>
+                            <constraint firstItem="rlc-ms-001" firstAttribute="leading" secondItem="rlc-cd-001" secondAttribute="leading" constant="20" id="rlc-c41-001"/>
+                            <constraint firstAttribute="trailing" secondItem="rlc-ms-001" secondAttribute="trailing" constant="16" id="rlc-c42-001"/>
+                            <constraint firstItem="rlc-ms-001" firstAttribute="top" secondItem="rlc-cd-001" secondAttribute="top" constant="16" id="rlc-c43-001"/>
+                            <constraint firstAttribute="bottom" secondItem="rlc-ms-001" secondAttribute="bottom" constant="14" id="rlc-c44-001"/>
+                        </constraints>
+                    </view>
+                </subviews>
+                <constraints>
+                    <constraint firstItem="rlc-cd-001" firstAttribute="top" secondItem="rlc-cv-001" secondAttribute="top" constant="6" id="rlc-c45-001"/>
+                    <constraint firstAttribute="bottom" secondItem="rlc-cd-001" secondAttribute="bottom" constant="6" id="rlc-c46-001"/>
+                    <constraint firstItem="rlc-cd-001" firstAttribute="leading" secondItem="rlc-cv-001" secondAttribute="leading" constant="16" id="rlc-c47-001"/>
+                    <constraint firstAttribute="trailing" secondItem="rlc-cd-001" secondAttribute="trailing" constant="16" id="rlc-c48-001"/>
+                </constraints>
+            </tableViewCellContentView>
+            <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+            <connections>
+                <outlet property="approveButton" destination="rlc-ap-001" id="rlc-o29-001"/>
+                <outlet property="badgeIconImageView" destination="rlc-bi-001" id="rlc-o01-001"/>
+                <outlet property="badgeLabel" destination="rlc-bl-001" id="rlc-o02-001"/>
+                <outlet property="badgeView" destination="rlc-bv-001" id="rlc-o03-001"/>
+                <outlet property="bookingIdLabel" destination="rlc-bk-001" id="rlc-o04-001"/>
+                <outlet property="cardView" destination="rlc-cd-001" id="rlc-o05-001"/>
+                <outlet property="conflictLabel" destination="rlc-cf-001" id="rlc-o30-001"/>
+                <outlet property="dateIconImageView" destination="rlc-di-001" id="rlc-o06-001"/>
+                <outlet property="dateLabel" destination="rlc-dl-001" id="rlc-o07-001"/>
+                <outlet property="decisionLabel" destination="rlc-dn-001" id="rlc-o08-001"/>
+                <outlet property="descriptionLabel" destination="rlc-dc-001" id="rlc-o09-001"/>
+                <outlet property="descriptionStackView" destination="rlc-de-001" id="rlc-o10-001"/>
+                <outlet property="messageLabel" destination="rlc-ml-001" id="rlc-o11-001"/>
+                <outlet property="moreButton" destination="rlc-mb-001" id="rlc-o12-001"/>
+                <outlet property="pinIconImageView" destination="rlc-pi-001" id="rlc-o13-001"/>
+                <outlet property="readMoreButton" destination="rlc-rm-001" id="rlc-o14-001"/>
+                <outlet property="reasonBoxView" destination="rlc-rx-001" id="rlc-o15-001"/>
+                <outlet property="reasonLabel" destination="rlc-rl-001" id="rlc-o16-001"/>
+                <outlet property="reasonSeparatorView" destination="rlc-rp-001" id="rlc-o17-001"/>
+                <outlet property="reasonStackView" destination="rlc-rs-001" id="rlc-o18-001"/>
+                <outlet property="reasonTitleLabel" destination="rlc-rt-001" id="rlc-o19-001"/>
+                <outlet property="rejectButton" destination="rlc-rj-001" id="rlc-o31-001"/>
+                <outlet property="requestedOnLabel" destination="rlc-rq-001" id="rlc-o20-001"/>
+                <outlet property="requesterAvatarView" destination="rlc-av-001" id="rlc-o32-001"/>
+                <outlet property="requesterDepartmentLabel" destination="rlc-rd-001" id="rlc-o33-001"/>
+                <outlet property="requesterInitialsLabel" destination="rlc-ai-001" id="rlc-o34-001"/>
+                <outlet property="requesterNameLabel" destination="rlc-rn-001" id="rlc-o35-001"/>
+                <outlet property="requesterView" destination="rlc-rv-001" id="rlc-o36-001"/>
+                <outlet property="reviewActionsStackView" destination="rlc-as-001" id="rlc-o37-001"/>
+                <outlet property="statusInfoIconImageView" destination="rlc-sc-001" id="rlc-o21-001"/>
+                <outlet property="statusInfoView" destination="rlc-si-001" id="rlc-o22-001"/>
+                <outlet property="statusStripView" destination="rlc-sp-001" id="rlc-o23-001"/>
+                <outlet property="timeIconImageView" destination="rlc-ti-001" id="rlc-o24-001"/>
+                <outlet property="timeLabel" destination="rlc-tm-001" id="rlc-o25-001"/>
+                <outlet property="titleLabel" destination="rlc-tl-001" id="rlc-o26-001"/>
+                <outlet property="venueColorView" destination="rlc-vd-001" id="rlc-o27-001"/>
+                <outlet property="venueLabel" destination="rlc-vl-001" id="rlc-o28-001"/>
+            </connections>
+            <point key="canvasLocation" x="0.0" y="0.0"/>
+        </tableViewCell>
+    </objects>
+    <resources>
+        <systemColor name="systemRedColor">
+            <color red="1" green="0.21960784310000001" blue="0.23529411759999999" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </systemColor>
+        <systemColor name="tintColor">
+            <color red="0.0" green="0.53333333329999999" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </systemColor>
+    </resources>
+</document>

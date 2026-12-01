@@ -118,7 +118,9 @@ class MyDeparmentViewController: UIViewController,UITableViewDelegate,UITableVie
     var sectionId : String!
     var courseId : String!
     
-    var EventTime : String!
+    var EventStartTime : String!
+    var EventEndTime : String!
+    var EventVenueId : String!
     
     var imagePicker = UIImagePickerController()
     var currentImageCount = 0
@@ -425,6 +427,9 @@ class MyDeparmentViewController: UIViewController,UITableViewDelegate,UITableVie
             vc.sectionId = sectionIDForSpecify
             
             vc.eventVenu = eventVenu
+            vc.EventStartTime = EventStartTime
+            vc.EventEndTime = EventEndTime
+            vc.EventVenueId = EventVenueId
             vc.awsurl = aws
             vc.is_read_enabled = is_read_enabled
             vc.is_write_enabled = is_write_enabled
@@ -644,10 +649,6 @@ class MyDeparmentViewController: UIViewController,UITableViewDelegate,UITableVie
                         DispatchQueue.main.asyncAfter(deadline: .now()+4.3) { [self] in
                             
                             KRProgressHUD.dismiss()
-                            
-                            
-                            
-                            
                             
                             ImagePdfParticular(ImageFile: awsArry)
                             
@@ -2236,9 +2237,10 @@ class MyDeparmentViewController: UIViewController,UITableViewDelegate,UITableVie
         particular.eventbody = discreptionsTextField
         particular.eventdate = eventDate
         particular.eventvenue = eventVenu
-        particular.eventtime = EventTime
+        particular.starttime = EventStartTime
+        particular.endtime = EventEndTime
         particular.eventtopic = titlesText
-        
+        particular.venueid = EventVenueId
         particular.processtype = "add"
         particular.collegeid = collegeId
         particular.staffid = memberId
@@ -2736,9 +2738,10 @@ class MyDeparmentViewController: UIViewController,UITableViewDelegate,UITableVie
         particular.eventbody = discreptionsTextField
         particular.eventdate = eventDate
         particular.eventvenue = eventVenu
-        particular.eventtime = EventTime
+        particular.starttime = EventStartTime
+        particular.endtime = EventEndTime
         particular.eventtopic = titlesText
-        
+        particular.venueid = EventVenueId
         particular.processtype = "add"
         particular.collegeid = collegeId
         particular.staffid = memberId

@@ -14,9 +14,11 @@ struct EventParticualrModal: Codable {
     var collegeid: String?
     var staffid: String?
     var eventdate: String?
-    var eventtime: String?
+    var starttime : String?
+    var endtime : String?
     var eventbody: String?
     var eventvenue: String?
+    var venueid : String?
     var receiveridlist: String?
     var isstudent: Bool?
     var isstaff: Bool?

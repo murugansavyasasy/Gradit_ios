@@ -41,6 +41,8 @@ struct overAllDataDetails : Codable{
     var collegenotice   : String?
     var upcomingevents : String?
     var pastevents : String?
+    var venuerequests : String?
+    var approvevenuerequests : String?
     var video : String?
     
 }

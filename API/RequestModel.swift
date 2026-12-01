@@ -186,3 +186,78 @@ struct HistorySmsVoiceModal : Codable{
     var priority : String?
     var appid  : String?
 }
+
+//MARK: Event venue list
+struct EventVenueListModel: Codable {
+    var collegeid : String
+    var userid : String
+    var departmentid : String
+}
+
+//MARK: Event venue availability
+struct VenueAvailabilityModel: Codable {
+    var collegeid : String
+    var venueid : String
+    var eventdate : String   // dd-MM-yyyy
+    var starttime : String   // hh:mm a
+    var endtime : String     // hh:mm a
+}
+
+
+//MARK: Event venue request list
+struct VenueRequestListModel: Codable {
+    var collegeid : String
+    var userid : String
+}
+
+//MARK: Get events list
+struct senderPastEventModal: Codable {
+
+    var userid: String?
+    var appid: String?
+    var priority: String?
+    var type: String?
+
+}
+
+//MARK: Event venue request update
+struct UpdateVenueRequestModel: Codable {
+    var collegeid : String
+    var userid : String
+    var bookingid : String
+    var venueid : String
+    var title : String
+    var description : String
+    var eventdate : String   // dd/MM/yyyy
+    var starttime : String   // h:mm a
+    var endtime : String     // h:mm a
+}
+
+//MARK: Event venue request cancel / approve (same body)
+struct VenueRequestIdModel: Codable {
+    var collegeid : String
+    var userid : String
+    var bookingid : String
+}
+
+//MARK: Event venue request reject
+struct RejectVenueRequestModel: Codable {
+    var collegeid : String
+    var userid : String
+    var bookingid : String
+    var reason : String
+}
+
+//MARK: Delete submitted assignment
+struct deleteSubmittedAssignmentModel: Codable {
+    var assignmentid: String
+    var assignmentdetailsid: String
+    var processby: String
+}
+
+//MARK: Placement feedback add
+struct PlacementFeedbackAddModel: Codable {
+    var studentId: Int
+    var topic: String
+    var message: String
+}

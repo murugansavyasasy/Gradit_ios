@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="23504" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="retina6_12" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="23506"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="System colors in document resources" minToolsVersion="11.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner"/>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <collectionViewCell opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" reuseIdentifier="CustomizeChipCvCell" id="Ccv-Ce-001" customClass="CustomizeChipCvCell" customModule="Gradit" customModuleProvider="target">
+            <rect key="frame" x="0.0" y="0.0" width="110" height="34"/>
+            <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+            <view key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" id="Ccv-Cv-002">
+                <rect key="frame" x="0.0" y="0.0" width="110" height="34"/>
+                <autoresizingMask key="autoresizingMask"/>
+                <subviews>
+                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Ccv-Cp-003">
+                        <rect key="frame" x="0.0" y="0.0" width="110" height="34"/>
+                        <subviews>
+                            <stackView opaque="NO" userInteractionEnabled="NO" contentMode="scaleToFill" alignment="center" spacing="5" translatesAutoresizingMaskIntoConstraints="NO" id="Ccv-St-004">
+                                <rect key="frame" x="12" y="8.6666666666666679" width="86" height="17"/>
+                                <subviews>
+                                    <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" translatesAutoresizingMaskIntoConstraints="NO" id="Ccv-Ck-005">
+                                        <rect key="frame" x="0.0" y="2.6666666666666661" width="12" height="12"/>
+                                        <constraints>
+                                            <constraint firstAttribute="width" constant="12" id="Ccv-k01-a01"/>
+                                            <constraint firstAttribute="height" constant="12" id="Ccv-k02-a02"/>
+                                        </constraints>
+                                    </imageView>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" horizontalCompressionResistancePriority="250" text="Skill" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Ccv-Tl-006">
+                                        <rect key="frame" x="17" y="0.0" width="69" height="17"/>
+                                        <fontDescription key="fontDescription" type="system" weight="medium" pointSize="13"/>
+                                        <nil key="textColor"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
+                                </subviews>
+                            </stackView>
+                        </subviews>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="Ccv-St-004" firstAttribute="centerY" secondItem="Ccv-Cp-003" secondAttribute="centerY" id="Ccv-k03-a03"/>
+                            <constraint firstItem="Ccv-St-004" firstAttribute="leading" secondItem="Ccv-Cp-003" secondAttribute="leading" constant="12" id="Ccv-k04-a04"/>
+                            <constraint firstAttribute="trailing" secondItem="Ccv-St-004" secondAttribute="trailing" constant="12" id="Ccv-k05-a05"/>
+                        </constraints>
+                    </view>
+                </subviews>
+                <constraints>
+                    <constraint firstItem="Ccv-Cp-003" firstAttribute="top" secondItem="Ccv-Cv-002" secondAttribute="top" id="Ccv-k06-a06"/>
+                    <constraint firstItem="Ccv-Cp-003" firstAttribute="leading" secondItem="Ccv-Cv-002" secondAttribute="leading" id="Ccv-k07-a07"/>
+                    <constraint firstAttribute="trailing" secondItem="Ccv-Cp-003" secondAttribute="trailing" id="Ccv-k08-a08"/>
+                    <constraint firstAttribute="bottom" secondItem="Ccv-Cp-003" secondAttribute="bottom" id="Ccv-k09-a09"/>
+                </constraints>
+            </view>
+            <connections>
+                <outlet property="CheckImg" destination="Ccv-Ck-005" id="Ccv-o01-b01"/>
+                <outlet property="ChipView" destination="Ccv-Cp-003" id="Ccv-o02-b02"/>
+                <outlet property="TitleLbl" destination="Ccv-Tl-006" id="Ccv-o03-b03"/>
+            </connections>
+            <point key="canvasLocation" x="139" y="20"/>
+        </collectionViewCell>
+    </objects>
+    <resources>
+        <systemColor name="systemBackgroundColor">
+            <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+        </systemColor>
+    </resources>
+</document>

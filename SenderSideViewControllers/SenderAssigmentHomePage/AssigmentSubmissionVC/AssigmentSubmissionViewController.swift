@@ -24,6 +24,8 @@ class AssigmentSubmissionViewController: UIViewController,UICollectionViewDelega
     @IBOutlet weak var privacyPolicyView: UIView!
     @IBOutlet weak var changePasswordView: UIView!
     @IBOutlet weak var helpView: UIView!
+    @IBOutlet weak var noDataLbl: UILabel!
+    
     
     var identfire = "AssigmentMoreCollectionViewCell"
     var assigmentMemberCount : [AssigmentmebCountData] = []
@@ -48,6 +50,8 @@ class AssigmentSubmissionViewController: UIViewController,UICollectionViewDelega
         super.viewDidLoad()
         
         overrideUserInterfaceStyle = .light
+        
+        noDataLbl.isHidden = true
         
         sideMenuView.isHidden = true
         let defaults = UserDefaults.standard
@@ -238,6 +242,8 @@ class AssigmentSubmissionViewController: UIViewController,UICollectionViewDelega
                     
                     self.assigmentMemberCount = AssigmentResp.data ?? []
                     
+                    noDataLbl.isHidden = !assigmentMemberCount.isEmpty
+                    
                     if updateSecTime == "1" {
                         
                     }else{
@@ -246,9 +252,11 @@ class AssigmentSubmissionViewController: UIViewController,UICollectionViewDelega
                 }else{
                     
                     self.ImageShowCv.reloadData()
+                    noDataLbl.isHidden = !assigmentMemberCount.isEmpty
                 }
                 
             case .failure(let error):
+                noDataLbl.isHidden = !assigmentMemberCount.isEmpty
                 print(error.localizedDescription)
             }
         }
@@ -277,6 +285,8 @@ class AssigmentSubmissionViewController: UIViewController,UICollectionViewDelega
                     
                     self.assigmentMemberCount = AssigmentResp.data ?? []
                     
+                    noDataLbl.isHidden = !assigmentMemberCount.isEmpty
+                    
                     if updateSecTime == "1" {
                         
                     }else{
@@ -286,13 +296,53 @@ class AssigmentSubmissionViewController: UIViewController,UICollectionViewDelega
                 
                 else{
                     self.ImageShowCv.reloadData()
-                    
+                    noDataLbl.isHidden = !assigmentMemberCount.isEmpty
                 }
                 
             case .failure(let error):
+                noDataLbl.isHidden = !assigmentMemberCount.isEmpty
                 print(error.localizedDescription)
             }
         }
+    }
+    
+    func delete_assignment(assignment:AssigmentmebCountData){
+        
+        let body = deleteSubmittedAssignmentModel(
+            assignmentid: assigmentId,
+            assignmentdetailsid: assignment.assignmentdetailsid ?? "",
+            processby: memberId
+        )
+        APiCallManager.shared
+            .callApi(
+                url: APIEndpoints.DeleteSubmittedAssignment,
+                httpMethod: .post,
+                queryParam: nil,
+                requestBody: body) { [weak self] (result:Result<commonResponse,Error>) in
+                    
+                    guard let self = self else {return}
+                    
+                    switch result {
+                    case .success(let success):
+                        
+                        if success.Status == 1 {
+                            
+                            self.assigmentMemberCount.removeAll {
+                                $0.assignmentdetailsid == assignment.assignmentdetailsid
+                            }
+
+                            self.ImageShowCv.reloadData()
+                            
+                            noDataLbl.isHidden = !assigmentMemberCount.isEmpty
+                            
+                        }else {
+                            showAlert(success.Message ?? "")
+                        }
+                        
+                    case .failure(let failure):
+                        showAlert(failure.localizedDescription)
+                    }
+                }
     }
     
     
@@ -323,6 +373,7 @@ class AssigmentSubmissionViewController: UIViewController,UICollectionViewDelega
         cell.Filepath = firstFourFiles
         cell.Filepath2 = assiment.filearray ?? []
         cell.main = self
+        cell.onDeleteTapped = nil
         
         if priority == "p4" || priority == "p6" || priority == "p5"{
             
@@ -341,6 +392,23 @@ class AssigmentSubmissionViewController: UIViewController,UICollectionViewDelega
             cell.registerNoStack.isHidden = true
             cell.nameStack.isHidden = true
             
+            cell.deleteBtn.isHidden = !(assiment.isdelete ?? false)
+            
+            cell.onDeleteTapped = { [weak self] in
+                
+                guard let self = self else { return }
+                AlertHelper
+                    .showOKCancelAlert(
+                        on: self,
+                        title: "Confirmation",
+                        message: "Are you sure want to delete this submission?",
+                        okTitle: "yes",
+                        cancelTitle: "Cancel",
+                        okAction: {
+                            self.delete_assignment(assignment: assiment)
+                        })
+            }
+            
         }else{
             
             cell.registerNoStack.isHidden = false
@@ -355,7 +423,7 @@ class AssigmentSubmissionViewController: UIViewController,UICollectionViewDelega
             }
             cell.MarkTextField.isUserInteractionEnabled = true
             cell.sendView.isHidden = false
-            
+            cell.deleteBtn.isHidden = true
         }
         
         let marks = SendMarks(target: self, action: #selector(Markclick))

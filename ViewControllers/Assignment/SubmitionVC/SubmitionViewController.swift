@@ -179,7 +179,12 @@ class SubmitionViewController: UIViewController,UIImagePickerControllerDelegate 
         if text == "\n" {
             descriptionTextView.resignFirstResponder()
         }
-        return true
+
+        // Block edits that would take the description past maxLenghth characters.
+        let currentText = textView.text ?? ""
+        guard let stringRange = Range(range, in: currentText) else { return false }
+        let updatedText = currentText.replacingCharacters(in: stringRange, with: text)
+        return updatedText.count <= maxLenghth
     }
     
     func textViewDidEndEditing(_ textView: UITextView) {
@@ -325,7 +330,8 @@ class SubmitionViewController: UIViewController,UIImagePickerControllerDelegate 
         }
         
         
-        else if uploadFileLabel.text ==  "Upload Files" {
+        // Also catches the case where the type was switched after picking files of the other type.
+        else if uploadFileLabel.text ==  "Upload Files" || (drop == "PDF" && pdfData == nil) || (drop == "Image" && photoArray.isEmpty) {
             
             
             let refreshAlert = UIAlertController(title: "", message: "Kindly Pick Image Or Pdf", preferredStyle: UIAlertController.Style.alert)
@@ -345,23 +351,17 @@ class SubmitionViewController: UIViewController,UIImagePickerControllerDelegate 
             refreshAlert.addAction(UIAlertAction(title: "YES", style: .default, handler: { [self] (action: UIAlertAction!) in
                 
                 
-                if drop == "PDF"{
-                    
-                    uploadPDFFileToAWS(pdfData : pdfData!)
-                    
+                if drop == "PDF", let pdfData = pdfData {
+
+                    uploadPDFFileToAWS(pdfData : pdfData)
+
                 }
                 
                 else if drop == "Image"{
                     
+                    // Submission is triggered from uploadAWS once every image has finished uploading.
                     getImageURL(images: photoArray)
-                    
-                    DispatchQueue.main.asyncAfter(deadline: .now()+4.3) { [self] in
-                        KRProgressHUD.dismiss()
-                        
-                        
-                        assigmentImagePdf(ImageArry: awsArry)
-                    }
-                    
+
                 }
                 
             }))
@@ -450,17 +450,20 @@ class SubmitionViewController: UIViewController,UIImagePickerControllerDelegate 
             
             
             { [weak self] image, asset in
-                
-                
-                self!.photoArray.append(image! as UIImage)
-                //
-                
-                let x : Int =  self!.photoArray.count
-                let myString = String(x)
-                self!.uploadFileLabel.text = "number of file selected :" + myString
-                
-                self?.dismiss(animated: true, completion: nil)
-                
+
+                guard let self = self else { return }
+
+                // image is nil when the user cancels the camera.
+                if let image = image {
+                    self.photoArray.append(image)
+
+                    let x : Int =  self.photoArray.count
+                    let myString = String(x)
+                    self.uploadFileLabel.text = "number of file selected :" + myString
+                }
+
+                self.dismiss(animated: true, completion: nil)
+
             }
             
             present(camera_controller, animated: true, completion: nil)
@@ -507,9 +510,9 @@ class SubmitionViewController: UIViewController,UIImagePickerControllerDelegate 
                 
                 let resource = PHAssetResource.assetResources(for: assets[i]).first
                 
-                let name = resource?.originalFilename
-                
-                let PicsLocalPath = URL(fileURLWithPath: NSTemporaryDirectory()).appendingPathComponent(name!)
+                let name = resource?.originalFilename ?? "image_\(i).jpg"
+
+                let PicsLocalPath = URL(fileURLWithPath: NSTemporaryDirectory()).appendingPathComponent(name)
                 
                 
                 self.arrSelectedFilePath.append(PicsLocalPath)
@@ -550,26 +553,26 @@ class SubmitionViewController: UIViewController,UIImagePickerControllerDelegate 
                 
                 
                 
-                var thumbnail = UIImage()
-                
-                
-                
+                var thumbnail: UIImage?
+
+
+
                 option.isSynchronous = true
-                
-                
-                
+
+
+
                 manager.requestImage(for: SelectedAssets[i],targetSize: CGSize( width : 200,height : 200), contentMode: .aspectFill, options: option, resultHandler: {(result, info) ->  Void in
-                    
-                    thumbnail = result!
-                    
+
+                    thumbnail = result
+
                 })
-                
-                let data  = thumbnail.jpegData(compressionQuality: 0.7)
-                
-                let newImage = UIImage(data: data!)
-                
-                self.photoArray.append(newImage! as UIImage)
-                
+
+                // result can be nil (e.g. iCloud-only photo); skip that asset instead of crashing.
+                if let data = thumbnail?.jpegData(compressionQuality: 0.7),
+                   let newImage = UIImage(data: data) {
+                    self.photoArray.append(newImage)
+                }
+
             }
             
             
@@ -665,9 +668,7 @@ class SubmitionViewController: UIViewController,UIImagePickerControllerDelegate 
                         if priority == "p4"{
                             
                             print("ytytyytyty")
-                            let vc = AssigmentHomePageViewController(nibName: nil, bundle: nil)
-                            vc.str  = str
-                            vc.strName = strName
+                            let vc = NewHomescreenVC(nibName: nil, bundle: nil)
                             vc.modalPresentationStyle = .fullScreen
                             self.present(vc, animated: true)
                             
@@ -675,12 +676,7 @@ class SubmitionViewController: UIViewController,UIImagePickerControllerDelegate 
                         
                         else if priority == "p5"{
                             
-                            let vc = AssigmentHomePageViewController(nibName: nil, bundle: nil)
-                            vc.view.backgroundColor = UIColor(named: "FatherColor")
-                            vc.assigmentSegmentName.backgroundColor = UIColor(named: "FatherUnselector")
-                            vc.assigmentSegmentName.selectedSegmentTintColor = UIColor(named: "FatherSelector")
-                            vc.str  = str
-                            vc.strName = strName
+                            let vc = NewHomescreenVC(nibName: nil, bundle: nil)
                             vc.modalPresentationStyle = .fullScreen
                             self.present(vc, animated: true)
                         }
@@ -701,21 +697,14 @@ class SubmitionViewController: UIViewController,UIImagePickerControllerDelegate 
                         guard let self = self else { return }
                         
                         if priority == "p4"{
-                            let vc = AssigmentHomePageViewController(nibName: nil, bundle: nil)
-                            vc.str  = str
-                            vc.strName = strName
+                            let vc = NewHomescreenVC(nibName: nil, bundle: nil)
                             vc.modalPresentationStyle = .fullScreen
                             self.present(vc, animated: true)
                         }
                         
                         else if priority == "p5"{
                             
-                            let vc = AssigmentHomePageViewController(nibName: nil, bundle: nil)
-                            vc.view.backgroundColor = UIColor(named: "FatherColor")
-                            vc.assigmentSegmentName.backgroundColor = UIColor(named: "FatherUnselector")
-                            vc.assigmentSegmentName.selectedSegmentTintColor = UIColor(named: "FatherSelector")
-                            vc.str  = str
-                            vc.strName = strName
+                            let vc = NewHomescreenVC(nibName: nil, bundle: nil)
                             vc.modalPresentationStyle = .fullScreen
                             self.present(vc, animated: true)
                         }
@@ -758,15 +747,15 @@ class SubmitionViewController: UIViewController,UIImagePickerControllerDelegate 
         let fileURL = URL(fileURLWithPath: NSTemporaryDirectory()).appendingPathComponent(fileName)
         
         guard let data = image.jpegData(compressionQuality: 0.9) else {
-            KRProgressHUD.dismiss()
+            showImageUploadFailedAlert()
             return
         }
-        
+
         do {
             try data.write(to: fileURL)
         } catch {
-            KRProgressHUD.dismiss()
             print("File write error:", error)
+            showImageUploadFailedAlert()
             return
         }
         
@@ -813,7 +802,7 @@ class SubmitionViewController: UIViewController,UIImagePickerControllerDelegate 
                             
                         case .failure(let error):
                             print("Upload failed:", error.localizedDescription)
-                            KRProgressHUD.dismiss()
+                            self.showImageUploadFailedAlert()
                             return
                         }
                         
@@ -826,18 +815,31 @@ class SubmitionViewController: UIViewController,UIImagePickerControllerDelegate 
                             print("All uploads done:", self.imageUrlArray)
                             self.convertedImagesUrlArray = self.imageUrlArray
                             KRProgressHUD.dismiss()
+
+                            self.assigmentImagePdf(ImageArry: self.awsArry)
                         }
                     }
                 }
                 
             case .failure(let error):
-                KRProgressHUD.dismiss()
                 print("Presigned URL error:", error.localizedDescription)
+                self.showImageUploadFailedAlert()
             }
         }
     }
-    
-    
+
+    // Shown when any image fails to upload, so the assignment is not submitted with missing files.
+    func showImageUploadFailedAlert() {
+        DispatchQueue.main.async {
+            KRProgressHUD.dismiss()
+
+            let refreshAlert = UIAlertController(title: "", message: "Image upload failed. Kindly try again", preferredStyle: UIAlertController.Style.alert)
+            refreshAlert.addAction(UIAlertAction(title: "OK", style: .default, handler: nil))
+            self.present(refreshAlert, animated: true, completion: nil)
+        }
+    }
+
+
     // AWS PDF Upload Part
     
     func uploadPDFFileToAWS(pdfData: NSData) {
@@ -960,16 +962,17 @@ class SubmitionViewController: UIViewController,UIImagePickerControllerDelegate 
             let refreshAlert = UIAlertController(title: "", message: "set PDF filer error", preferredStyle: UIAlertController.Style.alert)
             
             refreshAlert.addAction(UIAlertAction(title: "OK", style: .default, handler: { [self] (action: UIAlertAction!) in
-                
+
             }))
+            present(refreshAlert, animated: true, completion: nil)
         }
-        
+
     }
     
     
     func documentPickerWasCancelled(_ controller: UIDocumentPickerViewController) {
+        // The picker dismisses itself; calling dismiss here would close this screen.
         print("view was cancelled")
-        dismiss(animated: true, completion: nil)
     }
     
     func clickFunction(){

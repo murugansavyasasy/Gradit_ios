@@ -34,7 +34,7 @@ struct AssigmentmebCountData: Codable {
     var course: String?
     var ImageShow: Bool?
     var register_number: String?
-
+    var isdelete : Bool?
 }
 
 struct FilepathDataDetails: Codable {

@@ -13,7 +13,7 @@ import Foundation
 
 class Constant {
     
-//  static var baseUrl : String = "http://192.168.10.54:3013/api/AppDetailsBal/"
+ // static var baseUrl : String = "http://192.168.4.41:3013/api/AppDetailsBal/"
     
     static var baseUrl: String {
         guard let url = UserDefaults.standard.string(forKey: DefaultsKeys.baseUrl),
@@ -28,6 +28,8 @@ class Constant {
     static let VimeoUrl : String = "https://api.vimeo.com/"
     static let keyId : String = "LoginFromApp"
     
+ //   static var Resume_baseUrl : String = "http://192.168.4.41:3002/api/"
+    
     static var Resume_baseUrl : String {
         guard let url = UserDefaults.standard.string(forKey: DefaultsKeys.PlacementBaseUrl),
               !url.isEmpty else {
@@ -40,13 +42,14 @@ class Constant {
 struct DefaultsKeys {
     
     //MARK: Version id should be updated with +1 before Moving to Upate
-    static let versionID = 44
-    ///Whats added in this version :Timetable module addd for student login, New login flow with otp validation, New auth screen designs, new dashbioard design and ui changes accross the app, Push notification enabled
     
-  //  static let versionID = 43
-    ///Whats added in this version :  Resume builder and placement modules base urls changed from http to https and also got the placement base url from version check api
+    static let versionID = 45
+    ///Whats added in this version : Menu sorting feature added in dashboard,Event module now need event venue request. resume builder have new customozise resume feauture and profile picture also added in resume creation and now resume builder, placement events and placement training are moved to single module and placemnt feed back option added. added delete option for  assignment submission in student side
+  
+    // static let versionID = 44
+    ///Whats added in this version :Timetable module addd for student login, New login flow with otp validation, New auth screen designs, new dashbioard design and ui changes accross the app, Push notification enabled
      
-    static let AppVersion = "3.9" // app version in app store. make sure increase before move new build
+    static let AppVersion = "4.0" // app version in app store. make sure increase before move new build
     static let Password = "Password"
     static let loginDataList = "loginDataList"
     static let country = "country"

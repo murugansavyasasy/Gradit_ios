@@ -311,7 +311,7 @@ class PlusNewTextViewControllerViewController: UIViewController,UITextViewDelega
                     particular.eventbody = descripitionTextField.text
                     particular.eventdate = DateLabel.text
                     particular.eventvenue = venuTextField.text
-                    particular.eventtime = timeLabel.text
+                    particular.starttime = timeLabel.text
                     particular.eventtopic = titleTextField.text
                     
                     particular.processtype = "edit"
@@ -438,7 +438,7 @@ class PlusNewTextViewControllerViewController: UIViewController,UITextViewDelega
                     vc.DateLabels = DateLabel.text
                     vc.titlesTextField = titleTextField.text
                     vc.discreptionss = descripitionTextField.text
-                    vc.EventTime = timeLabel.text
+                    vc.EventStartTime = timeLabel.text
                     vc.strName = strName
                     vc.str = str
                     vc.is_read_enabled = is_read_enabled
@@ -483,7 +483,7 @@ class PlusNewTextViewControllerViewController: UIViewController,UITextViewDelega
                     vc.discreptionss = descripitionTextField.text
                     vc.DateLabels = DateLabel.text
                     vc.resivre = menuId
-                    vc.EventTime = timeLabel.text
+                    vc.EventStartTime = timeLabel.text
                     vc.strName = strName
                     vc.str = str
                     vc.is_read_enabled = is_read_enabled
@@ -526,7 +526,7 @@ class PlusNewTextViewControllerViewController: UIViewController,UITextViewDelega
                     vc.discreptionss = descripitionTextField.text
                     vc.DateLabels = DateLabel.text
                     vc.resivre = menuId
-                    vc.EventTime = timeLabel.text
+                    vc.EventStartTime = timeLabel.text
                     vc.strName = strName
                     vc.str = str
                     vc.is_read_enabled = is_read_enabled
@@ -565,7 +565,7 @@ class PlusNewTextViewControllerViewController: UIViewController,UITextViewDelega
                     vc.discreptionss = descripitionTextField.text
                     vc.resivre = menuId
                     vc.eventDate = DateLabel.text
-                    vc.EventTime = timeLabel.text
+                    vc.EventStartTime = timeLabel.text
                     vc.strName = strName
                     vc.str = str
                     vc.is_read_enabled = is_read_enabled

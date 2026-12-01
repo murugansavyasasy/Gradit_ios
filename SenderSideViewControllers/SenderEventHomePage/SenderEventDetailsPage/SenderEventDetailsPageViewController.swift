@@ -95,7 +95,7 @@ class SenderEventDetailsPageViewController: UIViewController,UICollectionViewDel
         tapBarView.delegate = self
         venueLabel.text = selectedeventDetails?.venue ?? ""
         dateLabel.text = selectedeventDetails?.event_date ?? ""
-        timeLabel.text = selectedeventDetails?.event_time ?? ""
+        timeLabel.text = selectedeventDetails?.displaytime ?? ""
         bodyLabel.text = selectedeventDetails?.body ?? ""
         topicLabel.text = selectedeventDetails?.topic ?? ""
         if selectedeventDetails?.createdby == meberID && is_edit_enabled{
@@ -138,21 +138,17 @@ class SenderEventDetailsPageViewController: UIViewController,UICollectionViewDel
         changePasswordView.addGestureRecognizer(chagePassword)
     }
     
+    /// Opens the event form pre-filled with this event; saving calls ManageEvents (processtype "edit").
     @IBAction func EditVc(){
-        let vc = PlusNewTextViewControllerViewController(nibName: nil,bundle: nil)
+        guard let event = selectedeventDetails else { return }
+        let vc = NewEventCreationViewController(nibName: nil,bundle: nil)
         vc.smallImageUrl = SmallImgAdd
         vc.backGroundImageUrl = backGroundImg
         vc.addWebUrl = addWebUrl
         vc.menuId = "13"
-        vc.editTitle = selectedeventDetails?.topic
-        vc.editVenu = selectedeventDetails?.venue
-        vc.editDiscreption = selectedeventDetails?.body
+        vc.editingEvent = event
         vc.strName = strName
         vc.str = str
-        vc.dateStr = selectedeventDetails?.event_date
-        vc.TimeStr = selectedeventDetails?.event_time
-        vc.eventHeaderId = selectedeventDetails?.eventid
-
         vc.is_read_enabled = is_read_enabled
         vc.is_write_enabled = is_write_enabled
         vc.modalPresentationStyle = .fullScreen

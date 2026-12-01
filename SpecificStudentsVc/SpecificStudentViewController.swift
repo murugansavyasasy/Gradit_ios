@@ -124,7 +124,9 @@ class SpecificStudentViewController: UIViewController,UITableViewDelegate,UITabl
     var strName : [String] = []
     var indexPathss : Int!
     var HodYearSpefiy : String!
-    var EventTime : String!
+    var EventStartTime : String!
+    var EventEndTime : String!
+    var EventVenueId : String!
     var awsArry : [String] = []
     var assigmentDate : String!
     var AssigmentFileType : String!
@@ -2914,9 +2916,10 @@ class SpecificStudentViewController: UIViewController,UITableViewDelegate,UITabl
         particular.eventbody = TextDiscrition
         particular.eventdate = eventDate
         particular.eventvenue = eventVenu
-        particular.eventtime = EventTime
+        particular.starttime = EventStartTime
+        particular.endtime = EventEndTime
         particular.eventtopic = textTitle
-        
+        particular.venueid = EventVenueId
         particular.processtype = "add"
         particular.collegeid = collegeId
         particular.staffid = stafId

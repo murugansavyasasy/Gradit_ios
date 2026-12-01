@@ -39,6 +39,8 @@ class SenderEventHomePageViewController: UIViewController,UITableViewDataSource,
     @IBOutlet weak var eventSegmentName: UISegmentedControl!
     @IBOutlet weak var noDataLabel: UILabel!
     @IBOutlet weak var EventTableView: UITableView!
+    @IBOutlet weak var eventRequestsButton: UIButton!
+    @IBOutlet weak var eventRequestsCountLabel: UILabel!
     
     var identifers = "EventTableViewCell"
     var pastRef     : [SenderPastEventsdatadetails] = []
@@ -58,6 +60,9 @@ class SenderEventHomePageViewController: UIViewController,UITableViewDataSource,
     var strName : [String] = []
     var is_read_enabled = ""
     var is_write_enabled = ""
+    var approval_required : Bool?
+    var isapprove : Bool?
+    var isrequest : Bool?
     var backGroundImg : String!
     var SmallImgAdd : String!
     var cloneList : [SenderPastEventsdatadetails] = []
@@ -89,6 +94,7 @@ class SenderEventHomePageViewController: UIViewController,UITableViewDataSource,
         plussView.isHidden = is_write_enabled != "1"
         view.backgroundColor = .priorityColor
         plussView.isHidden = priority == "p6"
+        setupEventRequestsButton()
         overAllRefName()
         let rownib = UINib(nibName: identifers, bundle: nil)
         EventTableView .register(rownib, forCellReuseIdentifier: identifers)
@@ -149,7 +155,7 @@ class SenderEventHomePageViewController: UIViewController,UITableViewDataSource,
     @IBAction func PlusVc() {
         
         for i in addapiRef {
-            let vc = PlusNewTextViewControllerViewController(nibName: nil,bundle: nil)
+            let vc = NewEventCreationViewController(nibName: nil,bundle: nil)
             vc.smallImageUrl = i.add_image
             vc.backGroundImageUrl = i.background_image
             vc.addWebUrl = i.add_url
@@ -162,6 +168,52 @@ class SenderEventHomePageViewController: UIViewController,UITableViewDataSource,
             present(vc, animated: true)
         }
         
+    }
+    
+    /// Loads `approval_required`, `isapprove` and `isrequest` from the Events menu
+    /// (GetParentUserMenuWithReadWriteAccess). Used by screens that open this page without a menu item.
+    func applyEventMenuAccess() {
+        guard let menu = DefaultsKeys.MenuRefName.first(where: { $0.menu_slug == "events" }) else { return }
+        approval_required = menu.approval_required ?? false
+        isapprove = menu.isapprove ?? false
+        isrequest = menu.isrequest ?? false
+    }
+
+    /// "Event Requests" is only available when venue approval is enabled for this menu.
+    private func setupEventRequestsButton() {
+        let showsRequests = approval_required == true
+        eventRequestsButton.isHidden = !showsRequests
+        eventRequestsCountLabel.layer.cornerRadius = 10
+        eventRequestsCountLabel.clipsToBounds = true
+        // Filled in by GetOverallcountByMenuType (venuerequests + approvevenuerequests).
+        eventRequestsCountLabel.isHidden = true
+    }
+
+    /// Badge on "Event Requests": venuerequests + approvevenuerequests from GetOverallcountByMenuType.
+    /// Hidden when the button is hidden or the total is 0.
+    private func updateEventRequestsBadge(from counts: overAllDataDetails?) {
+        let total = (Int(counts?.venuerequests ?? "") ?? 0) + (Int(counts?.approvevenuerequests ?? "") ?? 0)
+        eventRequestsCountLabel.text = total > 99 ? "99+" : "\(total)"
+        eventRequestsCountLabel.isHidden = eventRequestsButton.isHidden || total <= 0
+    }
+
+    /// Opens the Request List: My Requests (`isrequest`) and/or Approve Venue (`isapprove`).
+    @IBAction func myRequestsTapped() {
+        let vc = RequestListViewController(nibName: nil, bundle: nil)
+        let ad = addapiRef.first
+        vc.smallImageUrl = ad?.add_image
+        vc.backGroundImageUrl = ad?.background_image
+        vc.addWebUrl = ad?.add_url
+        vc.isrequest = isrequest
+        vc.isapprove = isapprove
+        vc.venueRequestsCount = Int(overAllRef.first?.venuerequests ?? "")
+        vc.approveVenueRequestsCount = Int(overAllRef.first?.approvevenuerequests ?? "")
+        // Requests may have been approved, rejected or cancelled there; refresh the counts and badge.
+        vc.onClose = { [weak self] in
+            self?.overAllRefName()
+        }
+        vc.modalPresentationStyle = .fullScreen
+        present(vc, animated: true)
     }
     
     @IBAction func segmentAction(_ sender: UISegmentedControl) {
@@ -287,7 +339,7 @@ class SenderEventHomePageViewController: UIViewController,UITableViewDataSource,
         cell.readImageView.backgroundColor =  event.isappread == "1" ? .clear : .red.withAlphaComponent(0.3)
         cell.topicCellLabel.text = event.topic?.capitalized
         cell.eventDateCellLabel.text = event.event_date
-        cell.timeDateCellLabel.text = event.event_time
+        cell.timeDateCellLabel.text = event.displaytime
         cell.createrNameCellLabel.text = event.createdbyname
         cell.discreptionlabl.text = event.body
         
@@ -443,6 +495,7 @@ class SenderEventHomePageViewController: UIViewController,UITableViewDataSource,
                     }
                     
                     eventtopcountLabel.text = String((Int( upcountLabel.text!) ?? 0) + (Int(pastCountLabl.text!) ?? 0))
+                    updateEventRequestsBadge(from: overAllRef.first)
                     EventTableView.delegate = self
                     EventTableView.dataSource = self
                     EventTableView.reloadData()

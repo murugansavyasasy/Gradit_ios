@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="25408" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="retina6_1" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="25407"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner" customClass="CreatePlacementFeedbackViewController" customModule="Gradit" customModuleProvider="target">
+            <connections>
+                <outlet property="closeButton" destination="cpf-cb-001" id="cpf-o01-001"/>
+                <outlet property="contentStackView" destination="cpf-ms-001" id="cpf-o02-001"/>
+                <outlet property="eyebrowLabel" destination="cpf-el-001" id="cpf-o03-001"/>
+                <outlet property="feedbackFieldView" destination="cpf-fv-001" id="cpf-o04-001"/>
+                <outlet property="feedbackPlaceholderLabel" destination="cpf-pl-001" id="cpf-o05-001"/>
+                <outlet property="feedbackTextView" destination="cpf-tv-001" id="cpf-o06-001"/>
+                <outlet property="feedbackTitleLabel" destination="cpf-ft-001" id="cpf-o07-001"/>
+                <outlet property="headerStackView" destination="cpf-hr-001" id="cpf-o08-001"/>
+                <outlet property="iconContainerView" destination="cpf-ic-001" id="cpf-o09-001"/>
+                <outlet property="iconImageView" destination="cpf-ii-001" id="cpf-o10-001"/>
+                <outlet property="submitButton" destination="cpf-sb-001" id="cpf-o11-001"/>
+                <outlet property="titleLabel" destination="cpf-tl-001" id="cpf-o12-001"/>
+                <outlet property="topicTextField" destination="cpf-tf-001" id="cpf-o13-001"/>
+                <outlet property="topicTitleLabel" destination="cpf-tt-001" id="cpf-o14-001"/>
+                <outlet property="view" destination="i5M-Pr-FkT" id="cpf-o15-001"/>
+            </connections>
+        </placeholder>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <view clearsContextBeforeDrawing="NO" contentMode="scaleToFill" id="i5M-Pr-FkT">
+            <rect key="frame" x="0.0" y="0.0" width="393" height="470"/>
+            <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+            <subviews>
+                <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="cpf-ms-001" userLabel="Content Stack">
+                    <rect key="frame" x="20" y="30" width="353" height="410"/>
+                    <subviews>
+                        <stackView opaque="NO" contentMode="scaleToFill" alignment="center" spacing="14" translatesAutoresizingMaskIntoConstraints="NO" id="cpf-hr-001" userLabel="Header Row">
+                            <rect key="frame" x="0.0" y="0.0" width="353" height="48"/>
+                            <subviews>
+                                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="cpf-ic-001" userLabel="Icon Container">
+                                    <rect key="frame" x="0.0" y="0.0" width="48" height="48"/>
+                                    <subviews>
+                                        <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="center" horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="cpf-ii-001" userLabel="Icon">
+                                            <rect key="frame" x="12" y="12" width="24" height="24"/>
+                                            <constraints>
+                                                <constraint firstAttribute="width" constant="24" id="cpf-c01-001"/>
+                                                <constraint firstAttribute="height" constant="24" id="cpf-c02-001"/>
+                                            </constraints>
+                                        </imageView>
+                                    </subviews>
+                                    <constraints>
+                                        <constraint firstAttribute="width" constant="48" id="cpf-c03-001"/>
+                                        <constraint firstAttribute="height" constant="48" id="cpf-c04-001"/>
+                                        <constraint firstItem="cpf-ii-001" firstAttribute="centerX" secondItem="cpf-ic-001" secondAttribute="centerX" id="cpf-c05-001"/>
+                                        <constraint firstItem="cpf-ii-001" firstAttribute="centerY" secondItem="cpf-ic-001" secondAttribute="centerY" id="cpf-c06-001"/>
+                                    </constraints>
+                                </view>
+                                <stackView opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="249" horizontalCompressionResistancePriority="749" axis="vertical" translatesAutoresizingMaskIntoConstraints="NO" id="cpf-ts-001" userLabel="Title Stack">
+                                    <rect key="frame" x="62" y="4" width="233" height="40"/>
+                                    <subviews>
+                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="WE'RE LISTENING" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="cpf-el-001" userLabel="Eyebrow Label">
+                                            <rect key="frame" x="0.0" y="0.0" width="233" height="13"/>
+                                            <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="11"/>
+                                            <nil key="textColor"/>
+                                            <nil key="highlightedColor"/>
+                                        </label>
+                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Feedback" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="cpf-tl-001" userLabel="Title Label">
+                                            <rect key="frame" x="0.0" y="13" width="233" height="27"/>
+                                            <fontDescription key="fontDescription" type="boldSystem" pointSize="22"/>
+                                            <nil key="textColor"/>
+                                            <nil key="highlightedColor"/>
+                                        </label>
+                                    </subviews>
+                                </stackView>
+                                <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="cpf-cb-001" userLabel="Close Button">
+                                    <rect key="frame" x="309" y="2" width="44" height="44"/>
+                                    <constraints>
+                                        <constraint firstAttribute="width" constant="44" id="cpf-c07-001"/>
+                                        <constraint firstAttribute="height" constant="44" id="cpf-c08-001"/>
+                                    </constraints>
+                                    <connections>
+                                        <action selector="closeTapped:" destination="-1" eventType="touchUpInside" id="cpf-a01-001"/>
+                                    </connections>
+                                </button>
+                            </subviews>
+                        </stackView>
+                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Topic" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="cpf-tt-001" userLabel="Topic Title Label">
+                            <rect key="frame" x="0.0" y="70" width="353" height="17"/>
+                            <fontDescription key="fontDescription" type="system" weight="medium" pointSize="14"/>
+                            <nil key="textColor"/>
+                            <nil key="highlightedColor"/>
+                        </label>
+                        <textField opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" placeholder="e.g. Aptitude training, Campus drive" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="cpf-tf-001" userLabel="Topic Text Field">
+                            <rect key="frame" x="0.0" y="95" width="353" height="52"/>
+                            <constraints>
+                                <constraint firstAttribute="height" constant="52" id="cpf-c09-001"/>
+                            </constraints>
+                            <fontDescription key="fontDescription" type="system" pointSize="15"/>
+                            <textInputTraits key="textInputTraits" autocapitalizationType="sentences" returnKeyType="next"/>
+                            <connections>
+                                <outlet property="delegate" destination="-1" id="cpf-o16-001"/>
+                            </connections>
+                        </textField>
+                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Your feedback" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="cpf-ft-001" userLabel="Feedback Title Label">
+                            <rect key="frame" x="0.0" y="165" width="353" height="17"/>
+                            <fontDescription key="fontDescription" type="system" weight="medium" pointSize="14"/>
+                            <nil key="textColor"/>
+                            <nil key="highlightedColor"/>
+                        </label>
+                        <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="cpf-fv-001" userLabel="Feedback Field">
+                            <rect key="frame" x="0.0" y="190" width="353" height="120"/>
+                            <subviews>
+                                <textView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" showsHorizontalScrollIndicator="NO" textAlignment="natural" translatesAutoresizingMaskIntoConstraints="NO" id="cpf-tv-001" userLabel="Feedback Text View">
+                                    <rect key="frame" x="0.0" y="0.0" width="353" height="120"/>
+                                    <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                    <fontDescription key="fontDescription" type="system" pointSize="15"/>
+                                    <textInputTraits key="textInputTraits" autocapitalizationType="sentences"/>
+                                    <connections>
+                                        <outlet property="delegate" destination="-1" id="cpf-o17-001"/>
+                                    </connections>
+                                </textView>
+                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" verticalHuggingPriority="251" text="Tell us what worked and what could be better" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="cpf-pl-001" userLabel="Feedback Placeholder">
+                                    <rect key="frame" x="17" y="14" width="319" height="18"/>
+                                    <fontDescription key="fontDescription" type="system" pointSize="15"/>
+                                    <nil key="textColor"/>
+                                    <nil key="highlightedColor"/>
+                                </label>
+                            </subviews>
+                            <constraints>
+                                <constraint firstAttribute="height" constant="120" id="cpf-c10-001"/>
+                                <constraint firstItem="cpf-tv-001" firstAttribute="top" secondItem="cpf-fv-001" secondAttribute="top" id="cpf-c11-001"/>
+                                <constraint firstAttribute="bottom" secondItem="cpf-tv-001" secondAttribute="bottom" id="cpf-c12-001"/>
+                                <constraint firstItem="cpf-tv-001" firstAttribute="leading" secondItem="cpf-fv-001" secondAttribute="leading" id="cpf-c13-001"/>
+                                <constraint firstAttribute="trailing" secondItem="cpf-tv-001" secondAttribute="trailing" id="cpf-c14-001"/>
+                                <constraint firstItem="cpf-pl-001" firstAttribute="top" secondItem="cpf-fv-001" secondAttribute="top" constant="14" id="cpf-c15-001"/>
+                                <constraint firstItem="cpf-pl-001" firstAttribute="leading" secondItem="cpf-fv-001" secondAttribute="leading" constant="17" id="cpf-c16-001"/>
+                                <constraint firstAttribute="trailing" secondItem="cpf-pl-001" secondAttribute="trailing" constant="17" id="cpf-c17-001"/>
+                            </constraints>
+                        </view>
+                        <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="cpf-sb-001" userLabel="Submit Button">
+                            <rect key="frame" x="0.0" y="336" width="353" height="54"/>
+                            <constraints>
+                                <constraint firstAttribute="height" constant="54" id="cpf-c18-001"/>
+                            </constraints>
+                            <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="16"/>
+                            <state key="normal" title="Submit Feedback">
+                                <color key="titleColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                            </state>
+                            <connections>
+                                <action selector="submitTapped:" destination="-1" eventType="touchUpInside" id="cpf-a02-001"/>
+                            </connections>
+                        </button>
+                    </subviews>
+                </stackView>
+            </subviews>
+            <viewLayoutGuide key="safeArea" id="cpf-sa-001"/>
+            <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+            <constraints>
+                <constraint firstItem="cpf-ms-001" firstAttribute="top" secondItem="i5M-Pr-FkT" secondAttribute="top" constant="30" id="cpf-c19-001"/>
+                <constraint firstItem="cpf-ms-001" firstAttribute="leading" secondItem="i5M-Pr-FkT" secondAttribute="leading" constant="20" id="cpf-c20-001"/>
+                <constraint firstAttribute="trailing" secondItem="cpf-ms-001" secondAttribute="trailing" constant="20" id="cpf-c21-001"/>
+            </constraints>
+            <point key="canvasLocation" x="0.0" y="0.0"/>
+        </view>
+    </objects>
+</document>

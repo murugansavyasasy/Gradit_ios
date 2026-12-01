@@ -7,6 +7,14 @@
 
 import Foundation
 
+//MARK: Common response
+struct commonResponse: Codable {
+    var Status: Int?
+    var Message: String?
+    var data: [String]?
+
+}
+
 //MARK: Versioncheck
 struct VersionCheckResponse : Codable{
     var Status: Int?
@@ -303,6 +311,7 @@ struct UpcomingEventsDashType: Codable {
     let eventtopic: String?
     let eventdate: String?
     let eventtime: String?
+    let venue: String?
 }
 
 //MARK: User Menu With Read Write Access
@@ -321,6 +330,9 @@ struct menuApiDataDetails : Codable{
     var menu_slug : String
     var order_id : Int
     var parent_id : Int
+    var isrequest : Bool?
+    var isapprove : Bool?
+    var approval_required : Bool?
 }
 
 //MARK: Student Attendance
@@ -722,6 +734,51 @@ struct Training: Codable {
     var semesterNo: [String]?
 }
 
+//MARK: Placement Feedback
+struct PlacementFeedbackListResponse: Codable {
+    var status: Bool?
+    var message: String?
+    var data: [PlacementFeedback]?
+}
+
+struct PlacementFeedbackAddResponse: Codable {
+    var status: Bool?
+    var message: String?
+    var data: PlacementFeedback?
+}
+
+struct PlacementFeedback: Codable {
+    var feedbackId: Int?
+    var topic: String?
+    var message: String?
+    var status: String?          // "new" / "replied"
+    var createdOn: String?       // ISO 8601
+    var updatedOn: String?
+    var replyCount: Int?
+    var lastReply: PlacementFeedbackReply?
+    var unread: Bool?
+}
+
+struct PlacementFeedbackReply: Codable {
+    var message: String?
+    var from: String?            // e.g. "officer"
+    var createdOn: String?
+}
+
+//MARK: Placement Menu
+struct PlacementMenuResponse: Codable {
+    var status: Bool?
+    var message: String?
+    var data: [PlacementMenuItem]?
+}
+
+struct PlacementMenuItem: Codable {
+    var id: Int?
+    var name: String?
+    var description: String?
+    var sortOrder: Int?
+}
+
 struct LoginResponse: Codable {
     var Status: Int?
     var Message: String?
@@ -867,4 +924,142 @@ struct DeviceModel: Codable {
         case lastActiveAt = "last_active_at"
         case isCurrentDevice
     }
+}
+
+//MARK: Events Venue List
+
+struct VenueResponse: Codable {
+    var Status: Int?
+    var Message: String?
+    var data: [VenueData]?
+}
+
+struct VenueData: Codable {
+    var venueid: Int?
+    var venuename: String?
+    var venuecode: String?
+    var capacity: Int?
+    var location: String?
+    var facilities: String?
+    var departments: String?
+    var displayname: String?
+}
+
+//MARK: Events Venue Availability
+
+struct VenueAvailabilityResponse: Codable {
+    var Status: Int?
+    var Message: String?
+    var data: [VenueAvailabilityData]?
+}
+
+struct VenueAvailabilityData: Codable {
+    var venueid: Int?
+    var venuename: String?
+    var eventdate: String?
+    var displaydate: String?
+    var available: Bool?
+    var availability: String?
+    var starttime: String?
+    var endtime: String?
+    var displaytime: String?
+    var clash: VenueBookedSlot?
+    var bookedslots: [VenueBookedSlot]?
+}
+
+struct VenueBookedSlot: Codable {
+    var title: String?
+    var starttime: String?
+    var endtime: String?
+    var displaytime: String?
+    var status: String?
+    var bookedby: String?
+}
+
+//MARK: Events Venue Request List
+
+struct RequestListResponse: Codable {
+    var Status: Int?
+    var Message: String?
+    var data: [VenueRequest]?
+}
+
+struct VenueRequest: Codable {
+    var bookingid: Int?
+    var title: String?
+    var description: String?
+    var venueid: Int?
+    var venuename: String?
+    var venuecolor: String?
+    var location: String?
+    var eventdate: String?
+    var displaydate: String?
+    var starttime: String?
+    var endtime: String?
+    var displaytime: String?
+    var status: String?
+    var statuslabel: String?
+    var approver: String?
+    var eventstatus: String?
+    var eventmessage: String?
+    var decidedby: String?
+    var decidedbyrole: String?
+    var decidedon: String?
+    var remarks: String?
+    var requestedon: String?
+    // GetVenueApprovalList only
+    var requestedby: String?
+    var department: String?
+    var needscollegeadmin: Bool?
+    var hasconflict: Bool?
+    var canapprove: Bool?
+    var canreject: Bool?
+}
+
+
+struct senderPastEventResponce: Codable {
+
+    var Status: Int?
+    var Message: String?
+    var data: [SenderPastEventsdatadetails]?
+
+}
+
+struct SenderPastEventsdatadetails: Codable {
+
+    var eventid: String?
+    var event_date: String?
+    var event_time: String?
+    var topic: String?
+    var body: String?
+    var venue: String?
+    var createdbyname: String?
+    var createdby: String?
+    var filepath: String?
+    var eventdetailsid: String?
+    var isappread: String?
+    var newfilepath: [String]?
+
+    var isvenuebooking: Bool?
+    var bookingid: Int?
+    var venueid: Int?
+    var starttime: String?
+    var endtime: String?
+    var displaytime: String?
+}
+
+//MARK: Events Venue Request Update / Cancel
+
+struct VenueRequestActionResponse: Codable {
+    var Status: Int?
+    var Message: String?
+    var data: [VenueRequestActionData]?
+}
+
+struct VenueRequestActionData: Codable {
+    var bookingid: Int?
+    // ApproveVenueRequest / RejectVenueRequest only
+    var status: String?
+    var eventpublished: Bool?
+    var autorejected: Int?
 }

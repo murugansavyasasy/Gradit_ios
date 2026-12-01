@@ -21,6 +21,8 @@ class BannerCell: UITableViewCell {
     private weak var activeCell: EmergencyVoiceCV?
     private var autoScrollTimer: Timer?
     private var isUserDragging = false
+    /// Collapses the page control when there is only one notification, so it doesn't leave empty space.
+    private lazy var pageControllerCollapsed = pageController.heightAnchor.constraint(equalToConstant: 0)
     
     override func awakeFromNib() {
         super.awakeFromNib()
@@ -43,6 +45,7 @@ class BannerCell: UITableViewCell {
         pageController.numberOfPages = emergencyVoices.count
         pageController.currentPage = 0
         pageController.hidesForSinglePage = true
+        pageControllerCollapsed.isActive = emergencyVoices.count <= 1
         cv.reloadData()
         restartAutoScrollTimer()
     }

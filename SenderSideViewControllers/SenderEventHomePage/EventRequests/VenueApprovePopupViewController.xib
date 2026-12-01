@@ -1,0 +1,286 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="25408" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="retina6_1" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="25407"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner" customClass="VenueApprovePopupViewController" customModule="Gradit" customModuleProvider="target">
+            <connections>
+                <outlet property="approveButton" destination="apv-ap-001" id="apv-o01-001"/>
+                <outlet property="confirmStackView" destination="apv-cf-001" id="apv-o02-001"/>
+                <outlet property="dimView" destination="apv-dm-001" id="apv-o03-001"/>
+                <outlet property="doneButton" destination="apv-dn-001" id="apv-o04-001"/>
+                <outlet property="goBackButton" destination="apv-gb-001" id="apv-o05-001"/>
+                <outlet property="grabberView" destination="apv-gr-001" id="apv-o06-001"/>
+                <outlet property="iconBoxView" destination="apv-ib-001" id="apv-o07-001"/>
+                <outlet property="iconImageView" destination="apv-ii-001" id="apv-o08-001"/>
+                <outlet property="infoBoxView" destination="apv-ix-001" id="apv-o09-001"/>
+                <outlet property="infoIconImageView" destination="apv-xi-001" id="apv-o10-001"/>
+                <outlet property="infoLabel" destination="apv-xl-001" id="apv-o11-001"/>
+                <outlet property="sheetView" destination="apv-sh-001" id="apv-o12-001"/>
+                <outlet property="subtitleLabel" destination="apv-st-001" id="apv-o13-001"/>
+                <outlet property="successIconImageView" destination="apv-sk2-001" id="apv-o14-001"/>
+                <outlet property="successInnerCircleView" destination="apv-si-001" id="apv-o15-001"/>
+                <outlet property="successMessageLabel" destination="apv-sm-001" id="apv-o16-001"/>
+                <outlet property="successOuterCircleView" destination="apv-so-001" id="apv-o17-001"/>
+                <outlet property="successStackView" destination="apv-sx-001" id="apv-o18-001"/>
+                <outlet property="successTitleLabel" destination="apv-stt-001" id="apv-o19-001"/>
+                <outlet property="summaryCardView" destination="apv-sc-001" id="apv-o20-001"/>
+                <outlet property="summaryRowsStackView" destination="apv-sr-001" id="apv-o21-001"/>
+                <outlet property="summaryStripView" destination="apv-ss-001" id="apv-o22-001"/>
+                <outlet property="summaryTitleLabel" destination="apv-sn-001" id="apv-o23-001"/>
+                <outlet property="titleLabel" destination="apv-tl-001" id="apv-o24-001"/>
+                <outlet property="view" destination="i5M-Pr-FkT" id="apv-o25-001"/>
+            </connections>
+        </placeholder>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <view clearsContextBeforeDrawing="NO" contentMode="scaleToFill" id="i5M-Pr-FkT">
+            <rect key="frame" x="0.0" y="0.0" width="414" height="896"/>
+            <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+            <subviews>
+                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="apv-dm-001" userLabel="Dim View">
+                    <rect key="frame" x="0.0" y="0.0" width="414" height="896"/>
+                    <color key="backgroundColor" white="0.0" alpha="0.45000000000000001" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                </view>
+                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="apv-sh-001" userLabel="Sheet View">
+                    <rect key="frame" x="0.0" y="396" width="414" height="500"/>
+                    <subviews>
+                        <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="apv-gr-001" userLabel="Grabber">
+                            <rect key="frame" x="187" y="10" width="40" height="5"/>
+                            <color key="backgroundColor" white="0.8" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                            <constraints>
+                                <constraint firstAttribute="width" constant="40" id="apv-c01-001"/>
+                                <constraint firstAttribute="height" constant="5" id="apv-c02-001"/>
+                            </constraints>
+                        </view>
+                        <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" translatesAutoresizingMaskIntoConstraints="NO" id="apv-cs-001" userLabel="Content Stack">
+                            <rect key="frame" x="20" y="33" width="374" height="433"/>
+                            <subviews>
+                                <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="4" translatesAutoresizingMaskIntoConstraints="NO" id="apv-cf-001" userLabel="Confirm Stack">
+                                    <rect key="frame" x="0.0" y="0.0" width="374" height="433"/>
+                                    <subviews>
+                                        <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="apv-iw-001" userLabel="Icon Wrap">
+                                            <rect key="frame" x="0.0" y="0.0" width="374" height="52"/>
+                                            <subviews>
+                                                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="apv-ib-001" userLabel="Icon Box">
+                                                    <rect key="frame" x="0.0" y="0.0" width="52" height="52"/>
+                                                    <subviews>
+                                                        <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" translatesAutoresizingMaskIntoConstraints="NO" id="apv-ii-001" userLabel="Icon">
+                                                            <rect key="frame" x="13" y="13" width="26" height="26"/>
+                                                            <constraints>
+                                                                <constraint firstAttribute="width" constant="26" id="apv-c03-001"/>
+                                                                <constraint firstAttribute="height" constant="26" id="apv-c04-001"/>
+                                                            </constraints>
+                                                        </imageView>
+                                                    </subviews>
+                                                    <constraints>
+                                                        <constraint firstAttribute="width" constant="52" id="apv-c05-001"/>
+                                                        <constraint firstAttribute="height" constant="52" id="apv-c06-001"/>
+                                                        <constraint firstItem="apv-ii-001" firstAttribute="centerX" secondItem="apv-ib-001" secondAttribute="centerX" id="apv-c07-001"/>
+                                                        <constraint firstItem="apv-ii-001" firstAttribute="centerY" secondItem="apv-ib-001" secondAttribute="centerY" id="apv-c08-001"/>
+                                                    </constraints>
+                                                </view>
+                                            </subviews>
+                                            <constraints>
+                                                <constraint firstItem="apv-ib-001" firstAttribute="leading" secondItem="apv-iw-001" secondAttribute="leading" id="apv-c09-001"/>
+                                                <constraint firstItem="apv-ib-001" firstAttribute="top" secondItem="apv-iw-001" secondAttribute="top" id="apv-c10-001"/>
+                                                <constraint firstAttribute="bottom" secondItem="apv-ib-001" secondAttribute="bottom" id="apv-c11-001"/>
+                                            </constraints>
+                                        </view>
+                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" verticalHuggingPriority="251" text="Approve this request?" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="apv-tl-001" userLabel="Title Label">
+                                            <rect key="frame" x="0.0" y="56" width="374" height="26.5"/>
+                                            <fontDescription key="fontDescription" type="boldSystem" pointSize="22"/>
+                                            <color key="textColor" red="0.058823529411764705" green="0.090196078431372548" blue="0.16470588235294117" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                            <nil key="highlightedColor"/>
+                                        </label>
+                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" verticalHuggingPriority="251" text="Please check the details before you approve." lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="apv-st-001" userLabel="Subtitle Label">
+                                            <rect key="frame" x="0.0" y="86.5" width="374" height="18"/>
+                                            <fontDescription key="fontDescription" type="system" pointSize="15"/>
+                                            <color key="textColor" red="0.39215686274509803" green="0.45490196078431372" blue="0.54509803921568623" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                            <nil key="highlightedColor"/>
+                                        </label>
+                                        <view clipsSubviews="YES" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="apv-sc-001" userLabel="Summary Card">
+                                            <rect key="frame" x="0.0" y="108.5" width="374" height="140"/>
+                                            <subviews>
+                                                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="apv-ss-001" userLabel="Summary Strip">
+                                                    <rect key="frame" x="0.0" y="0.0" width="3" height="140"/>
+                                                    <color key="backgroundColor" red="0.14509803921568629" green="0.38823529411764707" blue="0.92156862745098034" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                                    <constraints>
+                                                        <constraint firstAttribute="width" constant="3" id="apv-c12-001"/>
+                                                    </constraints>
+                                                </view>
+                                                <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="7" translatesAutoresizingMaskIntoConstraints="NO" id="apv-sk-001" userLabel="Summary Stack">
+                                                    <rect key="frame" x="15" y="12" width="347" height="116"/>
+                                                    <subviews>
+                                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" verticalHuggingPriority="251" text="Event title" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="apv-sn-001" userLabel="Summary Title">
+                                                            <rect key="frame" x="0.0" y="0.0" width="347" height="19.5"/>
+                                                            <fontDescription key="fontDescription" type="boldSystem" pointSize="16"/>
+                                                            <color key="textColor" red="0.058823529411764705" green="0.090196078431372548" blue="0.16470588235294117" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                                            <nil key="highlightedColor"/>
+                                                        </label>
+                                                        <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="6" translatesAutoresizingMaskIntoConstraints="NO" id="apv-sr-001" userLabel="Summary Rows">
+                                                            <rect key="frame" x="0.0" y="26.5" width="347" height="89.5"/>
+                                                        </stackView>
+                                                    </subviews>
+                                                </stackView>
+                                            </subviews>
+                                            <constraints>
+                                                <constraint firstItem="apv-ss-001" firstAttribute="leading" secondItem="apv-sc-001" secondAttribute="leading" id="apv-c13-001"/>
+                                                <constraint firstItem="apv-ss-001" firstAttribute="top" secondItem="apv-sc-001" secondAttribute="top" id="apv-c14-001"/>
+                                                <constraint firstAttribute="bottom" secondItem="apv-ss-001" secondAttribute="bottom" id="apv-c15-001"/>
+                                                <constraint firstItem="apv-sk-001" firstAttribute="leading" secondItem="apv-ss-001" secondAttribute="trailing" constant="12" id="apv-c16-001"/>
+                                                <constraint firstItem="apv-sk-001" firstAttribute="top" secondItem="apv-sc-001" secondAttribute="top" constant="12" id="apv-c17-001"/>
+                                                <constraint firstAttribute="trailing" secondItem="apv-sk-001" secondAttribute="trailing" constant="12" id="apv-c18-001"/>
+                                                <constraint firstAttribute="bottom" secondItem="apv-sk-001" secondAttribute="bottom" constant="12" id="apv-c19-001"/>
+                                            </constraints>
+                                        </view>
+                                        <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="apv-ix-001" userLabel="Info Box">
+                                            <rect key="frame" x="0.0" y="252.5" width="374" height="60"/>
+                                            <subviews>
+                                                <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" translatesAutoresizingMaskIntoConstraints="NO" id="apv-xi-001" userLabel="Info Icon">
+                                                    <rect key="frame" x="14" y="14" width="16" height="16"/>
+                                                    <constraints>
+                                                        <constraint firstAttribute="width" constant="16" id="apv-c20-001"/>
+                                                        <constraint firstAttribute="height" constant="16" id="apv-c21-001"/>
+                                                    </constraints>
+                                                </imageView>
+                                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" verticalHuggingPriority="251" text="Info" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="apv-xl-001" userLabel="Info Label">
+                                                    <rect key="frame" x="40" y="12" width="320" height="36"/>
+                                                    <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="14"/>
+                                                    <nil key="textColor"/>
+                                                    <nil key="highlightedColor"/>
+                                                </label>
+                                            </subviews>
+                                            <constraints>
+                                                <constraint firstItem="apv-xi-001" firstAttribute="leading" secondItem="apv-ix-001" secondAttribute="leading" constant="14" id="apv-c22-001"/>
+                                                <constraint firstItem="apv-xi-001" firstAttribute="top" secondItem="apv-ix-001" secondAttribute="top" constant="13" id="apv-c23-001"/>
+                                                <constraint firstItem="apv-xl-001" firstAttribute="leading" secondItem="apv-xi-001" secondAttribute="trailing" constant="10" id="apv-c24-001"/>
+                                                <constraint firstItem="apv-xl-001" firstAttribute="top" secondItem="apv-ix-001" secondAttribute="top" constant="12" id="apv-c25-001"/>
+                                                <constraint firstAttribute="trailing" secondItem="apv-xl-001" secondAttribute="trailing" constant="14" id="apv-c26-001"/>
+                                                <constraint firstAttribute="bottom" secondItem="apv-xl-001" secondAttribute="bottom" constant="12" id="apv-c27-001"/>
+                                            </constraints>
+                                        </view>
+                                        <stackView opaque="NO" contentMode="scaleToFill" distribution="fillEqually" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="apv-bs-001" userLabel="Buttons Stack">
+                                            <rect key="frame" x="0.0" y="316.5" width="374" height="52"/>
+                                            <subviews>
+                                                <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="apv-gb-001" userLabel="Go Back Button">
+                                                    <rect key="frame" x="0.0" y="0.0" width="181" height="52"/>
+                                                    <state key="normal" title="Go back"/>
+                                                    <connections>
+                                                        <action selector="goBackTapped:" destination="-1" eventType="touchUpInside" id="apv-a01-001"/>
+                                                    </connections>
+                                                </button>
+                                                <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="apv-ap-001" userLabel="Approve Button">
+                                                    <rect key="frame" x="193" y="0.0" width="181" height="52"/>
+                                                    <state key="normal" title="Yes, approve"/>
+                                                    <connections>
+                                                        <action selector="approveTapped:" destination="-1" eventType="touchUpInside" id="apv-a02-001"/>
+                                                    </connections>
+                                                </button>
+                                            </subviews>
+                                            <constraints>
+                                                <constraint firstAttribute="height" constant="52" id="apv-c28-001"/>
+                                            </constraints>
+                                        </stackView>
+                                    </subviews>
+                                </stackView>
+                                <stackView hidden="YES" opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="apv-sx-001" userLabel="Success Stack">
+                                    <rect key="frame" x="0.0" y="0.0" width="374" height="240"/>
+                                    <subviews>
+                                        <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="apv-sw-001" userLabel="Success Icon Wrap">
+                                            <rect key="frame" x="0.0" y="0.0" width="374" height="96"/>
+                                            <subviews>
+                                                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="apv-so-001" userLabel="Success Outer Circle">
+                                                    <rect key="frame" x="139" y="0.0" width="96" height="96"/>
+                                                    <subviews>
+                                                        <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="apv-si-001" userLabel="Success Inner Circle">
+                                                            <rect key="frame" x="18" y="18" width="60" height="60"/>
+                                                            <subviews>
+                                                                <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" translatesAutoresizingMaskIntoConstraints="NO" id="apv-sk2-001" userLabel="Success Icon">
+                                                                    <rect key="frame" x="16" y="16" width="28" height="28"/>
+                                                                    <constraints>
+                                                                        <constraint firstAttribute="width" constant="28" id="apv-c29-001"/>
+                                                                        <constraint firstAttribute="height" constant="28" id="apv-c30-001"/>
+                                                                    </constraints>
+                                                                </imageView>
+                                                            </subviews>
+                                                            <constraints>
+                                                                <constraint firstAttribute="width" constant="60" id="apv-c31-001"/>
+                                                                <constraint firstAttribute="height" constant="60" id="apv-c32-001"/>
+                                                                <constraint firstItem="apv-sk2-001" firstAttribute="centerX" secondItem="apv-si-001" secondAttribute="centerX" id="apv-c33-001"/>
+                                                                <constraint firstItem="apv-sk2-001" firstAttribute="centerY" secondItem="apv-si-001" secondAttribute="centerY" id="apv-c34-001"/>
+                                                            </constraints>
+                                                        </view>
+                                                    </subviews>
+                                                    <constraints>
+                                                        <constraint firstAttribute="width" constant="96" id="apv-c35-001"/>
+                                                        <constraint firstAttribute="height" constant="96" id="apv-c36-001"/>
+                                                        <constraint firstItem="apv-si-001" firstAttribute="centerX" secondItem="apv-so-001" secondAttribute="centerX" id="apv-c37-001"/>
+                                                        <constraint firstItem="apv-si-001" firstAttribute="centerY" secondItem="apv-so-001" secondAttribute="centerY" id="apv-c38-001"/>
+                                                    </constraints>
+                                                </view>
+                                            </subviews>
+                                            <constraints>
+                                                <constraint firstItem="apv-so-001" firstAttribute="centerX" secondItem="apv-sw-001" secondAttribute="centerX" id="apv-c39-001"/>
+                                                <constraint firstItem="apv-so-001" firstAttribute="top" secondItem="apv-sw-001" secondAttribute="top" id="apv-c40-001"/>
+                                                <constraint firstAttribute="bottom" secondItem="apv-so-001" secondAttribute="bottom" id="apv-c41-001"/>
+                                            </constraints>
+                                        </view>
+                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" verticalHuggingPriority="251" text="Request approved" textAlignment="center" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="apv-stt-001" userLabel="Success Title">
+                                            <rect key="frame" x="0.0" y="104" width="374" height="26.5"/>
+                                            <fontDescription key="fontDescription" type="boldSystem" pointSize="22"/>
+                                            <color key="textColor" red="0.058823529411764705" green="0.090196078431372548" blue="0.16470588235294117" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                            <nil key="highlightedColor"/>
+                                        </label>
+                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" verticalHuggingPriority="251" text="Message" textAlignment="center" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="apv-sm-001" userLabel="Success Message">
+                                            <rect key="frame" x="0.0" y="138.5" width="374" height="18"/>
+                                            <fontDescription key="fontDescription" type="system" pointSize="15"/>
+                                            <nil key="textColor"/>
+                                            <nil key="highlightedColor"/>
+                                        </label>
+                                        <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="apv-dn-001" userLabel="Done Button">
+                                            <rect key="frame" x="0.0" y="164.5" width="374" height="52"/>
+                                            <constraints>
+                                                <constraint firstAttribute="height" constant="52" id="apv-c42-001"/>
+                                            </constraints>
+                                            <state key="normal" title="Done"/>
+                                            <connections>
+                                                <action selector="doneTapped:" destination="-1" eventType="touchUpInside" id="apv-a03-001"/>
+                                            </connections>
+                                        </button>
+                                    </subviews>
+                                </stackView>
+                            </subviews>
+                        </stackView>
+                    </subviews>
+                    <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                    <constraints>
+                        <constraint firstItem="apv-gr-001" firstAttribute="top" secondItem="apv-sh-001" secondAttribute="top" constant="10" id="apv-c43-001"/>
+                        <constraint firstItem="apv-gr-001" firstAttribute="centerX" secondItem="apv-sh-001" secondAttribute="centerX" id="apv-c44-001"/>
+                        <constraint firstItem="apv-cs-001" firstAttribute="top" secondItem="apv-gr-001" secondAttribute="bottom" constant="18" id="apv-c45-001"/>
+                        <constraint firstItem="apv-cs-001" firstAttribute="leading" secondItem="apv-sh-001" secondAttribute="leading" constant="20" id="apv-c46-001"/>
+                        <constraint firstAttribute="trailing" secondItem="apv-cs-001" secondAttribute="trailing" constant="20" id="apv-c47-001"/>
+                    </constraints>
+                </view>
+            </subviews>
+            <viewLayoutGuide key="safeArea" id="apv-sa-001"/>
+            <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+            <constraints>
+                <constraint firstItem="apv-dm-001" firstAttribute="top" secondItem="i5M-Pr-FkT" secondAttribute="top" id="apv-c48-001"/>
+                <constraint firstItem="apv-dm-001" firstAttribute="leading" secondItem="i5M-Pr-FkT" secondAttribute="leading" id="apv-c49-001"/>
+                <constraint firstAttribute="trailing" secondItem="apv-dm-001" secondAttribute="trailing" id="apv-c50-001"/>
+                <constraint firstAttribute="bottom" secondItem="apv-dm-001" secondAttribute="bottom" id="apv-c51-001"/>
+                <constraint firstItem="apv-sh-001" firstAttribute="leading" secondItem="i5M-Pr-FkT" secondAttribute="leading" id="apv-c52-001"/>
+                <constraint firstAttribute="trailing" secondItem="apv-sh-001" secondAttribute="trailing" id="apv-c53-001"/>
+                <constraint firstAttribute="bottom" secondItem="apv-sh-001" secondAttribute="bottom" id="apv-c54-001"/>
+                <constraint firstItem="apv-sa-001" firstAttribute="bottom" secondItem="apv-cs-001" secondAttribute="bottom" constant="16" id="apv-c55-001"/>
+                <constraint firstItem="apv-sh-001" firstAttribute="top" relation="greaterThanOrEqual" secondItem="apv-sa-001" secondAttribute="top" constant="40" id="apv-c56-001"/>
+            </constraints>
+            <point key="canvasLocation" x="0.0" y="0.0"/>
+        </view>
+    </objects>
+</document>
